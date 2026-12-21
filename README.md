@@ -1,5 +1,7 @@
 # Urdu BPE Tokenizer
 
+> The semester project (Qwen2.5-0.5B adapted to Urdu and English) builds on this work. Its code is in `final_project/` and its documentation in [docs/final_project](docs/final_project/README.md).
+
 CS 417 Large Language Models, Assignment 1. The goal is a byte-level BPE tokenizer for Urdu, written from scratch and trained to 50,000 tokens on a cleaned Urdu corpus of at least 500 MB.
 
 This repository currently holds Part A (the corpus). The tokenizer code, the analysis and the report are added by the other members, and their commands go in the last section.

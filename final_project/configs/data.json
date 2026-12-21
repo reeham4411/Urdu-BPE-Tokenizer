@@ -1,0 +1,84 @@
+{
+  "seed": 417,
+  "tokenizer": "Qwen/Qwen2.5-0.5B",
+  "output_dir": "data/final_project",
+  "reports_dir": "reports/final_project",
+
+  "urdu": {
+    "min_chars": 200,
+    "min_urdu_share": 0.6,
+    "max_bad_char_rate": 0.001,
+    "heldout_tokens": 500000
+  },
+
+  "english": {
+    "dataset": "HuggingFaceFW/fineweb-edu",
+    "config": "sample-10BT",
+    "split": "train",
+    "license": "ODC-By 1.0",
+    "min_language_score": 0.9,
+    "min_chars": 500,
+    "max_chars": 20000,
+    "shuffle_buffer": 10000,
+    "heldout_tokens": 500000,
+    "pool_tokens": 12000000
+  },
+
+  "cpt": {
+    "train_tokens": 30000000,
+    "val_tokens": 300000,
+    "urdu_ratios": [0.7, 0.8, 0.9]
+  },
+
+  "sft": {
+    "max_urdu": 30000,
+    "english_share": 0.4,
+    "val_fraction": 0.02,
+    "min_response_chars": 2,
+    "max_chars": 6000,
+    "min_urdu_presence": 0.15,
+    "max_urdu_share_english": 0.05,
+    "decontam_ngram": 8,
+    "urdu_sources": [
+      {
+        "name": "urdu_instruct",
+        "dataset": "large-traversaal/urdu-instruct",
+        "split": "train",
+        "license": "CC BY-SA 4.0",
+        "prompt": "instruction",
+        "response": "output",
+        "task": "category"
+      },
+      {
+        "name": "aya_urdu",
+        "dataset": "CohereLabs/aya_dataset",
+        "split": "train",
+        "license": "Apache 2.0",
+        "prompt": "inputs",
+        "response": "targets",
+        "filter": {"language": "Urdu"}
+      }
+    ],
+    "english_sources": [
+      {
+        "name": "dolly",
+        "dataset": "databricks/databricks-dolly-15k",
+        "split": "train",
+        "license": "CC BY-SA 3.0",
+        "prompt": "instruction",
+        "context": "context",
+        "response": "response",
+        "task": "category"
+      },
+      {
+        "name": "alpaca_cleaned",
+        "dataset": "yahma/alpaca-cleaned",
+        "split": "train",
+        "license": "CC BY 4.0",
+        "prompt": "instruction",
+        "context": "input",
+        "response": "output"
+      }
+    ]
+  }
+}

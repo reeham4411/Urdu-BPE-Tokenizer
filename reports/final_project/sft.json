@@ -1,0 +1,136 @@
+{
+  "seed": 417,
+  "sources": {
+    "urdu_instruct": {
+      "license": "CC BY-SA 4.0",
+      "dataset": "large-traversaal/urdu-instruct",
+      "rows": 51686,
+      "kept": 47225,
+      "dropped": {
+        "reply_language_mismatch": 3981,
+        "overlaps_eval_prompts": 132,
+        "no_urdu_text": 346,
+        "empty": 1,
+        "duplicate_prompt": 1
+      }
+    },
+    "aya_urdu": {
+      "license": "Apache 2.0",
+      "dataset": "CohereLabs/aya_dataset",
+      "rows": 654,
+      "kept": 478,
+      "dropped": {
+        "reply_language_mismatch": 50,
+        "too_long": 26,
+        "duplicate_prompt": 99,
+        "no_urdu_text": 1
+      }
+    },
+    "dolly": {
+      "license": "CC BY-SA 3.0",
+      "dataset": "databricks/databricks-dolly-15k",
+      "rows": 15011,
+      "kept": 14687,
+      "dropped": {
+        "too_long": 112,
+        "duplicate_prompt": 202,
+        "wrong_language": 3,
+        "overlaps_eval_prompts": 1,
+        "empty": 6
+      }
+    },
+    "alpaca_cleaned": {
+      "license": "CC BY 4.0",
+      "dataset": "yahma/alpaca-cleaned",
+      "rows": 51760,
+      "kept": 51673,
+      "dropped": {
+        "duplicate_prompt": 32,
+        "empty": 45,
+        "overlaps_eval_prompts": 10
+      }
+    }
+  },
+  "val": {
+    "examples": 1000,
+    "by_group": {
+      "ur": 608,
+      "en": 392
+    },
+    "by_lang": {
+      "ur": 531,
+      "en": 469
+    },
+    "by_source": {
+      "urdu_instruct": 597,
+      "alpaca_cleaned": 282,
+      "dolly": 110,
+      "aya_urdu": 11
+    },
+    "by_task": {
+      "en:general": 282,
+      "ur:ethics": 115,
+      "ur:qa": 100,
+      "ur:generation": 84,
+      "ur:reasoning": 69,
+      "ur:classification": 68,
+      "en:translation": 68,
+      "ur:translation": 44,
+      "ur:sentiment": 40,
+      "en:open_qa": 27,
+      "en:classification": 19,
+      "en:closed_qa": 14,
+      "en:brainstorming": 14,
+      "en:general_qa": 13,
+      "en:information_extraction": 13,
+      "ur:general": 11,
+      "en:summarization": 9,
+      "en:creative_writing": 5,
+      "en:sentiment": 5
+    },
+    "prompt_tokens": 42123,
+    "response_tokens": 90936
+  },
+  "train": {
+    "examples": 49000,
+    "by_group": {
+      "ur": 29392,
+      "en": 19608
+    },
+    "by_lang": {
+      "ur": 25245,
+      "en": 23755
+    },
+    "by_source": {
+      "urdu_instruct": 29087,
+      "alpaca_cleaned": 15244,
+      "dolly": 4364,
+      "aya_urdu": 305
+    },
+    "by_task": {
+      "en:general": 15249,
+      "ur:ethics": 5581,
+      "ur:qa": 5066,
+      "en:translation": 3707,
+      "ur:generation": 3605,
+      "ur:reasoning": 3410,
+      "ur:classification": 2585,
+      "ur:sentiment": 2367,
+      "ur:translation": 2331,
+      "en:open_qa": 1059,
+      "en:classification": 897,
+      "en:general_qa": 648,
+      "en:brainstorming": 526,
+      "en:closed_qa": 522,
+      "en:information_extraction": 416,
+      "en:summarization": 346,
+      "ur:general": 300,
+      "en:creative_writing": 207,
+      "en:sentiment": 169,
+      "en:reasoning": 8,
+      "en:qa": 1
+    },
+    "prompt_tokens": 1989508,
+    "response_tokens": 4305481
+  }
+}
