@@ -1,5 +1,5 @@
 {
- "input": "E:\\LLM A1\\Urdu tokenizer data-20261012T055006Z-1-001\\Urdu tokenizer data\\clean_v2\\train.txt",
+ "input": "train.txt",
  "input_bytes": 1185940982,
  "method": "fast",
  "vocab_size": 50000,
@@ -14,6 +14,6 @@
   "os": "Windows-11-10.0.26200-SP0",
   "python": "3.12.10"
  },
- "tokenizer_file": "E:\\LLM A1\\Urdu-BPE-Tokenizer-main\\Urdu-BPE-Tokenizer-main\\Urdu-BPE-Tokenizer-main\\tokenizer\\urdu_bpe.json",
+ "tokenizer_file": "urdu_bpe.json",
  "finished": "2026-10-13 12:35:43"
 }

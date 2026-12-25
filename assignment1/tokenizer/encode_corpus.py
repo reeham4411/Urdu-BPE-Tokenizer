@@ -1,34 +1,20 @@
 r"""Encode train.txt and val.txt with the trained tokenizer into train.bin and val.bin.
 
-Usage (from the repository root):
-    python -X utf8 encode_corpus.py
-    python -X utf8 encode_corpus.py --tokenizer tokenizer/urdu_bpe.json --splits train val --workers 4
+    python -m assignment1.tokenizer.encode_corpus
+    python -m assignment1.tokenizer.encode_corpus --splits train val --workers 4
 
-Output format (read directly by Assignment 2):
-    A flat array of token IDs, dtype numpy.uint16 (max 65,535, enough for
-    50,000 IDs), little-endian, no header. Read it back with
-    numpy.fromfile(path, dtype=numpy.uint16) or numpy.memmap.
-    Default location: the work folder, tools.datapaths.work_dir(), so the
-    cleaned corpus folder is never written to. The .bin files are shared by
-    link, not committed (.gitignore has *.bin).
+Each .bin is a flat little-endian uint16 array with no header, read with
+numpy.memmap(path, dtype=numpy.uint16). The files go to the work folder
+(tools.datapaths.work_dir) and are shared by link, not committed.
 
-Layout (must match tools/check_bins.py --layout):
-    The file is   doc1 \n <|endoftext|> \n doc2 \n <|endoftext|> \n ...
-    drop-after (default, as M2's README says): split on the marker and drop
-        the one newline after it, so each document gives encode(doc + "\n")
-        followed by 256, and the stream ends with 256;
-    drop-both: encode(doc) then 256;
-    exact: the IDs decode back to the file byte for byte.
+The text is  doc \n <|endoftext|> \n doc \n <|endoftext|> \n ...  and --layout
+says what happens to the newlines around the marker:
+    drop-after (default)  encode(doc + "\n"), then 256
+    drop-both             encode(doc), then 256
+    exact                 the IDs decode back to the file byte for byte
 
-How:
-    Documents are read one at a time and encoded with BPETokenizer.encode
-    (which uses its per-word cache, the third optimisation). With --workers
-    above 1 each worker process loads the tokenizer once and keeps its own
-    cache; documents come back in order. IDs are buffered and appended to the
-    .bin every --flush-every IDs, so memory stays flat; train has a few
-    hundred million IDs, which as a Python list would need gigabytes. Every
-    ID is checked to be below 50,000 before the cast to uint16. The output is
-    written to <name>.bin.tmp and renamed only when complete.
+IDs are appended to disk every few million, so memory stays flat, and the
+output is renamed into place only when it is complete.
 """
 import argparse
 import json
@@ -39,10 +25,10 @@ from pathlib import Path
 
 import numpy as np
 
-from bpe import SPECIAL_ID, VOCAB_SIZE, BPETokenizer
-from corpus_stats import WORD_RE, iter_docs
-from tools.datapaths import ROOT, split_path, work_dir
-from tools.machine import describe, peak_memory_mb
+from assignment1.corpus.corpus_stats import WORD_RE, iter_docs
+from assignment1.tokenizer.bpe import SPECIAL_ID, VOCAB_SIZE, BPETokenizer
+from assignment1.tools.datapaths import ROOT, split_path, work_dir
+from assignment1.tools.machine import describe, peak_memory_mb
 
 _TOK = None
 _LAYOUT = None
@@ -55,8 +41,7 @@ def _init_worker(tokenizer_path, layout):
 
 
 def encode_document(item):
-    """item is (position, document). Returns the IDs for that document,
-    ending with 256, and the number of words in it."""
+    """IDs of one (position, document) pair, ending in 256, and its word count."""
     k, doc = item
     if _LAYOUT == "drop-both":
         text = doc
@@ -71,7 +56,7 @@ def encode_document(item):
 
 def encode_split(tokenizer_path, src, dst, layout="drop-after", workers=1,
                  flush_every=4_000_000):
-    """Encode one split file src into dst (.bin). Returns a stats dict."""
+    """Encode one split file into a .bin file and return its statistics."""
     started = time.perf_counter()
     tmp = dst.with_name(dst.name + ".tmp")
     stats = {"split_file": str(src), "bin": str(dst), "layout": layout, "documents": 0,
@@ -94,31 +79,25 @@ def encode_split(tokenizer_path, src, dst, layout="drop-after", workers=1,
             print(f"  {stats['documents']:,} documents, {stats['tokens']:,} tokens, "
                   f"{time.perf_counter() - started:.0f} s", flush=True)
 
+    def consume(results, out):
+        for ids, words in results:
+            buf.extend(ids)
+            stats["documents"] += 1
+            stats["tokens"] += len(ids)
+            stats["words"] += words
+            if len(buf) >= flush_every:
+                flush(out)
+            progress()
+
     items = enumerate(iter_docs(src))
     with tmp.open("wb") as out:
         if workers > 1:
             ctx = mp.get_context("spawn")
             with ctx.Pool(workers, _init_worker, (str(tokenizer_path), layout)) as pool:
-                results = pool.imap(encode_document, items, chunksize=32)
-                for ids, words in results:
-                    buf.extend(ids)
-                    stats["documents"] += 1
-                    stats["tokens"] += len(ids)
-                    stats["words"] += words
-                    if len(buf) >= flush_every:
-                        flush(out)
-                    progress()
+                consume(pool.imap(encode_document, items, chunksize=32), out)
         else:
             _init_worker(str(tokenizer_path), layout)
-            for item in items:
-                ids, words = encode_document(item)
-                buf.extend(ids)
-                stats["documents"] += 1
-                stats["tokens"] += len(ids)
-                stats["words"] += words
-                if len(buf) >= flush_every:
-                    flush(out)
-                progress()
+            consume(map(encode_document, items), out)
         if layout == "exact":
             # the file ends with a newline after the last marker
             buf.extend((_TOK or BPETokenizer.load(tokenizer_path)).encode("\n"))
@@ -144,7 +123,7 @@ def main():
     ap.add_argument("--workers", type=int, default=1)
     args = ap.parse_args()
     if not args.tokenizer.exists():
-        sys.exit(f"{args.tokenizer} not found; run train_tokenizer.py first")
+        sys.exit(f"{args.tokenizer} not found; run assignment1.tokenizer.train_tokenizer first")
     out_dir = args.out_dir or work_dir(create=True)
     out_dir.mkdir(parents=True, exist_ok=True)
     if out_dir.resolve() == split_path("train").parent.resolve():
@@ -160,7 +139,7 @@ def main():
     report["peak_memory_mb_main_process"] = peak_memory_mb()
     path = out_dir / "encode_stats.json"
     path.write_text(json.dumps(report, indent=1), encoding="utf-8")
-    print(f"saved {path}; now run: python -X utf8 tools/check_bins.py --layout {args.layout}")
+    print(f"saved {path}; now run: python -m assignment1.tools.check_bins --layout {args.layout}")
 
 
 if __name__ == "__main__":

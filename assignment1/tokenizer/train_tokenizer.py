@@ -1,23 +1,12 @@
 """Train the Urdu BPE tokenizer on train.txt and save it.
 
-Usage (from the repository root):
-    python -X utf8 train_tokenizer.py
-    python -X utf8 train_tokenizer.py --input <clean>/train.txt --vocab-size 50000 --out tokenizer/urdu_bpe.json
-    python -X utf8 train_tokenizer.py --limit-mb 5 --vocab-size 2000 --out tokenizer/trial.json   (quick trial)
-    python -X utf8 train_tokenizer.py --method reference --input <work>/sample_1mb.txt --vocab-size 757
+    python -m assignment1.tokenizer.train_tokenizer
+    python -m assignment1.tokenizer.train_tokenizer --limit-mb 5 --vocab-size 2000 --out trial.json
+    python -m assignment1.tokenizer.train_tokenizer --method reference --input sample_1mb.txt --vocab-size 757
 
-What it does:
-    1. Streams train.txt one document at a time (each document is followed by
-       a "<|endoftext|>" line), so the 743 MB file is never one Python string.
-       The marker is only a boundary for training; documents go to the
-       trainer separately, so no pair is counted across it.
-    2. Calls BPETokenizer.train_fast (or train_reference) with --vocab-size.
-    3. Checks the result (49,743 merges for 50,000), saves the tokenizer, and
-       writes <out>.vocab.tsv, one readable line per token, for Part C.
-    4. Writes the log the report needs (--log): wall-clock time, peak memory,
-       sizes, and the machine.
-
-The tokenizer itself (bpe.py) is not changed or extended here.
+train.txt is read one document at a time. Next to the tokenizer it writes
+<out>.vocab.tsv, one line per token, and <out>_train_log.json with the time,
+peak memory and machine.
 """
 import argparse
 import json
@@ -25,15 +14,17 @@ import sys
 import time
 from pathlib import Path
 
-from bpe import FIRST_MERGE_ID, SPECIAL_ID, VOCAB_SIZE, BPETokenizer
-from corpus_stats import iter_docs
-from tools.datapaths import ROOT, split_path
-from tools.machine import describe, peak_memory_mb
+from assignment1.corpus.corpus_stats import iter_docs
+from assignment1.tokenizer.bpe import FIRST_MERGE_ID, SPECIAL_ID, VOCAB_SIZE, BPETokenizer
+from assignment1.tools.datapaths import ROOT, split_path
+from assignment1.tools.machine import describe, peak_memory_mb
 
 
 def iter_documents(path, limit_bytes=0):
-    """Yield the documents of a split file, without the separator lines.
-    With limit_bytes, stop after the document that passes that many bytes."""
+    """Documents of a split file, without the separator lines.
+
+    With limit_bytes, stop after the document that passes that many bytes.
+    """
     used = 0
     for doc in iter_docs(path):
         yield doc
@@ -43,8 +34,7 @@ def iter_documents(path, limit_bytes=0):
 
 
 def write_vocab(tok, path):
-    """One line per token: id, byte length, bytes in hex, and the text (or a
-    note when the bytes are not valid UTF-8 on their own)."""
+    """One line per token: ID, byte length, bytes in hex and text."""
     with open(path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("id\tbytes\thex\ttext\n")
         for i in sorted(tok.vocab):
@@ -92,7 +82,7 @@ def main():
     write_vocab(tok, args.out.with_suffix(".vocab.tsv"))
 
     log = {
-        "input": str(args.input),
+        "input": args.input.name,
         "input_bytes": args.input.stat().st_size if not limit else limit,
         "method": args.method,
         "vocab_size": args.vocab_size,
@@ -101,7 +91,7 @@ def main():
         "hours": round(seconds / 3600, 2),
         "peak_memory_mb": peak_memory_mb(),
         "machine": describe(),
-        "tokenizer_file": str(args.out),
+        "tokenizer_file": args.out.name,
         "finished": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
     log_path.write_text(json.dumps(log, indent=1), encoding="utf-8")
