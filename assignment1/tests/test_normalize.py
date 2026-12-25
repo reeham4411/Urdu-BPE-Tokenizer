@@ -1,21 +1,14 @@
 """Unit tests for normalize.py.
 
-Run from the repository root with either of:
-    python -m unittest discover -s tests -v
-    python -m pytest tests
+    python -m unittest assignment1.tests.test_normalize
 
-Code points are written as escapes because the variants being tested look the
-same on screen.
+Code points are written as escapes because the variants look the same on screen.
 """
 import collections
-import os
 import random
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from normalize import normalize, rule_counts, RULES  # noqa: E402
+from assignment1.corpus.normalize import normalize, rule_counts, RULES
 
 YEH_ARABIC = "\u064a"
 ALEF_MAKSURA = "\u0649"

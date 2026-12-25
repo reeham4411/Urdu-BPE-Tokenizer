@@ -1,24 +1,12 @@
-r"""Check train.bin and val.bin against the text they were encoded from.
+"""Check train.bin and val.bin against the text they were encoded from.
 
-Usage (from the repository root):
-    python -X utf8 tools/check_bins.py
-    python -X utf8 tools/check_bins.py --splits val --full
-    python -X utf8 tools/check_bins.py --layout drop-both --sample 500
+    python -m assignment1.tools.check_bins
+    python -m assignment1.tools.check_bins --splits val --full
 
-Checks, per split (exit code 1 if any fails):
-  1. the file is a whole number of uint16 values and not empty;
-  2. every ID is below 50,000 and below the tokenizer's vocabulary size;
-  3. ID 256 occurs exactly once per document of the .txt file;
-  4. round trip: the IDs between two 256s decode to the document they came
-     from, for the first, the last and --sample random documents (all of
-     them with --full; val is always checked in full);
-  5. statistics: tokens, bytes per token, tokens per document.
-
---layout says how encode_corpus.py treated the newlines around the marker
-(the file is  doc \n <|endoftext|> \n doc \n <|endoftext|> \n ...):
-  drop-after  (default) each document gives encode(doc + "\n"), then 256
-  drop-both   each document gives encode(doc), then 256
-  exact       the IDs decode to the file byte for byte
+Fails if a file is not a uint16 array, an ID is outside the vocabulary, 256
+does not occur once per document, or a document does not decode back to its
+text (the first, the last, --sample random ones, and all of val). --layout must
+match the one given to encode_corpus.
 """
 import argparse
 import json
@@ -29,11 +17,9 @@ from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from bpe import SPECIAL_ID, VOCAB_SIZE, BPETokenizer  # noqa: E402
-from corpus_stats import iter_docs  # noqa: E402
-from tools.datapaths import ROOT, split_path, work_dir  # noqa: E402
+from assignment1.corpus.corpus_stats import iter_docs
+from assignment1.tokenizer.bpe import SPECIAL_ID, VOCAB_SIZE, BPETokenizer
+from assignment1.tools.datapaths import ROOT, split_path, work_dir
 
 
 def expected_piece(doc, k, layout):

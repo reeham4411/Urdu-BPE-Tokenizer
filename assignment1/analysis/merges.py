@@ -1,38 +1,22 @@
 """Question 1: what did the merges learn?
 
-Usage (from the repository root):
-    python -X utf8 -m analysis.merges
+    python -m assignment1.analysis.merges
 
-Writes report/generated/q1_first50.md (merges 1 to 50), q1_every5000.md,
-q1_longest.md (20 longest tokens), q1_length.png (token length by merge
-number), q1_summary.md (the interpretation) and q1.json.
+Writes the first 50 merges, every 5,000th, the 20 longest tokens, a plot of
+token length by merge number and a summary to report/generated/.
 
-Definitions used in the tables:
-    letter   the merge joins two raw bytes into one two-byte character, i.e.
-             it rebuilds an Urdu (or other) letter, possibly after a space;
-    space + letter  a leading space attached to an already rebuilt letter;
-    N letters  a valid piece of N characters that is not a whole word;
-    partial  the token is not valid UTF-8 on its own (it holds part of a
-             character, such as a space plus the first byte of a letter);
-    A leading space is shown as ␣.
-    word     the token is a space followed by a whole word: a run of letters,
-             marks and ZWNJ of at least two characters that occurs at least 50
-             times as a word in val.txt and test.txt. The leading space is
-             required, because a token like "یں" matches a word but is learned
-             as the plural suffix inside longer words.
+Labels in the tables: letter (two bytes rebuild a letter), space + letter,
+N letters (a piece of N characters), partial (not valid UTF-8 alone) and word
+(a space and a whole word seen at least 50 times in val and test). A leading
+space is shown as ␣.
 """
 import collections
 import sys
 
-from analysis.common import (WORD_RE, iter_docs, load_ours, md_code, md_table, save,
-                             setup_matplotlib, split_path)
+from assignment1.analysis.common import (WORD_RE, iter_docs, load_ours, md_piece, md_table, save,
+                                         setup_matplotlib, split_path)
 
 FIRST = 257
-
-
-def show(text):
-    """A token for a table cell, with a leading space made visible as ␣."""
-    return md_code("␣" + text[1:] if text.startswith(" ") else text)
 
 
 def text_of(b):
@@ -80,11 +64,11 @@ def main():
 
     def row(k):
         text, _, _, notes = info[k]
-        return [k + 1, FIRST + k, show(text), len(tok.vocab[FIRST + k]), ", ".join(notes)]
+        return [k + 1, FIRST + k, md_piece(text), len(tok.vocab[FIRST + k]), ", ".join(notes)]
 
     headers = ["Merge", "ID", "Token", "Bytes", "Note"]
     align = ["---:", "---:", "---", "---:", "---"]
-    # merges 1 to 50 as a compact grid: three side-by-side groups of rows
+    # merges 1 to 50 as three side-by-side columns
     first = min(50, n)
     per = -(-first // 3)
     grid = []
@@ -94,7 +78,7 @@ def main():
             k = g * per + r
             if k < first:
                 text, _, _, notes = info[k]
-                cells += [k + 1, show(text), len(tok.vocab[FIRST + k]), ", ".join(notes)]
+                cells += [k + 1, md_piece(text), len(tok.vocab[FIRST + k]), ", ".join(notes)]
             else:
                 cells += ["", "", "", ""]
         grid.append(cells)
@@ -106,7 +90,7 @@ def main():
     longest = sorted(range(n), key=lambda k: (-len(tok.vocab[FIRST + k]), k))[:20]
     save("q1_longest.md", md_table(
         ["Merge", "Token", "Bytes", "Characters"],
-        [[k + 1, show(info[k][0]), len(tok.vocab[FIRST + k]),
+        [[k + 1, md_piece(info[k][0]), len(tok.vocab[FIRST + k]),
           len(info[k][0]) if info[k][1] else "partial"] for k in longest],
         ["---:", "---", "---:", "---:"]))
 
@@ -125,7 +109,7 @@ def main():
         + (f"; {len(spaced)} attach a leading space to a letter" if spaced else "") + ". ")
     if first_word is not None:
         summary += (f"The first whole word is merge {first_word + 1}, "
-                    f"{show(info[first_word][0])}. ")
+                    f"{md_piece(info[first_word][0])}. ")
     summary += (f"Over all {n:,} merges, {partial_all:,} tokens "
                 f"({100 * partial_all / n:.2f}%) are not valid UTF-8 alone. The longest "
                 f"token has {len(tok.vocab[FIRST + longest[0]])} bytes.\n")

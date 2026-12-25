@@ -1,21 +1,12 @@
-"""Assemble report.pdf from report/report.md and the generated analysis files.
+"""Build report/report.pdf from report.md and the generated analysis files.
 
-Usage (from the repository root):
-    python -X utf8 report/build_report.py              (rerun the analysis, then build)
-    python -X utf8 report/build_report.py --no-refresh (only rebuild the PDF)
+    python -m assignment1.report.build_report
+    python -m assignment1.report.build_report --no-refresh
 
-Steps:
-    1. unless --no-refresh, run the analysis scripts so every number is current:
-       training_summary, compare (Q2), merges (Q1, needs the tokenizer),
-       bad_inputs (Q3), norm_tokens and ablation_digits (the first run of
-       ablation_digits trains a second tokenizer, as long as train_tokenizer.py);
-    2. replace each {{include generated/<file>}} in report.md with that file,
-       or with a "pending" note if it does not exist yet;
-    3. convert to HTML (report/report.html) with a compact A4 style;
-    4. print it to report.pdf in the repository root with headless Chrome or
-       Edge, which also renders the Urdu text;
-    5. report the page count (the handout allows at most four) and any TODO
-       markers still left in the text.
+Unless --no-refresh is given, the analysis scripts run first so every number is
+current. Each {{include generated/<file>}} is replaced by that file, the result
+is printed with headless Chrome or Edge, and the page count and any TODO markers
+are reported.
 """
 import argparse
 import re
@@ -27,8 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPORT = ROOT / "report"
 INCLUDE = re.compile(r"\{\{include (generated/[^}]+)\}\}")
-ANALYSES = ["analysis.training_summary", "analysis.compare", "analysis.merges",
-            "analysis.bad_inputs", "analysis.norm_tokens", "analysis.ablation_digits"]
+ANALYSES = ["training_summary", "compare", "merges", "bad_inputs", "norm_tokens", "ablation_digits"]
 BROWSERS = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -70,7 +60,8 @@ img { max-width: 100%; display: block; margin: 3pt auto; }
 def refresh():
     for module in ANALYSES:
         print(f"== {module}", flush=True)
-        done = subprocess.run([sys.executable, "-X", "utf8", "-m", module], cwd=ROOT)
+        done = subprocess.run([sys.executable, "-X", "utf8", "-m", f"assignment1.analysis.{module}"],
+                              cwd=ROOT.parent)
         if done.returncode:
             print(f"   ({module} did not finish; its section will show as pending)")
 
@@ -117,7 +108,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--no-refresh", action="store_true")
-    ap.add_argument("--out", type=Path, default=ROOT / "report.pdf")
+    ap.add_argument("--out", type=Path, default=REPORT / "report.pdf")
     args = ap.parse_args()
     if not args.no_refresh:
         refresh()

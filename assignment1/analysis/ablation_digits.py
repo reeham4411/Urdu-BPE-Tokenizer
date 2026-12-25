@@ -1,37 +1,26 @@
 """Measure what splitting every digit costs (section 2 of the report).
 
-Usage (from the repository root, URDU_CLEAN_DIR pointing at the corpus the
-final tokenizer was trained on):
-    python -X utf8 -m analysis.ablation_digits
+    python -m assignment1.analysis.ablation_digits
 
-Trains a second tokenizer with BPETokenizer.train_fast on the same
-train.txt, changing only the number branch of the pattern from one digit
-(the final tokenizer) to one to three digits (our first version), and
-compares both on test.txt: all tokens, and the tokens spent on numbers.
-The variant is saved to <work>/ablation_digits_1to3.json so it is not
-retrained by accident. Writes report/generated/ab_digits.md and
-ab_digits.json. Training takes about as long as train_tokenizer.py.
+Trains a second tokenizer on the same train.txt with numbers split into runs of
+up to three digits instead of single digits, and compares both on test.txt. The
+variant is cached in the work folder. Training takes about as long as the main
+tokenizer.
 """
-import json
 import time
 
-import bpe
-from analysis.common import OURS_PATH, iter_docs, md_table, save, split_path
-from tools.datapaths import work_dir
+from assignment1.analysis.common import OURS_PATH, iter_docs, md_table, save, split_path
+from assignment1.tokenizer import bpe
+from assignment1.tools.datapaths import work_dir
 
 ONE_DIGIT = r"| ?\p{N}"
 UP_TO_THREE = r"| ?\p{N}{1,3}"
 
 
 def number_tokens(tok, docs):
-    """Tokens spent on number pre-tokens, counted word by word."""
-    rx = tok._regex if hasattr(tok, "_regex") else None
-    total = 0
-    for doc in docs:
-        for piece in (rx.findall(doc) if rx else tok.pretokenize(doc)):
-            if piece.strip().isdigit():
-                total += len(tok.encode(piece))
-    return total
+    """Tokens spent on number pre-tokens."""
+    return sum(len(tok.encode(piece)) for doc in docs for piece in tok.pretokenize(doc)
+               if piece.strip().isdigit())
 
 
 def main():

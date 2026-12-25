@@ -1,20 +1,11 @@
 """Hand-picked inputs for Part C.
 
-HAND_PICKED are the seven inputs Question 2 asks for. They are passed through
-normalize() before tokenizing (see normalized_inputs), because the tokenizer
-was trained on normalised text and the corpus pipeline would normalise them
-too. All three tokenizers get the same normalised string.
-
-BAD_CANDIDATES feed Question 3. These are NOT normalised on purpose: they are
-what real users type. Each comes with the reason we expect it to go badly;
-analysis/bad_inputs.py measures them and the report keeps the three worst.
+HAND_PICKED are the seven inputs of Question 2. They are normalised before
+tokenizing, as the corpus was, and all tokenizers get the same string.
+BAD_CANDIDATES feed Question 3 and are not normalised, because they are what
+users type. Each comes with the reason we expect it to go badly.
 """
-import sys
-from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from normalize import normalize  # noqa: E402
+from assignment1.corpus.normalize import normalize
 
 HAND_PICKED = {
     "News": (

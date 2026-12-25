@@ -1,10 +1,8 @@
-"""End-to-end test of clean_corpus.py on a tiny synthetic corpus.
+"""End-to-end test of clean_corpus and corpus_stats on a small synthetic corpus.
 
-Run from the repository root:
-    python -m unittest discover -s tests -v
+    python -m unittest assignment1.tests.test_clean_corpus
 """
 import json
-import os
 import subprocess
 import sys
 import tempfile
@@ -45,11 +43,11 @@ def make_raw(raw):
 def run(raw, out, extra=()):
     work = Path(out).parent / "work"
     reports = Path(out).parent / "reports"
-    cmd = [sys.executable, "-X", "utf8", str(ROOT / "clean_corpus.py"),
+    cmd = [sys.executable, "-X", "utf8", "-m", "assignment1.corpus.clean_corpus",
            "--raw", str(raw), "--out", str(out), "--work", str(work), "--reports", str(reports),
            "--line-source", "lines", "--quiet", "--boilerplate-min-docs", "5",
            "--min-words", "5", "--chunk-lines", "30", *extra]
-    subprocess.run(cmd, check=True, capture_output=True)
+    subprocess.run(cmd, check=True, capture_output=True, cwd=ROOT.parent)
     return json.loads((reports / "cleaning_report.json").read_text(encoding="utf-8"))
 
 
@@ -136,7 +134,7 @@ class PipelineTest(unittest.TestCase):
     def stats(self, clean_dir, out_name):
         out = Path(self.tmp.name) / out_name
         proc = subprocess.run(
-            [sys.executable, "-X", "utf8", str(ROOT / "corpus_stats.py"),
+            [sys.executable, "-X", "utf8", "-m", "assignment1.corpus.corpus_stats",
              "--clean", str(clean_dir), "--out", str(out)],
             capture_output=True, text=True, encoding="utf-8")
         return proc, out

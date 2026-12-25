@@ -1,15 +1,10 @@
 """Unit tests for textclean.py.
 
-Run from the repository root:
-    python -m unittest discover -s tests -v
+    python -m unittest assignment1.tests.test_textclean
 """
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-import textclean as T  # noqa: E402
+from assignment1.corpus import textclean as T
 
 URDU_SENTENCE = "یہ ایک سادہ جملہ ہے اور اس میں کوئی خاص بات نہیں ہے۔"
 PERSIAN_SENTENCE = "این یک متن فارسی است که در آن از کلمات فارسی استفاده شده است و برای آزمایش به کار می رود"

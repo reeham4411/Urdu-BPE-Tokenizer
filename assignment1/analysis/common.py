@@ -1,19 +1,15 @@
 """Shared code for the Part C analysis scripts.
 
-tiktoken is used here for comparison only, as the handout allows; bpe.py
-never imports it. Every script writes its tables (Markdown), plots (PNG) and
-raw numbers (JSON) to report/generated/, which report/build_report.py
-includes in report.pdf.
+tiktoken is used here for comparison only. Every script writes its tables, plots
+and raw numbers to report/generated/, which build_report includes in the PDF.
 """
 import json
 import os
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from corpus_stats import WORD_RE, iter_docs  # noqa: E402,F401
-from tools.datapaths import ROOT, split_path  # noqa: E402,F401
+from assignment1.corpus.corpus_stats import WORD_RE, iter_docs  # noqa: F401
+from assignment1.tools.datapaths import ROOT, split_path  # noqa: F401
+from assignment1.tools.markdown import table
 
 GENERATED = ROOT / "report" / "generated"
 OURS_PATH = Path(os.environ.get("BPE_TOKENIZER", ROOT / "tokenizer" / "urdu_bpe.json"))
@@ -30,8 +26,7 @@ class Tok:
         self.vocab_size = vocab_size
 
     def pieces(self, text):
-        """The tokens of text as readable strings; a token that is not valid
-        UTF-8 on its own is shown as its hex bytes."""
+        """Tokens of text as strings; a token that is not valid UTF-8 is shown as hex."""
         out = []
         for i in self.encode(text):
             b = self.piece_bytes(i)
@@ -43,10 +38,10 @@ class Tok:
 
 
 def load_ours(path=OURS_PATH):
-    """Our trained tokenizer, or None if it has not been trained yet."""
+    """(Tok, BPETokenizer) for our trained tokenizer, or None if there is none."""
     if not Path(path).exists():
         return None
-    from bpe import BPETokenizer
+    from assignment1.tokenizer.bpe import BPETokenizer
     tok = BPETokenizer.load(path)
     return Tok(OURS, tok.encode, lambda i: tok.vocab[i], len(tok.vocab)), tok
 
@@ -72,11 +67,7 @@ def count_words(text):
 
 
 def md_table(headers, rows, align=None):
-    align = align or ["---"] * len(headers)
-    lines = ["| " + " | ".join(headers) + " |", "|" + "|".join(align) + "|"]
-    for row in rows:
-        lines.append("| " + " | ".join(str(c) for c in row) + " |")
-    return "\n".join(lines) + "\n"
+    return table(headers, rows, align) + "\n"
 
 
 def md_piece(text):

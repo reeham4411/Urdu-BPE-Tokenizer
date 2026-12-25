@@ -1,26 +1,20 @@
-r"""decode(encode(x)) == x, the special token, the encode cache, save and load.
+"""decode(encode(x)) == x, the special token, the encode cache, save and load.
 
-Run from the repository root:
-    python -X utf8 -m unittest tests.test_lossless -v
+    python -m unittest assignment1.tests.test_lossless
 
-Every check runs on three tokenizers:
-  * bytes only   no merges at all, the base case;
-  * small        train_fast on the small mixed corpus in bpe_testlib;
-  * final        the trained 50k tokenizer, if the file exists
-                 (BPE_TOKENIZER, default tokenizer/urdu_bpe.json).
+Runs on a tokenizer with no merges, a small one trained in the test, and the
+final 50k tokenizer (BPE_TOKENIZER, default tokenizer/urdu_bpe.json).
 """
 import os
 import random
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # finds bpe_testlib
-from bpe_testlib import (FIRST_MERGE_ID, INTERNATIONAL, MIXED_CORPUS, ROOT, SEED,  # noqa: E402,F401
-                         SPECIAL_ID, SPECIAL_TOKEN, URDU_MARKED, BPETokenizer, lines,
-                         random_text, token_bytes, train)
-from test_bpe_training import SANITY_MERGES, SANITY_TEXT  # noqa: E402
+from assignment1.tests.bpe_testlib import (INTERNATIONAL, MIXED_CORPUS, ROOT, SEED, SPECIAL_ID,
+                                           SPECIAL_TOKEN, URDU_MARKED, BPETokenizer, random_text,
+                                           token_bytes, train)
+from assignment1.tests.test_bpe_training import SANITY_MERGES, SANITY_TEXT
 
 FINAL = Path(os.environ.get("BPE_TOKENIZER", ROOT / "tokenizer" / "urdu_bpe.json"))
 
@@ -69,7 +63,7 @@ class LosslessContract:
     def test_training_text(self):
         self.roundtrip(MIXED_CORPUS)
 
-    # -- special token -------------------------------------------------------
+    # special token
     def test_special_alone(self):
         self.assertEqual(self.tok.encode(SPECIAL_TOKEN), [SPECIAL_ID])
         self.assertEqual(self.tok.decode([SPECIAL_ID]), SPECIAL_TOKEN)
@@ -92,7 +86,7 @@ class LosslessContract:
             text = random_text(rng, 50).replace(SPECIAL_TOKEN, "")
             self.assertNotIn(SPECIAL_ID, self.tok.encode(text))
 
-    # -- cache ---------------------------------------------------------------
+    # cache
     def test_cache_gives_same_answer(self):
         text = CASES["mixed"] + " " + CASES["urdu"]
         first = self.tok.encode(text)

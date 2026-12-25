@@ -1,20 +1,14 @@
-"""Shared helpers for the tokenizer tests (not a test module itself).
+"""Shared helpers for the tokenizer tests.
 
-The tests are written against the interface documented in bpe.py:
-BPETokenizer.train_reference / train_fast / encode / decode / save / load /
-pretokenize, and the attributes merges (list of ID pairs) and vocab (ID ->
-bytes).
+The tests use only the public interface of bpe.BPETokenizer and its merges and
+vocab attributes.
 """
 import os
-import random
-import sys
-from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT))
+from assignment1.tokenizer.bpe import FIRST_MERGE_ID, SPECIAL_ID, SPECIAL_TOKEN, BPETokenizer  # noqa: F401
+from assignment1.tools import datapaths
 
-from bpe import FIRST_MERGE_ID, SPECIAL_ID, SPECIAL_TOKEN, BPETokenizer  # noqa: E402,F401
-from tools import datapaths  # noqa: E402,F401
+ROOT = datapaths.ROOT
 
 ZWNJ = "\u200c"
 # Urdu test words, spelled with escapes where an invisible character matters.

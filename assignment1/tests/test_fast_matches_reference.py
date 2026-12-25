@@ -1,29 +1,17 @@
-r"""train_fast must learn exactly the merges train_reference learns.
+"""train_fast must learn exactly the merges train_reference learns.
 
-Run from the repository root:
-    python -X utf8 -m unittest tests.test_fast_matches_reference -v
+    python -m unittest assignment1.tests.test_fast_matches_reference
 
-Two parts:
-  * many small random corpora (seconds), which find most bugs in the
-    incremental pair updates: overlapping pairs ("aaaa"), a pair whose two
-    halves are the same token, words where one merge occurs twice, and
-    markers between documents;
-  * the 1 MB sample of train.txt (tools/make_sample.py), as the handout asks.
-    The reference trainer is slow, so the number of merges is set by
-    BPE_SAMPLE_MERGES (default 500; use 0 to skip this part). The result,
-    with both timings, is saved to <work>/fast_vs_reference.json for the
-    report.
+Checked on many small random corpora, and on the 1 MB sample of train.txt
+(tools.make_sample) with BPE_SAMPLE_MERGES merges (default 500, 0 to skip).
+The sample result and both timings are saved for the report.
 """
 import json
-import os
 import random
-import sys
 import time
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # finds bpe_testlib
-from bpe_testlib import (FIRST_MERGE_ID, SEED, SPECIAL_TOKEN, ZWNJ, datapaths,  # noqa: E402,F401
-                         env_int, merged_tokens, train)
+from assignment1.tests.bpe_testlib import SEED, SPECIAL_TOKEN, ZWNJ, datapaths, env_int, merged_tokens, train
 
 SAMPLE_MERGES = env_int("BPE_SAMPLE_MERGES", 500)
 ALPHABETS = ["ab", "abc", "aab ", "ab \n", "اب ", "ا\u064fب" + ZWNJ + " ", "😀a "]
@@ -72,7 +60,7 @@ class FastMatchesReference(unittest.TestCase):
 
     @unittest.skipIf(SAMPLE_MERGES <= 0, "BPE_SAMPLE_MERGES=0")
     @unittest.skipUnless(datapaths.sample_path().exists(),
-                         "no 1 MB sample; run tools/make_sample.py")
+                         "no 1 MB sample; run assignment1.tools.make_sample")
     def test_one_megabyte_sample(self):
         path = datapaths.sample_path()
         text = path.read_text(encoding="utf-8")

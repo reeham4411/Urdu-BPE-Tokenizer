@@ -1,61 +1,36 @@
 r"""Check, from the cleaned files themselves, the facts the tokenizer relies on.
 
-Usage (from the repository root):
-    python -X utf8 tools/check_corpus_interface.py
-    python -X utf8 tools/check_corpus_interface.py --splits val test
+    python -m assignment1.tools.check_corpus_interface
+    python -m assignment1.tools.check_corpus_interface --splits val test
 
-The corpus is only read. The findings are printed and saved as
-<work>/corpus_interface_<splits>.json (see tools/datapaths.py for <work>).
+    1. Layout: every document is followed by "\n<|endoftext|>\n" and the byte
+       lengths match doc_index.tsv.
+    2. The text is already normalised, so the tokenizer must not normalise.
+    3. ZWNJ: which characters sit on either side of it.
+    4. Share of each source, and whether UFAL's lines look shuffled.
+    5. How many Urdu words GPT-2's pattern cuts into pieces.
 
-Facts checked:
-  1. Layout. Every document is followed by "\n<|endoftext|>\n", the marker is
-     always a whole line, never appears anywhere else, and the file ends with
-     it. The document byte lengths match doc_index.tsv row by row.
-  2. Already normalised. normalize(doc) == doc, so the tokenizer must not
-     call normalize.
-  3. ZWNJ. Which characters sit on either side of U+200C. \p{L} does not
-     match it (its category is Cf), so a letters-only pattern cuts there.
-  4. Sources. Share of bytes per source, measured by joining the documents
-     with doc_index.tsv, and whether UFAL lines look shuffled (neighbouring
-     lines share fewer words than in the article sources).
-  5. GPT-2's pattern. How many Urdu words it cuts into pieces.
+The corpus is only read. The findings are saved in the work folder.
 """
 import argparse
 import collections
 import json
-import sys
 import time
 import unicodedata
-from pathlib import Path
 
 import regex
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-import normalize as N  # noqa: E402
-from corpus_stats import WORD_RE, iter_docs  # noqa: E402
-from tools.datapaths import END_OF_TEXT, ROOT, clean_dir, work_dir  # noqa: E402
+from assignment1.corpus import normalize as N
+from assignment1.corpus.corpus_stats import WORD_RE, iter_docs, read_index
+from assignment1.tools.datapaths import END_OF_TEXT, clean_dir, index_path, work_dir
 
 ZWNJ = "\u200c"
 SPLITS = ("train", "val", "test")
-# The pattern printed in the handout. Used here only to measure how it fails.
+# The handout's pattern, used only to measure how it fails.
 GPT2_PATTERN = regex.compile(
     r"""'s|'t|'re|'ve|'m|'ll|'d| ?\p{L}+| ?\p{N}+| ?[^\s\p{L}\p{N}]+|\s+(?!\S)|\s+""")
 ARABIC_SCRIPT = regex.compile(r"\p{Arabic}")
 MARK = regex.compile(r"\p{M}")
-
-
-def read_index():
-    for path in (clean_dir() / "doc_index.tsv", ROOT / "data" / "doc_index.tsv"):
-        if path.exists():
-            rows = collections.defaultdict(list)
-            with path.open(encoding="utf-8") as fh:
-                next(fh)
-                for line in fh:
-                    split, _pos, source, nbytes, _lines = line.rstrip("\n").split("\t")
-                    rows[split].append((source, int(nbytes)))
-            return path, rows
-    sys.exit("doc_index.tsv not found")
 
 
 def layout(path):
@@ -102,7 +77,7 @@ def audit_split(split, index_rows, every):
 
     for pos, doc in enumerate(iter_docs(path)):
         docs += 1
-        source, nbytes = index_rows[pos] if pos < len(index_rows) else ("?", -1)
+        source, nbytes, _ = index_rows[pos] if pos < len(index_rows) else ("?", -1, 0)
         size = len(doc.encode("utf-8"))
         if size != nbytes and len(index_mismatch) < 5:
             index_mismatch.append((pos, size, nbytes))
@@ -178,8 +153,8 @@ def main():
                     help="run the slower per-word checks on every n-th document only")
     args = ap.parse_args()
     started = time.time()
-    index_path, index = read_index()
-    report = {"clean_dir": str(clean_dir()), "doc_index": str(index_path), "splits": {}}
+    index = read_index(index_path())
+    report = {"clean_dir": str(clean_dir()), "doc_index": str(index_path()), "splits": {}}
     for split in args.splits:
         t = time.time()
         report["splits"][split] = audit_split(split, index[split], args.every)

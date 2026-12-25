@@ -1,16 +1,13 @@
-"""What normalisation is worth in tokens, on the typical spelling problems.
+"""What normalisation is worth in tokens, on typical spelling problems.
 
-Usage (from the repository root):
-    python -X utf8 -m analysis.norm_tokens
+    python -m assignment1.analysis.norm_tokens
 
-Encodes every case of normalization_cases.py (written with the normaliser)
-raw and after normalize(), with our tokenizer and with o200k_base, and keeps
-the cases where normalising changes our token count. Writes
-report/generated/norm_tokens.md and norm_tokens.json.
+Encodes the cases of normalization_cases raw and normalised, with our tokenizer
+and o200k_base, and keeps the cases where our token count changes.
 """
-from analysis.common import OURS, all_tokenizers, md_table, save
-from normalization_cases import CASES
-from normalize import normalize
+from assignment1.analysis.common import OURS, all_tokenizers, md_table, save
+from assignment1.corpus.normalization_cases import CASES
+from assignment1.corpus.normalize import normalize
 
 SHOWN = 8
 

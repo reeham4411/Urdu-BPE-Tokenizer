@@ -1,26 +1,14 @@
-r"""Training tests, run against BOTH train_reference and train_fast.
+"""Training tests, run against both train_reference and train_fast.
 
-Run from the repository root:
-    python -X utf8 -m unittest tests.test_bpe_training -v
+    python -m unittest assignment1.tests.test_bpe_training
 
-About the "sanity check": the handout says "Test it on the sanity check
-below", but the PDF we were given contains no example after that sentence
-(checked in the text layer of all five pages). Until the course staff
-supplies it, this file uses the classic corpus from Sennrich et al. (2016),
-derived by hand below under OUR rules (count, then greater pair as bytes).
-If the official example appears, add it as one more test here.
-
-Words are put on separate lines so that each is one pre-token with no
-leading space; this assumes your pattern, like GPT-2's, keeps a newline out
-of the following word (only a space is attached).
+The handout's sanity example is missing from our copy, so the sanity corpus is
+the one of Sennrich et al. (2016), derived by hand below under our rules. Words
+are on separate lines so that each is one pre-token without a leading space.
 """
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # finds bpe_testlib
-from bpe_testlib import (FIRST_MERGE_ID, SPECIAL_TOKEN, BPETokenizer, lines,  # noqa: E402,F401
-                         merged_tokens, train)
+from assignment1.tests.bpe_testlib import FIRST_MERGE_ID, SPECIAL_TOKEN, lines, merged_tokens, train
 
 SANITY_TEXT = lines(("low", 5), ("lower", 2), ("widest", 3), ("newest", 6))
 
@@ -49,7 +37,7 @@ class TrainingContract:
     def train(self, text, n_merges):
         return train(self.METHOD, text, n_merges)
 
-    # -- the hand-derived examples -----------------------------------------
+    # the hand-derived examples
     def test_sanity_corpus(self):
         tok = self.train(SANITY_TEXT, len(SANITY_MERGES))
         self.assertEqual(merged_tokens(tok), SANITY_MERGES)
@@ -87,7 +75,7 @@ class TrainingContract:
         tok = self.train(lines(("aaaaa", 2), ("bc", 5)), 1)
         self.assertEqual(merged_tokens(tok), [b"aa"])
 
-    # -- structure of what is learned ------------------------------------
+    # structure of what is learned
     def test_vocab_layout(self):
         tok = self.train(SANITY_TEXT, 6)
         for i in range(256):

@@ -1,22 +1,16 @@
-"""Part B evidence for the report: training time and machine, fast versus
-reference, the encoded corpus, and the pre-tokenisation pattern.
+"""Part B evidence for the report: training time and machine, fast against
+reference training, the encoded corpus and the pre-tokenisation pattern.
 
-Usage (from the repository root):
-    python -X utf8 -m analysis.training_summary
+    python -m assignment1.analysis.training_summary
 
-Reads, when they exist:
-    tokenizer/urdu_bpe_train_log.json      (train_tokenizer.py)
-    <work>/fast_vs_reference.json          (tests/test_fast_matches_reference.py)
-    <work>/encode_stats.json               (encode_corpus.py)
-    <work>/check_bins.json                 (tools/check_bins.py)
-and writes report/generated/b_training.md and b_pattern.md. Anything not yet
-produced is listed as pending, so the report shows what is missing.
+Reads the training log and the JSON files in the work folder. Anything not yet
+produced is listed as pending.
 """
 import json
 
-import bpe
-from analysis.common import ROOT, md_code, md_table, save
-from tools.datapaths import work_dir
+from assignment1.analysis.common import ROOT, md_code, md_table, save
+from assignment1.tokenizer import bpe
+from assignment1.tools.datapaths import work_dir
 
 
 def load(path):
@@ -41,21 +35,21 @@ def main():
                         f"{m['os']}, Python {m['python']}"],
         ]
     else:
-        pending.append("python -X utf8 train_tokenizer.py")
+        pending.append("python -m assignment1.tokenizer.train_tokenizer")
     if fvr:
         rows += [["Fast vs reference, 1 MB sample",
                   f"{fvr['merges_fast']} merges, identical: {'yes' if fvr['identical'] else 'NO'}; "
                   f"reference {fvr['seconds_reference']:.1f} s, fast {fvr['seconds_fast']:.1f} s "
                   f"({fvr['seconds_reference'] / max(fvr['seconds_fast'], 0.01):.0f}x)"]]
     else:
-        pending.append("python -X utf8 -m unittest tests.test_fast_matches_reference")
+        pending.append("python -m unittest assignment1.tests.test_fast_matches_reference")
     if enc:
         for split, s in enc["splits"].items():
             rows.append([f"{split}.bin", f"{s['tokens']:,} tokens ({s['bin_bytes'] / 1e6:.0f} MB), "
                          f"{s['tokens_per_word']:.2f} tokens/word, {s['bytes_per_token']:.2f} "
                          f"bytes/token, encoded in {s['seconds']:,.0f} s"])
     else:
-        pending.append("python -X utf8 encode_corpus.py")
+        pending.append("python -m assignment1.tokenizer.encode_corpus")
     if bins:
         ok = not bins["problems"]
         detail = "; ".join(f"{s['split']}: max ID {s['max_id']}, "
@@ -63,15 +57,13 @@ def main():
                            for s in bins["splits"])
         rows.append(["check_bins.py", ("passed. " if ok else "FAILED. ") + detail])
     else:
-        pending.append("python -X utf8 tools/check_bins.py")
+        pending.append("python -m assignment1.tools.check_bins")
 
     text = md_table(["Measure", "Value"], rows) if rows else ""
     if pending:
         text += "\n*Pending: " + "; ".join(f"`{p}`" for p in pending) + ".*\n"
     save("b_training.md", text)
-    pattern = bpe.PATTERN
-    save("b_pattern.md", md_code(pattern) + "\n" if pattern else
-         "*Pending: set PATTERN in bpe.py.*\n")
+    save("b_pattern.md", md_code(bpe.PATTERN) + "\n")
 
 
 if __name__ == "__main__":

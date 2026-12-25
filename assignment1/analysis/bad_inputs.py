@@ -1,19 +1,15 @@
 """Question 3: inputs our tokenizer handles badly.
 
-Usage (from the repository root):
-    python -X utf8 -m analysis.bad_inputs
+    python -m assignment1.analysis.bad_inputs
 
-Encodes every candidate in analysis/inputs.py BAD_CANDIDATES (not
-normalised, as a user would type them) with all three tokenizers, ranks them
-by our bytes per token (fewer bytes per token = worse compression), and
-writes the three worst, with how our tokenizer cuts them and why, to
-report/generated/q3.md; all candidates go to q3_all.md and q3.json.
-For comparison, test.txt averages the bytes per token in q2.json.
+Encodes the candidates of analysis/inputs.py with all three tokenizers, ranks
+them by our bytes per token (lower is worse) and writes the three worst, with
+the reason, to report/generated/.
 """
 import json
 
-from analysis.common import GENERATED, OURS, all_tokenizers, md_code, md_piece, md_table, save
-from analysis.inputs import BAD_CANDIDATES
+from assignment1.analysis.common import GENERATED, OURS, all_tokenizers, md_code, md_piece, md_table, save
+from assignment1.analysis.inputs import BAD_CANDIDATES
 
 SHOW = 14
 

@@ -1,21 +1,15 @@
 """Question 2: tokens per word for our tokenizer, GPT-2 and o200k_base.
 
-Usage (from the repository root):
-    python -X utf8 -m analysis.compare
+    python -m assignment1.analysis.compare
 
-Measures, for each tokenizer, on the whole of test.txt (document by document,
-markers left out) and on the seven hand-picked inputs:
-    tokens per word   (fertility; words as in DATA_CARD.md)
-    bytes per token   (UTF-8 bytes of the text / tokens)
-Writes report/generated/q2_test.md, q2_inputs.md, q2_tokens_per_word.png,
-q2_splits.md (how each tokenizer cuts a few words) and q2.json.
-If our tokenizer is not trained yet, only GPT-2 and o200k_base are measured.
+Measures tokens per word and bytes per token on all of test.txt and on the
+seven hand-picked inputs, and writes the tables and a plot to report/generated/.
 """
 import time
 
-from analysis.common import (OURS, all_tokenizers, count_words, iter_docs, md_piece, md_table,
-                             save, setup_matplotlib, split_path)
-from analysis.inputs import normalized_inputs
+from assignment1.analysis.common import (OURS, all_tokenizers, count_words, iter_docs, md_piece,
+                                         md_table, save, setup_matplotlib, split_path)
+from assignment1.analysis.inputs import normalized_inputs
 
 COLORS = {OURS: "#2a6f97", "GPT-2 (gpt2)": "#c44e52", "GPT-4o (o200k_base)": "#9a9a9a"}
 SHOW_SPLITS = ["اُردُو", "پاکستان", "خواہشیں", "یوسفزئی", "1947"]
@@ -33,13 +27,13 @@ def measure(toks, texts):
 
 
 def interpretation(test, inputs, names):
-    """Two or three sentences that follow from the numbers, whatever they are."""
+    """A few sentences that follow from the numbers."""
     gpt2, o200k = names[-2], names[-1]
     g, o = test[gpt2]["tokens_per_word"], test[o200k]["tokens_per_word"]
     if OURS not in test:
         return (f"On test.txt GPT-2 needs {g:.2f} tokens per Urdu word and o200k_base "
                 f"{o:.2f}. Our tokenizer is not trained yet; rerun this script after "
-                "train_tokenizer.py.\n")
+                "the tokenizer training.\n")
     u = test[OURS]["tokens_per_word"]
     text = (f"On test.txt our tokenizer needs {u:.2f} tokens per word, against {g:.2f} for "
             f"GPT-2 ({g / u:.1f} times as many), which falls back to raw bytes for most "
