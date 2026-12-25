@@ -1,0 +1,80 @@
+{
+  "seed": 417,
+  "base_model": "Qwen/Qwen2.5-0.5B",
+  "data_dir": "data/final_project",
+  "output_dir": "data/final_project/cpt_runs",
+  "reports_dir": "reports/final_project/cpt",
+  "report_doc": "docs/final_project/02_continual_pretraining.md",
+  "mixes": ["ur70_en30", "ur80_en20", "ur90_en10"],
+
+  "method": "lora",
+
+  "lora": {
+    "r": 32,
+    "alpha": 64,
+    "dropout": 0.0,
+    "use_rslora": false,
+    "target_modules": ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+  },
+
+  "packing": {
+    "block_size": 1024,
+    "strategy": "bfd_split"
+  },
+
+  "train": {
+    "train_tokens": 30000000,
+    "batch_size": 4,
+    "gradient_accumulation": 4,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.01,
+    "warmup_fraction": 0.05,
+    "lr_scheduler": "cosine",
+    "max_grad_norm": 1.0,
+    "gradient_checkpointing": false,
+    "logging_steps": 20,
+    "eval_points": 10,
+    "save_points": 10,
+    "monitor_tokens": 100000
+  },
+
+  "eval": {
+    "batch_size": 4,
+    "window": 1024,
+    "val_max_tokens": 300000,
+    "bootstrap_samples": 2000,
+    "max_docs": 0
+  },
+
+  "selection": {
+    "max_english_ppl_increase": 0.05
+  },
+
+  "report": {
+    "min_change": 0.01,
+    "min_docs": 30
+  },
+
+  "probe": {
+    "max_new_tokens": 80
+  },
+
+  "hub": {
+    "repo_prefix": "qwen2.5-0.5b-urdu",
+    "license": "cc-by-nc-sa-3.0"
+  },
+
+  "pilot": {
+    "mix": "ur80_en20",
+    "train_tokens": 2000000,
+    "variants": {
+      "lora_r32_lr2e-4": {},
+      "lora_r8": {"lora.r": 8, "lora.alpha": 16},
+      "lora_r64": {"lora.r": 64, "lora.alpha": 128},
+      "lora_r32_lr5e-5": {"train.learning_rate": 0.00005},
+      "lora_r32_lr5e-4": {"train.learning_rate": 0.0005},
+      "qlora_r32": {"method": "qlora"},
+      "full_lr3e-5": {"method": "full", "train.learning_rate": 0.00003}
+    }
+  }
+}

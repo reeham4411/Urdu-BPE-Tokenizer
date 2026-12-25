@@ -186,3 +186,19 @@ python -X utf8 report/build_report.py                # runs analysis/*, writes r
 `tiktoken` is used only in `analysis/`; `bpe.py` imports no tokenizer library. `build_report.py` prints the page count (at most four) and any `TODO` left in `report/report.md`.
 
 `tools/check_corpus_interface.py` checks, from the split files themselves, the facts the tokenizer relies on: the `<|endoftext|>` layout, that the text is already normalised, where ZWNJ occurs, and the share of each source.
+
+## Semester project: contributions
+
+### Zaynab Shahid: continual pre-training
+
+Stage 2 of the project: adapting `Qwen2.5-0.5B` to Urdu without losing English. The code is in [final_project/cpt](final_project/cpt), the method and results in [docs/final_project/02_continual_pretraining.md](docs/final_project/02_continual_pretraining.md).
+
+| Work | What it covers | File |
+|---|---|---|
+| Training | LoRA, QLoRA or full fine-tuning with `transformers`, `peft` and `trl`; sequence packing that keeps documents apart; the same step budget for every mix; resume after a disconnect | `train.py` |
+| Question 1 | One run per mix (70/30, 80/20, 90/10) with identical settings, and an answer written from the measured numbers | `run_all.py`, `report.py` |
+| Loss curves | Training loss, and validation loss on the mix, on Urdu and on English, starting from the base model | `train.py`, `plots.py` |
+| Perplexity | Urdu and English for the base model and every checkpoint, by corpus source, with paired bootstrap intervals | `perplexity.py`, `stats.py` |
+| Best checkpoint | Rule fixed before the runs, chosen on validation data, merged for fine-tuning | `select_best.py` |
+| Hub upload | Script that publishes the adapters and merged model with model cards and licence | `push_to_hub.py` |
+| Beyond the brief | A pilot that compares the training settings, a probe of what each model writes, a Colab notebook and tests | `pilot.py`, `probe.py`, `run_cpt_colab.ipynb`, `tests/test_final_project_cpt.py` |
