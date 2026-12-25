@@ -1,23 +1,18 @@
-"""Write the CPT results from the measured files, and put them into the report section.
-
-Reads reports/final_project/cpt/ (runs/, perplexity.json, best.json,
-probe.json, pilot.json), writes results.md there and replaces the text between
-the results markers in docs/final_project/02_continual_pretraining.md. Every
-number and every sentence about the results comes from those files.
+"""Write the CPT results from the measured files into the report section.
 
     python -m final_project.cpt.report
+
+Reads final_project/reports/cpt/, writes results.md there and replaces the text
+between the results markers in final_project/docs/02_continual_pretraining.md.
+Every number and every sentence about the results comes from those files.
 """
 import argparse
 import os
 
+from assignment1.tools.markdown import table
 from final_project.cpt import common
+
 START, END = "<!-- results:start -->", "<!-- results:end -->"
-
-
-def table(header, rows):
-    lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
-    lines += ["| " + " | ".join(str(c) for c in row) + " |" for row in rows]
-    return "\n".join(lines)
 
 
 def link_base(reports, document):
@@ -33,11 +28,10 @@ def percent(ratio):
 
 
 def direction(comparison, min_change=0.0):
-    """-1: A has clearly lower perplexity, +1: higher, 0: no difference that counts.
+    """-1 if A has clearly lower perplexity than B, +1 if higher, 0 otherwise.
 
-    It counts when the interval excludes "no change" and the change is at least
-    min_change. With many documents even a negligible change has a narrow
-    interval, hence the second condition.
+    A difference counts when its interval excludes "no change" and it is at least
+    min_change, because with many documents even a tiny change has a narrow interval.
     """
     low, high = comparison["ci"]
     if abs(comparison["ratio"] - 1) < min_change:
@@ -61,7 +55,7 @@ def find(perplexity, set_name, model, against):
 
 
 def answer_question_1(cfg, perplexity):
-    """The answer to "does more Urdu help Urdu at the cost of English?", from the held-out comparisons."""
+    """Does more Urdu help Urdu at the cost of English? Answered from held-out comparisons."""
     done = [m for m in cfg["mixes"] if m in perplexity["models"]]
     if len(done) < 2:
         return "Question 1 needs at least two finished mixes."
@@ -136,7 +130,7 @@ def run_section(runs):
         train = [row["loss"] for row in data["log"] if "loss" in row]
         cells = [name, f"{train[-1]:.3f}" if train else "?"]
         for key in ("eval_mix_loss", "eval_urdu_loss", "eval_english_loss"):
-            cells.append(f"{s['base_eval'][key]:.3f} → {s['final_eval'][key]:.3f}")
+            cells.append(f"{s['base_eval'][key]:.3f} to {s['final_eval'][key]:.3f}")
         losses.append(cells)
     out += ["", "### Loss", "", "Validation loss before training (base model) and after it.", "",
             table(["run", "last training loss", "validation, own mix", "validation, Urdu", "validation, English"],
@@ -146,7 +140,7 @@ def run_section(runs):
 
 def perplexity_section(cfg, perplexity):
     models = perplexity["models"]
-    names = [n for n in models]
+    names = list(models)
     rows = []
     for name in names:
         row = [name]

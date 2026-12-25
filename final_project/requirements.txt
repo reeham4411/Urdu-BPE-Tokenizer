@@ -1,4 +1,4 @@
--r ../requirements.txt
+-r ../assignment1/requirements.txt
 datasets>=3.0
 transformers>=4.45
 jinja2>=3.1

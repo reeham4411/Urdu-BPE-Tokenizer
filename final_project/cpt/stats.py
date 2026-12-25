@@ -1,10 +1,9 @@
 """Perplexity statistics and the rule that picks the best checkpoint.
 
-Perplexity is exp(total negative log-likelihood / total tokens). Confidence
-intervals come from resampling documents with replacement. For comparing two
-models the same resampled documents are used for both (a paired bootstrap), so
-the interval reflects the difference between the models rather than how hard
-the documents are. It does not cover the variation between training seeds.
+Perplexity is exp(total negative log-likelihood / total tokens). Intervals are
+bootstrap intervals over documents. To compare two models, the same resampled
+documents are used for both, so the interval reflects the difference between the
+models rather than how hard the documents are. It does not cover seed variation.
 """
 import math
 

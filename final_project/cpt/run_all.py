@@ -1,12 +1,11 @@
 """Run all of stage 2 in order. Finished training runs are skipped.
 
     python -m final_project.cpt.run_all --trial --pilot    # a short check first
-    python -m final_project.cpt.run_all --pilot            # the real runs
+    python -m final_project.cpt.run_all --pilot
     python -m final_project.cpt.run_all
 
---trial uses a small budget and its own folder (cpt_trial, next to the normal
-output folder), so it cannot overwrite real results. Run it first on a new
-machine. Uploading to the Hub is a separate step (final_project.cpt.push_to_hub).
+--trial uses a small budget and its own cpt_trial folder, so it cannot overwrite
+real results. Uploading to the Hub is a separate step (push_to_hub).
 """
 import argparse
 import json
@@ -14,8 +13,8 @@ import os
 import subprocess
 import sys
 
+from final_project import ROOT
 from final_project.cpt import common, report
-from tools.datapaths import ROOT
 
 TRIAL = {
     "train.train_tokens": 200_000,

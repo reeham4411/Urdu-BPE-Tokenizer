@@ -1,10 +1,10 @@
-"""Tests for continual pre-training (final_project/cpt).
+"""Tests for continual pre-training.
 
-None of them downloads anything. The last two classes build a tiny random
-Qwen2 model and tokenizer on the spot and are skipped when torch, peft or trl
-are not installed. The end to end run takes a few minutes on a laptop CPU.
+    python -m unittest final_project.tests.test_cpt
 
-    python -m unittest tests.test_final_project_cpt -v
+Nothing is downloaded. The packing and end-to-end tests build a tiny random
+Qwen2 model and are skipped without torch, peft or trl; the end-to-end one takes
+a few minutes on a CPU.
 """
 import importlib.util
 import json
@@ -16,12 +16,10 @@ import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from final_project.cpt import common, report, stats  # noqa: E402
-from final_project.cpt.perplexity import comparison_pairs, windows  # noqa: E402
-from final_project.cpt.train import budget_steps, merge_log  # noqa: E402
-from tools.datapaths import ROOT  # noqa: E402
+from final_project import ROOT
+from final_project.cpt import common, report, stats
+from final_project.cpt.perplexity import comparison_pairs, windows
+from final_project.cpt.train import budget_steps, merge_log
 
 HEAVY = ("torch", "transformers", "datasets", "peft", "trl", "accelerate", "matplotlib")
 HAVE_HEAVY = all(importlib.util.find_spec(name) for name in HEAVY)

@@ -1,14 +1,15 @@
 """Settings, paths and model loading shared by the CPT scripts.
 
-Importing this module does not import torch or transformers, so the settings,
-selection and reporting code can be tested without them.
+torch and transformers are imported inside functions, so settings, selection
+and reporting can be tested without them.
 """
 import copy
 import json
 import os
 from pathlib import Path
 
-from tools.datapaths import ROOT
+from final_project import ROOT
+from final_project.data_prep.common import read_json
 
 CONFIG_PATH = ROOT / "final_project" / "configs" / "cpt.json"
 METHODS = ("lora", "qlora", "full")
@@ -28,7 +29,7 @@ def set_key(cfg, dotted, value):
 
 
 def parse_override(item):
-    """"a.b=3" -> ("a.b", 3). Values that are not JSON are kept as strings."""
+    """"a.b=3" -> ("a.b", 3). A value that is not JSON stays a string."""
     if "=" not in item:
         raise ValueError(f"expected key=value, got {item!r}")
     key, raw = item.split("=", 1)
@@ -67,7 +68,7 @@ def _resolve(value, env=None):
 
 
 def data_dir(cfg):
-    """Adeena's datasets. CPT_DATA_DIR overrides it."""
+    """The datasets from data preparation. CPT_DATA_DIR overrides the config."""
     return _resolve(cfg["data_dir"], "CPT_DATA_DIR")
 
 
@@ -89,14 +90,6 @@ def report_doc(cfg):
 
 def run_dir(cfg, run_name):
     return output_dir(cfg) / run_name
-
-
-def read_json(path, default=None):
-    path = Path(path)
-    if not path.exists():
-        return default
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
 
 
 def finished_runs(cfg):

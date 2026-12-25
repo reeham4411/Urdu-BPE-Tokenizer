@@ -8,7 +8,7 @@ We train the base model `Qwen/Qwen2.5-0.5B` on the three Urdu and English mixes,
 
 ### Training
 
-Plain next token prediction on the mix, with `transformers`, `peft` and `trl` (`SFTTrainer` in language modelling mode). Every setting is in [cpt.json](../../final_project/configs/cpt.json).
+Plain next token prediction on the mix, with `transformers`, `peft` and `trl` (`SFTTrainer` in language modelling mode). Every setting is in [cpt.json](../configs/cpt.json).
 
 | Setting | Value | Why |
 |---|---|---|
@@ -40,11 +40,11 @@ The rule was fixed before the runs: among the runs whose English validation perp
 
 ## Running it
 
-The full runs need a GPU. [run_cpt_colab.ipynb](../../final_project/cpt/run_cpt_colab.ipynb) does everything on a free Colab or Kaggle T4. From a machine with a GPU, after [data preparation](01_data_preparation.md):
+The full runs need a GPU. [run_cpt_colab.ipynb](../cpt/run_cpt_colab.ipynb) does everything on a free Colab or Kaggle T4. From a machine with a GPU, after [data preparation](01_data_preparation.md):
 
 ```bash
 python -m pip install -r final_project/cpt/requirements.txt
-python -m unittest tests.test_final_project_cpt -v
+python -m unittest final_project.tests.test_cpt -v
 python -m final_project.cpt.run_all --trial --pilot    # short check, results are thrown away
 python -m final_project.cpt.pilot                      # compare settings, update cpt.json if a variant wins
 python -m final_project.cpt.run_all
@@ -57,7 +57,7 @@ Read the pilot table before starting the long runs. `run_all` then runs every st
 | Script | What it does | Output |
 |---|---|---|
 | `cpt.pilot` | Compares the settings on short runs | `pilot.json` |
-| `cpt.train --mix all` | Trains the three mixes | adapters in `data/final_project/cpt_runs/`, `runs/<mix>.json` |
+| `cpt.train --mix all` | Trains the three mixes | adapters in `final_project/data/cpt_runs/`, `runs/<mix>.json` |
 | `cpt.perplexity` | Base model and each run, validation and held-out sets, per source | `perplexity.json`, `per_doc/` |
 | `cpt.select_best` | Applies the rule and merges the best adapter into the base model | `best.json`, `cpt_runs/best_merged/` |
 | `cpt.probe` | Continuations from every model | `probe.json`, `probe.md` |
@@ -65,7 +65,7 @@ Read the pilot table before starting the long runs. `run_all` then runs every st
 | `cpt.report` | Writes the results below from the files above | `results.md` |
 | `cpt.push_to_hub` | Uploads the adapters and the merged model with model cards | `hub.json` |
 
-The names in the last column without a folder are in `reports/final_project/cpt/`. Any setting can be changed on the command line, for example `--set lora.r=16`. `--trial` runs the whole chain on a small budget in a separate `cpt_trial` folder, so it cannot overwrite real results.
+The names in the last column without a folder are in `final_project/reports/cpt/`. Any setting can be changed on the command line, for example `--set lora.r=16`. `--trial` runs the whole chain on a small budget in a separate `cpt_trial` folder, so it cannot overwrite real results.
 
 `cpt.perplexity --extra name=model` scores any other model, such as the fine-tuned one, on the same sets for stage 4.
 
@@ -81,21 +81,21 @@ No runs yet.
 
 | What | Where |
 |---|---|
-| Best CPT checkpoint, merged | `data/final_project/cpt_runs/best_merged/`, or the `qwen2.5-0.5b-urdu-cpt` repository on the Hub |
-| Which run it is and why | `reports/final_project/cpt/best.json` |
-| Perplexity of the base model and all runs | `reports/final_project/cpt/perplexity.json` and the tables above |
-| SFT data | `data/final_project/sft/`, unchanged from data preparation |
+| Best CPT checkpoint, merged | `final_project/data/cpt_runs/best_merged/`, or the `qwen2.5-0.5b-urdu-cpt` repository on the Hub |
+| Which run it is and why | `final_project/reports/cpt/best.json` |
+| Perplexity of the base model and all runs | `final_project/reports/cpt/perplexity.json` and the tables above |
+| SFT data | `final_project/data/sft/`, unchanged from data preparation |
 
 The merged checkpoint loads like any base model, with the Qwen2.5 tokenizer saved next to it:
 
 ```python
-model = AutoModelForCausalLM.from_pretrained("data/final_project/cpt_runs/best_merged")
-tokenizer = AutoTokenizer.from_pretrained("data/final_project/cpt_runs/best_merged")
+model = AutoModelForCausalLM.from_pretrained("final_project/data/cpt_runs/best_merged")
+tokenizer = AutoTokenizer.from_pretrained("final_project/data/cpt_runs/best_merged")
 ```
 
 For run B of question 2, use `Qwen/Qwen2.5-0.5B` with the same data and settings.
 
 * [ ] Pilot and three runs finished
-* [ ] `reports/final_project/cpt/` committed
+* [ ] `final_project/reports/cpt/` committed
 * [ ] Adapters and merged model on the Hub
 * [ ] `best_merged/` uploaded to the shared drive

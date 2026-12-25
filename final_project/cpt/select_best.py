@@ -1,12 +1,10 @@
 """Choose the best CPT checkpoint and prepare it for fine-tuning.
 
-The choice uses validation perplexity only (stats.select_best), with the
-tolerance fixed in the config before any run. The chosen adapter is merged
-into the base model, so fine-tuning can load it like any other model:
-
-    AutoModelForCausalLM.from_pretrained("data/final_project/cpt_runs/best_merged")
-
     python -m final_project.cpt.select_best
+
+Uses validation perplexity only (stats.select_best), with the tolerance fixed in
+the config. The chosen adapter is merged into the base model, so it loads with
+AutoModelForCausalLM.from_pretrained("final_project/data/cpt_runs/best_merged").
 """
 import argparse
 import shutil

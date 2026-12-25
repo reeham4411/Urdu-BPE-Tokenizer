@@ -22,14 +22,14 @@ $env:URDU_CLEAN_DIR = "C:\path\to\clean"      # folder with train.txt, val.txt, 
 $env:PYTHONUTF8 = "1"
 ```
 
-The split files come from the shared drive (they are not in Git). The scripts find them through `tools/datapaths.py`, the same way the Assignment 1 code does. The first run downloads the Qwen2.5 tokenizer (a few MB) and the Hugging Face datasets.
+The split files come from the shared drive (they are not in Git). The scripts find them through `assignment1/tools/datapaths.py`, the same way the Assignment 1 code does. The first run downloads the Qwen2.5 tokenizer (a few MB) and the Hugging Face datasets.
 
 ## Commands
 
 Run these in order. Every setting lives in `final_project/configs/data.json`, so a run can be repeated exactly from the config and the seed (417).
 
 ```powershell
-python -m unittest tests.test_final_project_data -v
+python -m unittest final_project.tests.test_data_prep -v
 python -m final_project.data_prep.check_eval_prompts
 python -m final_project.data_prep.prepare_urdu
 python -m final_project.data_prep.fetch_english
@@ -54,7 +54,7 @@ Reads the three Assignment 1 splits with `corpus_stats.iter_docs` and writes JSO
 | Too few Urdu function words (`textclean.is_urdu_document`) | Arabic or Persian text in the same script |
 | Exact duplicate of a document already kept | Repeated text is memorised instead of learned |
 
-Duplicates are checked across splits in the order test, val, train, so a document that also appears in training is never in the evaluation text. Every document keeps its source from `data/doc_index.tsv` and gets its length in Qwen tokens.
+Duplicates are checked across splits in the order test, val, train, so a document that also appears in training is never in the evaluation text. Every document keeps its source from `assignment1/data/doc_index.tsv` and gets its length in Qwen tokens.
 
 | Assignment 1 file | Output | Used for |
 |---|---|---|
@@ -68,7 +68,7 @@ Streams FineWeb-Edu (`sample-10BT`) with a fixed shuffle seed, so only the kept 
 
 ### build_cpt_mixes.py
 
-Builds one folder per mix under `data/final_project/cpt/`:
+Builds one folder per mix under `final_project/data/cpt/`:
 
 | Mix | Urdu tokens | English tokens |
 |---|---|---|
@@ -122,21 +122,21 @@ Each prompt has an `expected_lang` (the language the answer should be in) and a 
 
 ### data_stats.py
 
-Writes `reports/final_project/data_stats.md` from the JSON reports of the other scripts. It also measures tokens per word on the held-out sets for Qwen and for our Assignment 1 BPE tokenizer.
+Writes `final_project/reports/data_stats.md` from the JSON reports of the other scripts. It also measures tokens per word on the held-out sets for Qwen and for our Assignment 1 BPE tokenizer.
 
 ## Outputs
 
-Generated data goes to `data/final_project/` (not in Git, uploaded to the shared drive). Reports go to `reports/final_project/` (in Git).
+Generated data goes to `final_project/data/` (not in Git, uploaded to the shared drive). Reports go to `final_project/reports/` (in Git).
 
 ```
-data/final_project/
+final_project/data/
   urdu/train.jsonl, val.jsonl, heldout.jsonl
   english/train.jsonl, val.jsonl, heldout.jsonl
   cpt/ur70_en30/train.jsonl, val.jsonl, manifest.json
   cpt/ur80_en20/...
   cpt/ur90_en10/...
   sft/train.jsonl, val.jsonl, chatml_preview.txt
-reports/final_project/
+final_project/reports/
   urdu_prep.json, english_prep.json, cpt_mixes.json, sft.json
   data_stats.md, data_stats.json
 ```
@@ -161,13 +161,13 @@ The SFT dataset has been built (2026-12-21) with the default config:
 
 About 3,700 examples from the Urdu datasets have English prompts with Urdu content (mostly "translate this Urdu sentence into English"). They train the model in both directions, which is why the prompt languages are closer to even than the dataset groups. Known bias: the Urdu side is mostly urdu-instruct, and its `ethics` category (5,581 examples, mostly refusals) is the largest Urdu task. The model may refuse more often in Urdu than in English, and stage 4 should check for this.
 
-The Urdu and CPT tables are produced when the scripts run on the full corpus. Copy them from `reports/final_project/data_stats.md`.
+The Urdu and CPT tables are produced when the scripts run on the full corpus. Copy them from `final_project/reports/data_stats.md`.
 
 ## Handover to Zaynab
 
 * [ ] All seven commands above run without errors and the tests pass
-* [ ] `data/final_project/` uploaded to the shared drive
-* [ ] `reports/final_project/data_stats.md` committed
+* [ ] `final_project/data/` uploaded to the shared drive
+* [ ] `final_project/reports/data_stats.md` committed
 * [ ] Dataset section of the report written from `data_stats.md`
 
 What Zaynab needs:

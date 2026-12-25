@@ -39,32 +39,15 @@ The work runs as a chain. Each member finishes a stage, writes the matching sect
 | `03_supervised_finetuning.md` | SFT (Rameen) | To do |
 | `04_evaluation_and_demo.md` | Evaluation and demo (Laiba) | To do |
 
-## Repository layout for the project
-
-The Assignment 1 code stays where it is at the repository root. Project code lives in `final_project/`, one folder per stage.
-
-| Path | Contents |
-|---|---|
-| `final_project/configs/` | One JSON config per stage (`data.json` for data preparation) |
-| `final_project/data_prep/` | Data preparation scripts (stage 1) |
-| `final_project/eval_prompts/` | The 60 hand written evaluation prompts |
-| `final_project/cpt/` | CPT training code (stage 2) |
-| `final_project/sft/` | SFT training code (stage 3) |
-| `final_project/eval/`, `final_project/demo/` | Evaluation and the Gradio app (stage 4) |
-| `data/final_project/` | Generated datasets, not in Git, shared through the drive |
-| `reports/final_project/` | Small JSON and Markdown reports produced by the scripts |
-| `docs/final_project/` | These documents |
-| `tests/test_final_project_*.py` | Tests for project code |
-
 ## How Assignment 1 is reused
 
 | Assignment 1 piece | Used for |
 |---|---|
 | `train.txt`, `val.txt`, `test.txt` | Urdu CPT pool, CPT validation text, Urdu perplexity set |
-| `data/doc_index.tsv` | Source of every Urdu document, for per source statistics |
-| `normalize.py` | Same spelling for SFT data and evaluation prompts as for the corpus |
-| `textclean.py` | Markup removal, personal data removal and Urdu language checks |
-| `corpus_stats.py` | Reading the split files and counting words |
-| `tokenizer/urdu_bpe.json` | Comparing Qwen's tokens per word with our own Urdu tokenizer |
+| `assignment1/data/doc_index.tsv` | Source of every Urdu document, for per source statistics |
+| `assignment1/corpus/normalize.py` | Same spelling for SFT data and evaluation prompts as for the corpus |
+| `assignment1/corpus/textclean.py` | Markup removal, personal data removal and Urdu language checks |
+| `assignment1/corpus/corpus_stats.py` | Reading the split files and counting words |
+| `assignment1/tokenizer/urdu_bpe.json` | Comparing Qwen's tokens per word with our own Urdu tokenizer |
 
 Our BPE tokenizer is not used to train Qwen, because a pretrained model only works with the tokenizer it was trained with. It serves as the reference that shows how badly Qwen fragments Urdu.

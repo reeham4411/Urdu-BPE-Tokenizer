@@ -1,18 +1,14 @@
 """Tests for the final project data preparation (final_project/data_prep).
 
 These need no downloads. Run from the repository root:
-    python -m unittest tests.test_final_project_data -v
+    python -m unittest final_project.tests.test_data_prep -v
 """
-import os
-import sys
 import unittest
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-
-from final_project.data_prep.build_cpt_mixes import mix_name, take  # noqa: E402
-from final_project.data_prep.build_sft import Decontaminator, check  # noqa: E402
-from final_project.data_prep.check_eval_prompts import problems  # noqa: E402
-from final_project.data_prep.common import (  # noqa: E402
+from final_project.data_prep.build_cpt_mixes import mix_name, take
+from final_project.data_prep.build_sft import Decontaminator, check
+from final_project.data_prep.check_eval_prompts import problems
+from final_project.data_prep.common import (
     EVAL_PROMPTS_PATH, clean_urdu, language_of, load_config, read_jsonl,
     text_key, urdu_share,
 )

@@ -1,10 +1,10 @@
 {
   "seed": 417,
   "base_model": "Qwen/Qwen2.5-0.5B",
-  "data_dir": "data/final_project",
-  "output_dir": "data/final_project/cpt_runs",
-  "reports_dir": "reports/final_project/cpt",
-  "report_doc": "docs/final_project/02_continual_pretraining.md",
+  "data_dir": "final_project/data",
+  "output_dir": "final_project/data/cpt_runs",
+  "reports_dir": "final_project/reports/cpt",
+  "report_doc": "final_project/docs/02_continual_pretraining.md",
   "mixes": ["ur70_en30", "ur80_en20", "ur90_en10"],
 
   "method": "lora",

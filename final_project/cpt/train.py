@@ -1,20 +1,16 @@
 """Continual pre-training of Qwen2.5-0.5B on one Urdu and English mix.
 
-LoRA (or QLoRA, or full fine-tuning) with transformers, peft and trl. TRL's
-SFTTrainer treats a dataset with a "text" column as language modelling: it
-appends <|endoftext|> to every document, tokenizes, and packs the documents
-into fixed blocks. With "bfd_split" packing the documents in a block get their
-own position ids, so one document cannot attend to another.
-
-Every mix is trained for the same number of optimizer steps, computed from
-train.train_tokens, so the runs differ only in the share of Urdu.
-
     python -m final_project.cpt.train --mix ur80_en20
     python -m final_project.cpt.train --mix all
     python -m final_project.cpt.train --mix ur80_en20 --run-name trial --set train.train_tokens=200000
 
-A run that was interrupted (a Colab disconnect) continues from its last
-checkpoint when the same command is run again.
+TRL's SFTTrainer treats a "text" column as language modelling: it appends
+<|endoftext|> to every document and packs the documents into blocks, where
+"bfd_split" keeps their position ids apart so one cannot attend to another.
+
+Every mix gets the same number of optimizer steps, so runs differ only in the
+share of Urdu. An interrupted run resumes from its last checkpoint when the
+same command is run again.
 """
 import argparse
 import json
@@ -73,8 +69,8 @@ def text_dataset(path, max_tokens=0):
 def publish_log(cfg, folder):
     """Copy a finished run's summary and loss log into the reports folder.
 
-    The original stays next to the checkpoints (on Drive when training on
-    Colab), so the reports can be restored after a disconnect.
+    The original stays next to the checkpoints (on Drive with Colab), so the
+    reports can be restored after a disconnect.
     """
     record = common.read_json(folder / "run.json")
     if record:
@@ -94,7 +90,7 @@ def data_files(cfg, mix):
     missing = [str(p) for p in files.values() if not p.exists()]
     if missing:
         raise SystemExit("missing data files:\n  " + "\n  ".join(missing)
-                         + "\nRun the data_prep scripts first (docs/final_project/01_data_preparation.md).")
+                         + "\nRun the data_prep scripts first (final_project/docs/01_data_preparation.md).")
     return files
 
 

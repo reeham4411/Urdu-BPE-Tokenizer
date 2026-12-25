@@ -1,18 +1,23 @@
-# Final project code
+# Semester project code
 
-Code for the semester project: Qwen2.5-0.5B adapted to Urdu and English through continual pre-training and instruction tuning. The project overview, work plan and stage documents are in [docs/final_project](../docs/final_project/README.md).
+Qwen2.5-0.5B adapted to Urdu and English through continual pre-training and instruction tuning. The overview, work plan and stage documents are in [docs](docs/README.md).
 
-| Folder | Stage | Owner |
+| Folder | Contents | Owner |
 |---|---|---|
-| `configs/` | Settings for every stage | All |
+| `configs/` | One JSON file of settings per stage | All |
 | `data_prep/` | 1. Data preparation | Adeena Reeham |
-| `eval_prompts/` | Evaluation prompts (built in stage 1) | Adeena Reeham |
+| `eval_prompts/` | The 60 evaluation prompts, built in stage 1 | Adeena Reeham |
 | `cpt/` | 2. Continual pre-training | Zaynab Shahid |
-| `sft/` | 3. Supervised fine-tuning | Rameen Arshad |
-| `eval/`, `demo/` | 4. Evaluation and demo | Laiba Riaz |
+| `sft/` | 3. Supervised fine-tuning (to be added) | Rameen Arshad |
+| `eval/`, `demo/` | 4. Evaluation and demo (to be added) | Laiba Riaz |
+| `docs/` | One document per stage and the list of data sources | All |
+| `reports/` | Small JSON and Markdown results written by the scripts | All |
+| `tests/` | Tests for each stage | All |
+| `data/` | Generated datasets and checkpoints, not in Git, shared through the drive | |
 
-Run every script from the repository root as a module, for example `python -m final_project.data_prep.prepare_urdu`, so the Assignment 1 modules (`normalize`, `textclean`, `corpus_stats`, `bpe`) can be imported.
+Run every script from the repository root as a module, so that the Assignment 1 modules in `assignment1/` can be imported.
 
 ```powershell
 python -m pip install -r final_project/requirements.txt
+python -m final_project.data_prep.prepare_urdu
 ```

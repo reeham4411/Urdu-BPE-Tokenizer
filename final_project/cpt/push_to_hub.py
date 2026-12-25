@@ -1,11 +1,10 @@
 """Upload the CPT adapters and the merged best checkpoint to the Hugging Face Hub.
 
-Log in first (`hf auth login`, or set HF_TOKEN). Repositories are private
-unless --public is given. --dry-run writes the model cards and lists what
-would be uploaded, without contacting the Hub.
-
     python -m final_project.cpt.push_to_hub --dry-run
     python -m final_project.cpt.push_to_hub
+
+Log in first (hf auth login, or set HF_TOKEN). Repositories are private unless
+--public is given. --dry-run writes the model cards and uploads nothing.
 """
 import argparse
 

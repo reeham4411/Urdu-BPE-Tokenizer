@@ -1,17 +1,15 @@
 """Urdu and English perplexity of the base model and every CPT checkpoint.
 
-Each document is scored token by token. Documents longer than the window are
-cut into pieces, and every piece starts with <|endoftext|> (what precedes a
-document in training), so each token is predicted exactly once and all models
-see the same windows.
-
-Two groups of sets are scored: "val_*" (used to choose the best checkpoint)
-and "heldout_*" (only reported, never used for any choice).
-
     python -m final_project.cpt.perplexity
-    python -m final_project.cpt.perplexity --extra sft=path/or/hub-id     # any other model
+    python -m final_project.cpt.perplexity --extra sft=path/or/hub-id
 
-The second form writes perplexity_extra.json, so the CPT results stay as they are.
+Every token of a document is predicted exactly once. Long documents are cut
+into windows that each start with <|endoftext|>, which is what precedes a
+document in training, and all models see the same windows.
+
+"val_*" sets are used to choose the best checkpoint; "heldout_*" sets are only
+reported. --extra scores another model too and writes perplexity_extra.json, so
+the CPT results stay as they are.
 """
 import argparse
 import time

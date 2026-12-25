@@ -4,7 +4,7 @@ The splits were already cleaned by clean_corpus.py, so this pass runs the same
 Assignment 1 rules again as a check (strip_markup, normalize, scrub_personal,
 is_urdu_document) and adds one rule that matters for a pretrained model:
 documents with broken encoding are dropped. Each document keeps its source
-from data/doc_index.tsv and gets its length in Qwen tokens for the mixing step.
+from assignment1/data/doc_index.tsv and gets its length in Qwen tokens for the mixing step.
 
 The Assignment 1 splits map to the project like this:
     train.txt  ->  urdu/train.jsonl    pool for the CPT mixes
@@ -21,15 +21,17 @@ from collections import Counter
 import regex
 from tqdm import tqdm
 
-from corpus_stats import read_index
+from assignment1.corpus.corpus_stats import read_index
+from assignment1.tools import datapaths
 from final_project.data_prep.common import (
     TokenCounter, batched, clean_urdu, is_urdu_document, iter_docs,
     load_config, out_dir, reports_dir, text_key, urdu_share, write_json,
     write_jsonl,
 )
-from tools.datapaths import ROOT, split_path
 
-MOJIBAKE = regex.compile(r"[ØÙÚÛÃÂ][\u0080-\u00bf\u0152-\u0192\u02c6\u02dc\u2018-\u203a]")
+# UTF-8 read as Latin-1 or Windows-1252.
+MOJIBAKE = regex.compile(r"[\u00d8\u00d9\u00da\u00db\u00c3\u00c2]"
+                         r"[\u0080-\u00bf\u0152-\u0192\u02c6\u02dc\u2018-\u203a]")
 
 
 def check(text, cfg):
@@ -54,7 +56,7 @@ def process_split(split, sources, cfg_all, counter, seen, limit, token_cap=None)
     }
 
     def documents():
-        for pos, raw in enumerate(iter_docs(split_path(split))):
+        for pos, raw in enumerate(iter_docs(datapaths.split_path(split))):
             if limit and pos >= limit:
                 return
             stats["docs_in"] += 1
@@ -101,10 +103,10 @@ def main():
 
     cfg_all = load_config(args.config)
     for split in ("train", "val", "test"):
-        if not split_path(split).exists():
-            raise SystemExit(f"{split_path(split)} not found. Set URDU_CLEAN_DIR to the folder with train.txt, val.txt and test.txt.")
+        if not datapaths.split_path(split).exists():
+            raise SystemExit(f"{datapaths.split_path(split)} not found. Set URDU_CLEAN_DIR to the folder with train.txt, val.txt and test.txt.")
 
-    index = read_index(ROOT / "data" / "doc_index.tsv")
+    index = read_index(datapaths.ROOT / "data" / "doc_index.tsv")
     sources = {split: [row[0] for row in rows] for split, rows in index.items()}
     counter = TokenCounter(cfg_all["tokenizer"])
     seen = set()

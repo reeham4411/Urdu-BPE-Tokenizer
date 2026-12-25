@@ -6,16 +6,18 @@ the BPE tokenizer was trained on.
 """
 import hashlib
 import json
+from pathlib import Path
 
 import regex
 
-from corpus_stats import WORD_RE, iter_docs
-from normalize import normalize
-from textclean import is_urdu_document, scrub_personal, strip_markup, urdu_letter_ratio
-from tools.datapaths import ROOT
+from assignment1.corpus.corpus_stats import WORD_RE, iter_docs
+from assignment1.corpus.normalize import normalize
+from assignment1.corpus.textclean import is_urdu_document, scrub_personal, strip_markup, urdu_letter_ratio
+from assignment1.tools import datapaths
+from final_project import ROOT
 
 CONFIG_PATH = ROOT / "final_project" / "configs" / "data.json"
-BPE_PATH = ROOT / "tokenizer" / "urdu_bpe.json"
+BPE_PATH = datapaths.ROOT / "tokenizer" / "urdu_bpe.json"
 EVAL_PROMPTS_PATH = ROOT / "final_project" / "eval_prompts" / "bilingual_prompts.jsonl"
 
 _SPACES = regex.compile(r"\s+")
@@ -56,6 +58,13 @@ def write_jsonl(path, rows):
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
             count += 1
     return count
+
+
+def read_json(path, default=None):
+    if not Path(path).exists():
+        return default
+    with open(path, encoding="utf-8") as fh:
+        return json.load(fh)
 
 
 def write_json(path, data):
@@ -111,7 +120,7 @@ class TokenCounter:
 
 
 def load_urdu_bpe():
-    from bpe import BPETokenizer
+    from assignment1.tokenizer.bpe import BPETokenizer
 
     return BPETokenizer.load(BPE_PATH)
 

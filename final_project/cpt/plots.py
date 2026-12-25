@@ -1,13 +1,12 @@
 """Figures for the CPT section of the report.
 
+    python -m final_project.cpt.plots
+
     loss_curves.png   training and validation loss of every run
     monitor_ppl.png   Urdu and English validation perplexity during training
     heldout_ppl.png   final held-out perplexity with 95% intervals
 
-The mixes are ordered (more and more Urdu), so they use one blue ramp from
-light to dark, and the base model is grey.
-
-    python -m final_project.cpt.plots
+The mixes are ordered, so they share one blue ramp; the base model is grey.
 """
 import argparse
 import math

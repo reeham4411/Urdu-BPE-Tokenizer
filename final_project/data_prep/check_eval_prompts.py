@@ -10,8 +10,8 @@ rewritten in normalised form.
 import argparse
 from collections import Counter
 
+from assignment1.corpus.normalize import normalize
 from final_project.data_prep.common import EVAL_PROMPTS_PATH, read_jsonl, write_jsonl
-from normalize import normalize
 
 FIELDS = ("id", "lang", "task", "expected_lang", "prompt", "reference")
 TASKS = {"qa", "summarization", "translation"}

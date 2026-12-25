@@ -4,7 +4,7 @@ Every dataset the project uses, what it is used for, and its licence. Licences w
 
 ## Urdu text for continual pre-training
 
-This is the Assignment 1 corpus. Its sources, collection dates and sizes are in the root `DATA_CARD.md` and `source_manifest.csv`.
+This is the Assignment 1 corpus. Its sources, collection dates and sizes are in `assignment1/DATA_CARD.md` and `assignment1/data/source_manifest.csv`.
 
 | Source | Genre | Licence |
 |---|---|---|

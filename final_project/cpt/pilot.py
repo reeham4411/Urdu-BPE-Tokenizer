@@ -1,15 +1,12 @@
 """Short runs that compare training settings before the real ones.
 
-Every variant in config "pilot.variants" is trained on the same mix with the
-same small token budget and compared on validation perplexity only, so the
-held-out sets play no part in choosing the settings. The variants cover the
-LoRA rank, the learning rate, QLoRA and full fine-tuning.
-
     python -m final_project.cpt.pilot
     python -m final_project.cpt.pilot --only lora_r8 lora_r64
 
-The learning rate schedule is squeezed into the short budget, so read the table
-as a comparison between variants, not as the loss a full run will reach.
+Every variant in pilot.variants trains on the same mix with the same small
+budget and is compared on validation perplexity only. The learning rate
+schedule is squeezed into the short budget, so compare variants with each other,
+not with a full run.
 """
 import argparse
 

@@ -1,23 +1,19 @@
 """Let every model continue the same Urdu and English sentence starts.
 
-Perplexity does not show what a model writes. This probe generates greedily
-from each sentence start and measures, per model and language:
-
-  script share  letters that are in the language of the prompt
-  Chinese share characters that are Chinese (Qwen drifts into Chinese)
-  repetition    word trigrams that repeat earlier ones (looping)
-
-The continuations are saved for the qualitative part of the report.
-
     python -m final_project.cpt.probe
+
+Perplexity does not show what a model writes. For each model and language this
+measures the share of letters in the right script, the share of Chinese
+characters (Qwen drifts into Chinese) and the share of repeated word trigrams,
+and saves the continuations for the report.
 """
 import argparse
 
 import regex
 
+from assignment1.corpus.textclean import urdu_letter_ratio
 from final_project.cpt import common
 from final_project.data_prep.common import WORD_RE, write_json
-from textclean import urdu_letter_ratio
 
 PROMPTS = {
     "ur": [

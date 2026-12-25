@@ -8,21 +8,14 @@ how much Qwen fragments Urdu compared with English.
     python -m final_project.data_prep.data_stats
 """
 import argparse
-import json
 from collections import Counter
 from itertools import islice
 
+from assignment1.tools.markdown import table
 from final_project.data_prep.common import (
-    EVAL_PROMPTS_PATH, TokenCounter, count_words, load_config, load_urdu_bpe, out_dir, read_jsonl,
-    reports_dir, write_json,
+    EVAL_PROMPTS_PATH, TokenCounter, count_words, load_config, load_urdu_bpe, out_dir, read_json,
+    read_jsonl, reports_dir, write_json,
 )
-
-
-def load(path):
-    if not path.exists():
-        return None
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
 
 
 def tokens_per_word(path, counter, bpe, docs):
@@ -32,12 +25,6 @@ def tokens_per_word(path, counter, bpe, docs):
     ours = sum(len(bpe.encode(r["text"])) for r in rows)
     return {"docs": len(rows), "words": words,
             "qwen_per_word": round(qwen / words, 3), "urdu_bpe_per_word": round(ours / words, 3)}
-
-
-def table(header, rows):
-    lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
-    lines += ["| " + " | ".join(str(c) for c in row) + " |" for row in rows]
-    return "\n".join(lines)
 
 
 def millions(n):
@@ -53,8 +40,8 @@ def main():
     cfg = load_config(args.config)
     rep = reports_dir(cfg)
     base = out_dir(cfg)
-    urdu, english = load(rep / "urdu_prep.json"), load(rep / "english_prep.json")
-    mixes, sft = load(rep / "cpt_mixes.json"), load(rep / "sft.json")
+    urdu, english = read_json(rep / "urdu_prep.json"), read_json(rep / "english_prep.json")
+    mixes, sft = read_json(rep / "cpt_mixes.json"), read_json(rep / "sft.json")
     out = ["# Final project data statistics", "", f"Token counts use the `{cfg['tokenizer']}` tokenizer.", ""]
     summary = {}
 
