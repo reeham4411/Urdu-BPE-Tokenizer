@@ -1,36 +1,24 @@
 """Clean the raw Urdu sources and write train.txt, val.txt and test.txt.
 
-Usage (from the repository root):
-    python clean_corpus.py
-    python clean_corpus.py --raw data/raw --out data/clean --seed 1337
+    python -m assignment1.corpus.clean_corpus
+    python -m assignment1.corpus.clean_corpus --raw data/raw --out data/clean --seed 1337
 
-Input is data/raw/<source>/*.txt as left by the collection scripts. A source is
-either a folder of one-document-per-file text (Wikipedia, Wikisource) or a
-"line source" such as UFAL, which is one huge file of one sentence per line.
-Line sources are cut into documents at blank lines, or every --chunk-lines
-lines when there are no blank lines.
+Each folder of the raw directory is one source, with one document per file, or
+one sentence per line for "line sources" such as UFAL, which are cut into
+documents at blank lines or every --chunk-lines lines.
 
-Steps, in order (each one logs the bytes it removed):
-    1. markup        strip HTML, wiki markup, entities, <|endoftext|> strings
-    2. normalize     normalize.normalize (Unicode, digits, whitespace)
-    3. tail          cut reference and link sections of encyclopedia articles
-    4. personal      remove URLs, e-mails, handles, phone and ID numbers
-    5. language      drop lines that are mostly not Urdu
-    6. non-Urdu doc  drop documents in Arabic script that are not Urdu
-    7. exact dup     drop documents identical to an earlier one
-    8. boilerplate   drop lines that occur in many different documents
-    9. near dup      drop documents whose lines were mostly seen before
-   10. short         drop documents with very few words
-   11. split         98/1/1 by document with a fixed seed, per source
+Steps, each logging the bytes it removed:
+    markup, normalisation, reference sections, personal data, non-Urdu lines,
+    non-Urdu documents, exact duplicates, boilerplate lines, near duplicates,
+    short documents, then a 98/1/1 split by document inside each source.
 
-Everything runs in one process, because lines are compared through Python's
-hash(), which is only stable inside a process.
+Everything runs in one process because lines are compared by hash(), which is
+only stable within a process.
 """
 import argparse
 import array
 import collections
 import json
-import os
 import platform
 import random
 import shutil
@@ -41,11 +29,9 @@ from pathlib import Path
 import numpy as np
 from tqdm import tqdm
 
-import normalize as N
-import textclean as T
-
-ROOT = Path(__file__).resolve().parent
-END = T.END_OF_TEXT
+from assignment1.corpus import normalize as N
+from assignment1.corpus import textclean as T
+from assignment1.tools.datapaths import END_OF_TEXT as END, ROOT
 FULL_STOP = chr(0x06D4)  # Urdu full stop
 RECORD_SEP = "\x1e"  # removed by normalize, so it never occurs inside a document
 
@@ -76,9 +62,7 @@ def nbytes(text):
     return len(text.encode("utf-8"))
 
 
-# ---------------------------------------------------------------------------
 # Reading
-# ---------------------------------------------------------------------------
 def iter_file_docs(folder, limit):
     """One document per file. Yields (doc_id, raw_bytes, text)."""
     used = 0
@@ -116,9 +100,7 @@ def iter_line_docs(folder, chunk_lines, limit):
             return
 
 
-# ---------------------------------------------------------------------------
 # Stage 1: per-document cleaning
-# ---------------------------------------------------------------------------
 class SourceStats:
     def __init__(self, name, cfg):
         self.name = name
@@ -239,9 +221,7 @@ def read_records(path):
                 block.append(line)
 
 
-# ---------------------------------------------------------------------------
 # Stage 2: corpus-wide steps
-# ---------------------------------------------------------------------------
 def boilerplate_hashes(line_hashes, min_docs):
     arr = np.frombuffer(line_hashes, dtype=np.int64)
     if not len(arr):
@@ -251,8 +231,10 @@ def boilerplate_hashes(line_hashes, min_docs):
 
 
 def stage2(name, path, st, boiler, seen_lines, args, work_dir, examples):
-    """Boilerplate, near duplicates, short documents. Returns the index of
-    surviving documents as (offset, length) pairs into <name>.final."""
+    """Remove boilerplate lines, near duplicates and short documents.
+
+    Returns the output file and an (offset, length, lines) entry per document.
+    """
     final_path = work_dir / f"{name}.final"
     index = []
     with final_path.open("wb") as out:
@@ -290,9 +272,7 @@ def stage2(name, path, st, boiler, seen_lines, args, work_dir, examples):
     return final_path, index
 
 
-# ---------------------------------------------------------------------------
 # Split and write
-# ---------------------------------------------------------------------------
 def assign_splits(sizes, seed, val_frac, test_frac):
     """sizes: {source: n_docs}. Returns {source: (train_ids, val_ids, test_ids)}.
     Each source is shuffled on its own so every genre appears in all splits."""
@@ -338,9 +318,7 @@ def write_splits(out_dir, finals, indexes, splits, seed):
     return summary
 
 
-# ---------------------------------------------------------------------------
 # Reports
-# ---------------------------------------------------------------------------
 def build_report(stats, summary, args, elapsed, boiler_count, examples):
     totals = collections.Counter()
     removed = collections.Counter()
@@ -413,13 +391,12 @@ def write_markdown(report, path):
     path.write_text("\n".join(lines), encoding="utf-8")
 
 
-# ---------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--raw", type=Path, default=ROOT / "data" / "raw")
     ap.add_argument("--out", type=Path, default=ROOT / "data" / "clean")
     ap.add_argument("--work", type=Path, default=ROOT / "data" / "interim")
-    ap.add_argument("--reports", type=Path, default=ROOT / "reports")
+    ap.add_argument("--reports", type=Path, default=ROOT / "results")
     ap.add_argument("--sources", nargs="*", help="folders of --raw to use (default: all)")
     ap.add_argument("--line-source", action="append", default=[],
                     help="treat this source as one sentence per line (repeatable)")

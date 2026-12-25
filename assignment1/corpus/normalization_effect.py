@@ -1,13 +1,9 @@
 """Measure how much normalisation shrinks the vocabulary.
 
-Usage (from the repository root):
-    python normalization_effect.py --input data/raw/ufal/document_000000.txt --mb 100
-    python normalization_effect.py --input data/raw --mb 50 --markdown reports/normalization_effect.md
+    python -m assignment1.corpus.normalization_effect --input data/raw --mb 50
 
-Reads about --mb megabytes of raw text (a file, or every .txt under a folder),
-counts the distinct words before and after normalize(), and lists the most
-frequent words whose spelling changes. Without normalisation a tokenizer sees
-each spelling variant as a different word and spends merges on all of them.
+Counts the distinct words of about --mb megabytes of raw text before and after
+normalize(), and lists the most frequent words whose spelling changes.
 """
 import argparse
 import collections
@@ -16,7 +12,7 @@ from pathlib import Path
 
 import regex
 
-from normalize import normalize
+from assignment1.corpus.normalize import normalize
 
 STOP = chr(0x06D4)  # Urdu full stop
 WORD_RE = regex.compile(r"[\p{L}\p{M}\p{N}\u200c]+")
@@ -62,7 +58,6 @@ def main():
         norm_counts.update(WORD_RE.findall(normalize(text)))
         total_tokens += len(raw_words)
 
-    # A word is "changed" if normalising it alone gives a different spelling.
     for word, n in raw_counts.items():
         new = normalize(word)
         if new != word:

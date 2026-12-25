@@ -1,16 +1,9 @@
 """Unicode normalisation for Urdu text.
 
-normalize(text) is a pure function: the same input always gives the same
-output, and normalize(normalize(x)) == normalize(x). It is applied to the
-corpus before training and is deliberately kept outside the tokenizer, so
-that decode(encode(text)) == text holds for whatever string is passed in.
-
-Only the standard library is used. Every rule is listed in RULES together with
-the characters it touches, so the cleaning script can count how often each
-rule fired (see rule_counts).
-
-The file is ASCII only. Code points are written as escapes and named in
-comments.
+normalize(text) is pure and idempotent. It is applied to the corpus before
+training and kept outside the tokenizer, so decode(encode(text)) == text still
+holds. RULES lists the characters each rule touches, which lets the cleaning
+report count how often it fired. Code points are written as escapes.
 """
 import re
 import unicodedata
@@ -18,9 +11,7 @@ import unicodedata
 ZWNJ = "\u200c"
 _ZWNJ_KEEP = "\ue000"  # private-use placeholder, removed from input first
 
-# ---------------------------------------------------------------------------
 # Letter variants (one-to-one maps)
-# ---------------------------------------------------------------------------
 LETTER_MAP = {
     "\u064a": "\u06cc",  # Arabic yeh -> Farsi (Urdu) yeh
     "\u0649": "\u06cc",  # alef maksura -> Farsi yeh
@@ -36,9 +27,7 @@ LETTER_MAP = {
 # U+06C1 (heh goal) and U+06BE (do-chashmi heh) are different letters and are
 # never merged, so there is no entry for U+06BE.
 
-# ---------------------------------------------------------------------------
 # Digits: one convention, ASCII 0-9
-# ---------------------------------------------------------------------------
 DIGIT_MAP = {}
 for _i in range(10):
     DIGIT_MAP[chr(0x0660 + _i)] = str(_i)  # Arabic-Indic
@@ -49,9 +38,7 @@ NUMBER_PUNCT_MAP = {
     "\u066c": ",",  # Arabic thousands separator
 }
 
-# ---------------------------------------------------------------------------
 # Punctuation that only differs in typography
-# ---------------------------------------------------------------------------
 PUNCT_MAP = {
     "\u201c": '"', "\u201d": '"', "\u201e": '"', "\u201f": '"',
     "\u00ab": '"', "\u00bb": '"',
@@ -62,9 +49,7 @@ PUNCT_MAP = {
     "\u2026": "...",
 }
 
-# ---------------------------------------------------------------------------
 # Characters removed outright
-# ---------------------------------------------------------------------------
 TATWEEL = {"\u0640"}
 INVISIBLE = {
     "\u200b",  # zero width space
@@ -92,9 +77,7 @@ CONTROLS.discard("\x85")
 PRIVATE_USE = {chr(c) for c in range(0xE000, 0xF900)}
 SURROGATES = {chr(c) for c in range(0xD800, 0xE000)}
 
-# ---------------------------------------------------------------------------
 # Whitespace
-# ---------------------------------------------------------------------------
 SPACE_CHARS = {"\t", "\u00a0", "\u1680", "\u202f", "\u205f", "\u3000"}
 SPACE_CHARS.update(chr(c) for c in range(0x2000, 0x200B))
 NEWLINE_CHARS = {"\r", "\x0b", "\x0c", "\x85", "\u2028", "\u2029"}
@@ -178,7 +161,7 @@ _NEWLINES_RE = re.compile("\n{2,}")
 
 
 def normalize(text):
-    """Return the normalised form of text (see the module docstring)."""
+    """Return the normalised form of text."""
     if not text:
         return ""
     if not text.isascii():
@@ -234,8 +217,7 @@ def _fold_char(match):
 
 
 def rule_counts(char_counter):
-    """Map rule name -> number of characters in char_counter that the rule
-    touches. char_counter is a collections.Counter over raw characters."""
+    """Rule name -> number of characters in the Counter that the rule touches."""
     return {name: sum(char_counter.get(ch, 0) for ch in chars)
             for name, chars in RULES.items()}
 

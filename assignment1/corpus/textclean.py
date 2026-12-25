@@ -1,22 +1,16 @@
-"""Text-level cleaning rules used by clean_corpus.py.
+"""Text cleaning rules used by clean_corpus.
 
-Each function works on one document (a str) and has no side effects, so the
-rules can be tested on their own (tests/test_textclean.py).
-
-Order used by the pipeline:
-    strip_markup -> normalize.normalize -> cut_tail_sections -> scrub_personal
-    -> filter_lines -> is_urdu_document
+Each function takes one document and has no side effects. The pipeline order is
+strip_markup, normalize, cut_tail_sections, scrub_personal, filter_lines,
+is_urdu_document.
 """
 import html
 import re
 
-from normalize import normalize
+from assignment1.corpus.normalize import normalize
+from assignment1.tools.datapaths import END_OF_TEXT
 
-END_OF_TEXT = "<|endoftext|>"
-
-# ---------------------------------------------------------------------------
-# 1. Markup extraction
-# ---------------------------------------------------------------------------
+# Markup extraction
 _COMMENT_RE = re.compile(r"<!--.*?-->", re.S)
 _SCRIPT_RE = re.compile(r"<(script|style)\b.*?</\1\s*>", re.S | re.I)
 _REF_RE = re.compile(r"<ref\b[^>]*?/>|<ref\b[^>]*>.*?</ref\s*>", re.S | re.I)
@@ -55,11 +49,10 @@ _BLANK_LINES_RE = re.compile(r"\n{3,}")
 
 
 def strip_markup(text, wiki=False):
-    """Remove HTML, and for wiki sources the wiki markup that is left over.
+    """Remove HTML and, for wiki sources, leftover wiki markup.
 
-    The text is plain on return except for line structure. Literal
-    <|endoftext|> strings are removed so they cannot be mistaken for the
-    document separator later.
+    Literal <|endoftext|> strings are removed so they cannot be mistaken for
+    the document separator.
     """
     if END_OF_TEXT in text:
         text = text.replace(END_OF_TEXT, " ")
@@ -105,9 +98,7 @@ def _strip_wiki(text):
     return _BLANK_LINES_RE.sub("\n\n", text)
 
 
-# ---------------------------------------------------------------------------
-# 3. Trailing sections of encyclopedia articles
-# ---------------------------------------------------------------------------
+# Trailing sections of encyclopedia articles
 # These headings introduce references, link lists and navigation, which are not
 # running Urdu prose. Everything from the first such heading onwards is cut.
 _TAIL_HEADINGS = {
@@ -144,9 +135,7 @@ def cut_tail_sections(text):
     return text
 
 
-# ---------------------------------------------------------------------------
-# 3b. Links and personal data
-# ---------------------------------------------------------------------------
+# Links and personal data
 _URL_RE = re.compile(r"(?:https?://|ftp://|www\.)\S+", re.I)
 _BARE_DOMAIN_RE = re.compile(
     r"(?<![\w.@])[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.(?:com|net|org|pk|info|edu|gov|co|tv|me)\b(?:/\S*)?",
@@ -166,8 +155,7 @@ _SPACES_RE = re.compile(r"[ \t]{2,}")
 def scrub_personal(text):
     """Remove URLs, e-mail addresses, @handles and phone or ID numbers.
 
-    Returns (text, counts) where counts is a dict with the number of removals
-    for each kind.
+    Returns (text, counts), with the number of removals of each kind.
     """
     counts = {"url": 0, "email": 0, "handle": 0, "phone": 0}
     if "@" in text:
@@ -184,9 +172,7 @@ def scrub_personal(text):
     return text, counts
 
 
-# ---------------------------------------------------------------------------
-# 4. Language filtering
-# ---------------------------------------------------------------------------
+# Language filtering
 # Letters of the Arabic script as used for Urdu (no marks, digits or
 # punctuation), plus Arabic Supplement.
 _URDU_LETTER_RE = re.compile(
@@ -208,11 +194,9 @@ def urdu_letter_ratio(line):
 def filter_lines(text, min_ratio=0.5, min_urdu_letters=2):
     """Keep lines that are mostly Urdu script.
 
-    The ratio is Urdu letters over all letters, so English words inside an Urdu
-    sentence only lower it a little. A line is dropped when fewer than
-    min_ratio of its letters are Urdu, or when it has fewer than
-    min_urdu_letters Urdu letters (numbers only, symbols only, one stray
-    character). Returns (text, lines_in, lines_dropped).
+    A line needs at least min_urdu_letters Urdu letters, and they must be at
+    least min_ratio of all its letters, so a few English words are fine.
+    Returns (text, lines_in, lines_dropped).
     """
     kept = []
     dropped = 0

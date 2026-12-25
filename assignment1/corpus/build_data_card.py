@@ -1,14 +1,10 @@
-"""Write DATA_CARD.md from the measured reports.
+"""Write DATA_CARD.md and docs/DATA_CARD_full.md from the measured reports.
 
-Usage (from the repository root, after clean_corpus.py and corpus_stats.py):
-    python build_data_card.py
+    python -m assignment1.corpus.build_data_card
 
-Reads source_manifest.csv (sources, licences, dates), reports/cleaning_report.json
-and reports/corpus_stats.json. It also writes the cleaned size of every source
-back into the cleaned_mb column of source_manifest.csv.
-
-The tables are generated so that no number in the card is typed by hand. The
-wording of the notes lives in this file; edit it here, not in DATA_CARD.md.
+Reads data/source_manifest.csv, results/cleaning_report.json and
+results/corpus_stats.json, and fills the cleaned_mb column of the manifest.
+No number in the card is typed by hand; edit the wording here, not in the card.
 """
 import argparse
 import csv
@@ -16,10 +12,9 @@ import json
 import time
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
+from assignment1.tools.datapaths import ROOT
 
-# Short labels for the one-page card; the full wording is in source_manifest.csv
-# and docs/DATA_CARD_full.md.
+# Short labels for the one-page card.
 SHORT_NAMES = {"ufal": "UFAL UrMonoCorp", "urwiki": "Wikipedia (API)",
                "urwikisource": "Wikisource (API)", "wikipedia_dump": "Wikipedia dump"}
 SHORT_LICENCES = {"ufal": "CC BY-NC-SA 3.0", "urwiki": "CC BY-SA 4.0",
@@ -66,9 +61,11 @@ def save_manifest(path, rows, cleaned):
 
 
 def build(manifest, report, stats, note="", full=True):
-    """The card as Markdown. full=False gives the one-page card the handout asks for
-    (sources, totals, cleaning steps, gaps); full=True adds the per-source detail and
-    the normalisation decisions."""
+    """The data card as Markdown.
+
+    full=False gives the one-page card (sources, totals, cleaning steps, gaps);
+    full=True adds per-source detail and the normalisation decisions.
+    """
     sources = report["per_source"]
     totals = report["totals"]
     removed = report["bytes_removed"]
@@ -258,9 +255,9 @@ def gaps_compact(active, by_id, stats, report, t):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--manifest", type=Path, default=ROOT / "source_manifest.csv")
-    ap.add_argument("--report", type=Path, default=ROOT / "reports" / "cleaning_report.json")
-    ap.add_argument("--stats", type=Path, default=ROOT / "reports" / "corpus_stats.json")
+    ap.add_argument("--manifest", type=Path, default=ROOT / "data" / "source_manifest.csv")
+    ap.add_argument("--report", type=Path, default=ROOT / "results" / "cleaning_report.json")
+    ap.add_argument("--stats", type=Path, default=ROOT / "results" / "corpus_stats.json")
     ap.add_argument("--out", type=Path, default=ROOT / "DATA_CARD.md")
     ap.add_argument("--full-out", type=Path, default=ROOT / "docs" / "DATA_CARD_full.md",
                     help="the longer card with per-source detail and normalisation decisions")

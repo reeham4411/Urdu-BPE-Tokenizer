@@ -1,27 +1,16 @@
 """Show what normalize() does to typical Urdu spelling problems.
 
-Usage (from the repository root):
-    python normalization_cases.py
-    python normalization_cases.py --tokenizer path/to/tokenizer.json   # after Part B
-    python normalization_cases.py --markdown reports/normalization_cases.md
+    python -m assignment1.corpus.normalization_cases
+    python -m assignment1.corpus.normalization_cases --tokenizer tokenizer.json --markdown cases.md
 
-For each case it prints the raw and normalised text, their sizes in UTF-8 bytes
-and, when a tokenizer is available, the number of tokens before and after. A
-case where raw text costs more tokens than normalised text is a place where
-skipping normalisation would hurt the vocabulary. A case where the tokenizer
-still needs many tokens after normalisation is a candidate for Part C,
-question 3.
-
-Tokenizer sources, tried in order: the file given with --tokenizer (loaded with
-BPETokenizer from bpe.py), then tiktoken's o200k_base if it is installed.
+Prints each case raw and normalised, with sizes in bytes and, given a tokenizer
+(or with tiktoken installed), the number of tokens before and after.
 """
 import argparse
 import sys
 from pathlib import Path
 
-from normalize import normalize
-
-ROOT = Path(__file__).resolve().parent
+from assignment1.corpus.normalize import normalize
 
 YEH_ARABIC = chr(0x064A)
 ALEF_MAKSURA = chr(0x0649)
@@ -60,12 +49,10 @@ CASES = [
 
 
 def load_tokenizer(path):
-    """Return a function str -> list of ids, and a label, or (None, None)."""
+    """(encode function, label) for our tokenizer, else o200k_base if installed."""
     if path:
-        sys.path.insert(0, str(ROOT))
-        from bpe import BPETokenizer  # written in Part B
-        tok = BPETokenizer.load(path) if hasattr(BPETokenizer, "load") else BPETokenizer(path)
-        return tok.encode, "our BPE"
+        from assignment1.tokenizer.bpe import BPETokenizer
+        return BPETokenizer.load(path).encode, "our BPE"
     try:
         import tiktoken
         enc = tiktoken.get_encoding("o200k_base")
@@ -85,7 +72,7 @@ def codepoints(text, limit=14):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--tokenizer", help="saved tokenizer file from Part B")
+    ap.add_argument("--tokenizer", help="saved tokenizer file")
     ap.add_argument("--markdown", type=Path, help="also write the table to this file")
     args = ap.parse_args()
 

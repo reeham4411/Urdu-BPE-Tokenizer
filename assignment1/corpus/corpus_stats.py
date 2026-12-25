@@ -1,19 +1,11 @@
 """Measure and audit the cleaned corpus.
 
-Usage (from the repository root):
-    python corpus_stats.py
-    python corpus_stats.py --clean data/clean --out reports/corpus_stats.json
+    python -m assignment1.corpus.corpus_stats
 
-Reads train.txt, val.txt, test.txt and doc_index.tsv written by clean_corpus.py
-and reports, per split and per source: megabytes, documents, words and unique
-words. A "word" is a run of letters, combining marks, digits or ZWNJ, so
-punctuation never counts as a word and a diacritic never splits one.
-
-It also audits the files, so the numbers can be trusted:
-    * every document ends with <|endoftext|> and none is empty,
-    * the files are valid UTF-8,
-    * none of the characters that normalize.py removes or maps is left,
-    * the out-of-vocabulary rate of val and test against train.
+Reports megabytes, documents, words and unique words per split and per source.
+A word is a run of letters, marks, digits or ZWNJ. It also checks that every
+document ends with <|endoftext|> and is not empty, that no character removed by
+normalize is left, and how many val and test words are missing from train.
 """
 import argparse
 import collections
@@ -25,10 +17,8 @@ from pathlib import Path
 
 import regex
 
-import normalize as N
-from textclean import END_OF_TEXT
-
-ROOT = Path(__file__).resolve().parent
+from assignment1.corpus import normalize as N
+from assignment1.tools.datapaths import END_OF_TEXT, ROOT
 SPLITS = ("train", "val", "test")
 WORD_RE = regex.compile(r"[\p{L}\p{M}\p{N}\u200c]+")
 SEP = "\n" + END_OF_TEXT + "\n"
@@ -77,7 +67,7 @@ def percentile(sorted_values, q):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--clean", type=Path, default=ROOT / "data" / "clean")
-    ap.add_argument("--out", type=Path, default=ROOT / "reports" / "corpus_stats.json")
+    ap.add_argument("--out", type=Path, default=ROOT / "results" / "corpus_stats.json")
     args = ap.parse_args()
 
     started = time.time()
@@ -146,7 +136,7 @@ def main():
     for ch, n in char_counts.items():
         cat = unicodedata.category(ch)
         if cat[0] == "L":
-            name = "urdu_script" if "؀" <= ch <= "ۿ" or "ݐ" <= ch <= "ݿ" else (
+            name = "urdu_script" if "\u0600" <= ch <= "\u06ff" or "\u0750" <= ch <= "\u077f" else (
                 "latin" if ch.isascii() or unicodedata.name(ch, "").startswith("LATIN") else "other")
             letters[name] += n
         elif cat == "Nd":
