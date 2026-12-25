@@ -2,13 +2,18 @@
 .venv/
 __pycache__/
 *.pyc
-data/raw/
-data/downloads/
-data/clean/
-data/interim/
-evidence/logs/
-data/bpe_work/
 *.bin
-report/report.html
 v1_backup/
-data/final_project/
+
+# Assignment 1: collected and derived data
+assignment1/data/raw/
+assignment1/data/raw_stubs/
+assignment1/data/downloads/
+assignment1/data/clean/
+assignment1/data/interim/
+assignment1/data/bpe_work/
+assignment1/evidence/logs/
+assignment1/report/report.html
+
+# Semester project: datasets and checkpoints (a folder, or a link on Colab)
+final_project/data
