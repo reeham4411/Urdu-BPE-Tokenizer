@@ -1,4 +1,4 @@
-# DATA CARD — Urdu BPE Corpus
+# DATA CARD: Urdu BPE Corpus
 
 **Status (11 October 2026):** Raw/source-extracted collection complete; corpus cleaning, deduplication, final splits and cleaned-size verification are pending. Sizes below are decimal MB (1 MB = 1,000,000 bytes), based on the latest reported collection output, not newly remeasured files.
 
@@ -16,6 +16,6 @@
 
 Early sequential Wikipedia collection was dominated by near-templated asteroid entries. Later random and longer-article collection broadened topics but may still overrepresent geography, biographies, encyclopedic style, lists and recurring templates. Wikisource samples contain poetry and literary prose that may overrepresent formal or historical language; individual-work rights require review. UFAL was released in 2014, so its language and topic mix may not reflect current Urdu. Roman Urdu, everyday conversation, regional varieties and contemporary code-mixing may be underrepresented. Extracted material can retain empty headings, Wikipedia categories, HTML tags, metadata, repeated boilerplate and spacing inconsistencies. Quantify these limitations after cleaning and deduplication.
 
-## Cleaning steps, normalization and corpus totals — Member 2 to complete
+## Cleaning steps, normalization and corpus totals (Member 2 to complete)
 
 Record extraction/HTML cleanup, Unicode mappings, Urdu-language filtering, exact document deduplication and repeated-line removal, with **bytes removed at each step**. Explain ZWNJ and digit conventions. Report final **cleaned MB, document count, word count, unique-word count**, and fixed-seed **98%/1%/1% document-level** train/validation/test split with `<|endoftext|>` after each document.

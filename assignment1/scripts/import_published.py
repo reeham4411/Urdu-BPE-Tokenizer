@@ -1,23 +1,22 @@
-"""Import locally downloaded UTF-8 plain-text corpus without loading it into RAM.
+"""Copy a downloaded UTF-8 plain-text corpus into data/raw without loading it into memory.
 
-Example:
-    python scripts/import_published.py --input "data/downloads/ufal/urdu-plain-text-corpus" --source ufal
+    python -m assignment1.scripts.import_published --input data/downloads/ufal/urdu-plain-text-corpus --source ufal
 
-Preserves the original, validates UTF-8 incrementally, and removes an optional
-UTF-8 BOM. It does not normalize or infer document boundaries.
+The original is kept, the UTF-8 is validated and a byte order mark is removed.
+Text is not normalised or split into documents.
 """
 import argparse
 import codecs
 import os
 from pathlib import Path
 
-from common import ROOT
+from assignment1.scripts.common import ROOT
 
 CHUNK_SIZE = 1024 * 1024  # 1 MiB
 
 
 def copy_utf8(source: Path, target: Path) -> int:
-    """Stream source to target safely; return written byte count."""
+    """Stream source to target and return the number of bytes written."""
     tmp = target.with_name(target.name + '.partial')
     decoder = codecs.getincrementaldecoder('utf-8-sig')(errors='strict')
     total = 0

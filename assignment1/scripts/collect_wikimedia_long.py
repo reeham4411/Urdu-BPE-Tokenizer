@@ -1,21 +1,19 @@
-"""Collect longer Urdu Wikimedia pages with respectful batched API requests.
+"""Collect longer random Urdu Wikipedia or Wikisource pages through the Wikimedia API.
 
-Run from project root:
-python scripts/collect_wikimedia_long.py --project urwiki --target-mb 55 --batch-size 10 --max-pages 20 --max-attempts 20
+    python -m assignment1.scripts.collect_wikimedia_long --project urwiki --target-mb 55
 
-Requires existing scripts/common.py and .env; does not overwrite existing page IDs.
+Needs a .env with a contact address (see .env.example). Pages already saved are
+never overwritten, so the same command resumes a stopped run.
 """
 import argparse
 import os
-import random
 import time
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
-from pathlib import Path
 from urllib.parse import quote
 
 import requests
-from common import (
+from assignment1.scripts.common import (
     ROOT, require_config, clean_wikitext, urdu_ratio,
     append_csv, directory_size, timestamp,
 )
@@ -43,7 +41,7 @@ def retry_after_seconds(value):
 
 
 def fetch_batch(session, url, params, delay, retries=5):
-    """Serial requests, delay after each attempt, retry transient faults only."""
+    """One API request, retried only on transient errors, with a delay after each try."""
     for attempt in range(retries + 1):
         response = None
         try:
@@ -114,8 +112,7 @@ def run(project, target_mb, min_wiki_bytes, min_text_bytes,
                 break
             if max_attempts and api_calls >= max_attempts:
                 break
-            # Each new batch has a new random starting point; the pages in a
-            # batch are adjacent in the wiki's underlying random ordering.
+            # Pages in one batch are adjacent in the wiki's random order.
             params = {
                 'action': 'query', 'format': 'json', 'formatversion': '2',
                 'generator': 'random', 'grnnamespace': '0',
@@ -125,8 +122,7 @@ def run(project, target_mb, min_wiki_bytes, min_text_bytes,
                 'prop': 'revisions', 'rvprop': 'ids|content', 'rvslots': 'main',
                 'maxlag': str(maxlag),
             }
-            # Resume an incomplete API batch using its continuation token.
-            # No persistence needed: already saved page IDs are deduplicated.
+            # Follow continuation tokens until the batch is complete.
             while True:
                 if max_attempts and api_calls >= max_attempts:
                     break
@@ -163,7 +159,7 @@ def run(project, target_mb, min_wiki_bytes, min_text_bytes,
                         status, bytes_saved = 'skipped_short_or_non_urdu', 0
                         skipped += 1
                     else:
-                        # Exclusive create prevents accidental overwrites.
+                        # "x" mode never overwrites a saved page.
                         try:
                             with output.open('x', encoding='utf-8', newline='\n') as fh:
                                 fh.write(content)
@@ -190,8 +186,6 @@ def run(project, target_mb, min_wiki_bytes, min_text_bytes,
                 cont = data.get('continue')
                 if not cont:
                     break
-                # API continuation is normally absent with small batches;
-                # if present, follow it so no eligible pages are lost.
                 params.update(cont)
             if max_attempts and api_calls >= max_attempts:
                 break

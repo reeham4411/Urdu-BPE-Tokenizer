@@ -1,20 +1,14 @@
-"""Collect random public Urdu Wikipedia/Wikisource articles via Wikimedia API.
+"""Earlier collector, one random page per request. Superseded by collect_wikimedia_long.
 
-Run from project root:
-    python scripts/collect_wikimedia_api.py --project urwiki --target-mb 55 --max-pages 20
-    python scripts/collect_wikimedia_api.py --project urwiki --target-mb 55
-
-Keeps existing page-ID files and appends evidence logs. Random mode does not
-use the old sequential `continue` cursor. Source rights must be reviewed.
+    python -m assignment1.scripts.archive.collect_wikimedia_api --project urwiki --target-mb 55
 """
 import argparse
 import json
 import os
-from pathlib import Path
 from urllib.parse import quote
 
 import requests
-from common import (
+from assignment1.scripts.common import (
     ROOT, require_config, api_request, clean_wikitext,
     urdu_ratio, append_csv, directory_size, timestamp,
 )
@@ -37,8 +31,7 @@ def run(project, target_mb, max_pages=0, min_page_bytes=1000, max_attempts=0):
     evidence = ROOT / 'evidence' / 'logs'
     evidence.mkdir(parents=True, exist_ok=True)
     log_path = evidence / f'{project}_pages.csv'
-    # Deliberately separate from old sequential state; random API has no
-    # useful sequential cursor to restore.
+    # The random generator has no cursor, so this state is only for progress.
     state_path = evidence / f'{project}_random_state.json'
 
     delay = max(1.0, float(os.getenv('REQUEST_DELAY_SECONDS', '2')))
@@ -49,7 +42,7 @@ def run(project, target_mb, max_pages=0, min_page_bytes=1000, max_attempts=0):
     attempted = 0
     skipped_existing = 0
     skipped_quality = 0
-    # Track low-quality/duplicate IDs within this run without holding corpus texts.
+    # IDs seen in this run, saved or not.
     seen_this_run = set()
 
     session = requests.Session()
@@ -72,9 +65,7 @@ def run(project, target_mb, max_pages=0, min_page_bytes=1000, max_attempts=0):
                 print('Stopped: maximum API attempts reached.', flush=True)
                 break
 
-            # grnlimit=1 is intentional. The API documents that in a single
-            # random batch only the starting position is random, and the
-            # subsequent pages follow a fixed sequence.
+            # One page per request: within a batch only the first page is random.
             params = {
                 'action': 'query',
                 'generator': 'random',
@@ -112,8 +103,7 @@ def run(project, target_mb, max_pages=0, min_page_bytes=1000, max_attempts=0):
                     bytes_saved = 0
                     skipped_quality += 1
                 else:
-                    # x mode prevents accidental overwrites, even if files
-                    # were created between the existence check and the write.
+                    # "x" mode never overwrites a saved page.
                     try:
                         with output.open('x', encoding='utf-8', newline='\n') as fp:
                             fp.write(plain + '\n')

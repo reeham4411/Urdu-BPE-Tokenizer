@@ -1,6 +1,6 @@
 # Report section: normalisation (for the assembled report.pdf)
 
-Written for the report editor. About half a page plus one small table. Numbers come from `reports/normalization_effect.md` (100 MB of real UFAL text) and `reports/cleaning_report.md` (the final run on the full corpus).
+Written for the report editor. About half a page plus one small table. Numbers come from `results/normalization_effect.md` (100 MB of real UFAL text) and `results/cleaning_report.md` (the final run on the full corpus).
 
 ## Text
 
@@ -31,7 +31,7 @@ Written for the report editor. About half a page plus one small table. Numbers c
 Run once the tokenizer exists:
 
 ```
-python normalization_cases.py --tokenizer <tokenizer file> --markdown reports/normalization_cases.md
+python -m assignment1.corpus.normalization_cases --tokenizer <tokenizer file> --markdown assignment1/results/normalization_cases.md
 ```
 
 It prints raw and normalised token counts for each case. These are the inputs most likely to look bad:

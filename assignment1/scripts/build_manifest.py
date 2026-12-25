@@ -1,9 +1,14 @@
-"""Create source manifest with measured text bytes and editable licence fields.
-Do not call the measured extraction size the original compressed-download size.
+"""Write data/source_manifest.csv with the measured size of each source.
+
+    python -m assignment1.scripts.build_manifest
+
+Licence, date and note fields already in the file are kept. The measured size is
+of the extracted text, not of the compressed download.
 """
 import csv
 from datetime import datetime, timezone
-from common import ROOT, directory_size
+
+from assignment1.scripts.common import ROOT, directory_size
 
 SOURCES = [
     ('urwiki', 'Urdu Wikipedia API', 'encyclopedia', 'https://ur.wikipedia.org/w/api.php', 'Wikipedia page text: usually CC BY-SA 4.0; verify page exceptions', 'official API'),
@@ -14,7 +19,7 @@ SOURCES = [
 
 
 def main():
-    destination = ROOT / 'source_manifest.csv'
+    destination = ROOT / 'data' / 'source_manifest.csv'
     old = {}
     if destination.exists():
         with destination.open(encoding='utf-8', newline='') as fh:

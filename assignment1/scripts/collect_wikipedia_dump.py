@@ -1,19 +1,17 @@
-"""Download and extract a Wikipedia pages-articles XML dump (.bz2).
+"""Download and extract an Urdu Wikipedia pages-articles XML dump (.bz2).
 
-Examples:
-  python scripts/collect_wikipedia_dump.py --url https://dumps.wikimedia.org/urwiki/LATEST/urwiki-LATEST-pages-articles-multistream.xml.bz2
-  python scripts/collect_wikipedia_dump.py --file data/downloads/urwiki.xml.bz2
+    python -m assignment1.scripts.collect_wikipedia_dump --url <dated dump URL from dumps.wikimedia.org/urwiki/>
+    python -m assignment1.scripts.collect_wikipedia_dump --file data/downloads/urwiki.xml.bz2
 
-Use a real dated dump URL from https://dumps.wikimedia.org/urwiki/;
-LATEST placeholder URL above is NOT guaranteed to exist. Output excludes page IDs
-already saved via the independent urwiki API, preventing double-counting.
+Pages already collected through the API are skipped, so nothing is counted twice.
 """
 import argparse
 import bz2
 import xml.etree.ElementTree as ET
 from pathlib import Path
 import requests
-from common import ROOT, require_config, clean_wikitext, urdu_ratio, directory_size
+
+from assignment1.scripts.common import ROOT, require_config, clean_wikitext, urdu_ratio, directory_size
 
 
 def download(url, target):
@@ -38,9 +36,8 @@ def extract(source, limit=0, destination=None, api_dir=None):
     destination.mkdir(parents=True, exist_ok=True)
     api_dir = api_dir or ROOT / 'data' / 'raw' / 'urwiki'
     saved = 0
-    ns = '{http://www.mediawiki.org/xml/export-0.11/}'
     with bz2.open(source, 'rb') as stream:
-        # Namespace-insensitive parsing for different dump schema versions.
+        # Tags are matched without the namespace, which differs between dump versions.
         context = ET.iterparse(stream, events=('start', 'end'))
         _, root = next(context)
         for event, elem in context:
