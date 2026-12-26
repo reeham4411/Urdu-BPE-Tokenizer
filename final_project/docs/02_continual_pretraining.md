@@ -1,6 +1,6 @@
 # Stage 2: Continual pre-training
 
-Owner: Zaynab Shahid. Previous stage: [data preparation](01_data_preparation.md). Next stage: Rameen Arshad (supervised fine-tuning).
+Owner: Zaynab Shahid. Previous stage: [data preparation](01_data_preparation.md). Next stage: Laiba Riaz (supervised fine-tuning).
 
 We train the base model `Qwen/Qwen2.5-0.5B` on the three Urdu and English mixes, measure what each run gained in Urdu and lost in English, and hand the best checkpoint to fine-tuning.
 
@@ -77,7 +77,7 @@ Everything between the two markers is written by `python -m final_project.cpt.re
 No runs yet.
 <!-- results:end -->
 
-## Handover to Rameen
+## Handover to Laiba
 
 | What | Where |
 |---|---|

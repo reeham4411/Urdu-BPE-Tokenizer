@@ -26,8 +26,8 @@ The work runs as a chain. Each member finishes a stage, writes the matching sect
 |---|---|---|---|
 | 1 | Adeena Reeham | Data preparation | CPT mixes, held-out sets, SFT dataset, evaluation prompts, statistics |
 | 2 | Zaynab Shahid | Continual pre-training | Three CPT checkpoints, loss curves, perplexity table, best checkpoint |
-| 3 | Rameen Arshad | Supervised fine-tuning | Two SFT models (with and without CPT), answers to the evaluation prompts |
-| 4 | Laiba Riaz | Evaluation, demo, final report | LLM judge scores, comparison with baselines, failure analysis, demo, report |
+| 3 | Laiba Riaz | Supervised fine-tuning | Two SFT models (with and without CPT), answers to the evaluation prompts |
+| 4 | Rameen Arshad | Evaluation, demo, final report | LLM judge scores, comparison with baselines, failure analysis, demo, report |
 
 ## Stage documents
 
@@ -36,8 +36,8 @@ The work runs as a chain. Each member finishes a stage, writes the matching sect
 | [01_data_preparation.md](01_data_preparation.md) | Data preparation (Adeena) | Code ready |
 | [data_sources.md](data_sources.md) | Every dataset used, with licence | Ready |
 | [02_continual_pretraining.md](02_continual_pretraining.md) | CPT (Zaynab) | Code ready |
-| `03_supervised_finetuning.md` | SFT (Rameen) | To do |
-| `04_evaluation_and_demo.md` | Evaluation and demo (Laiba) | To do |
+| [03_supervised_finetuning.md](03_supervised_finetuning.md) | SFT (Laiba) | Code ready |
+| `04_evaluation_and_demo.md` | Evaluation and demo (Rameen) | To do |
 
 ## How Assignment 1 is reused
 
