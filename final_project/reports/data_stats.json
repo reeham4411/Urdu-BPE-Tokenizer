@@ -1,1 +1,16 @@
-{}
+{
+  "tokens_per_word": {
+    "urdu": {
+      "docs": 244,
+      "words": 163726,
+      "qwen_per_word": 3.058,
+      "urdu_bpe_per_word": 1.192
+    },
+    "english": {
+      "docs": 300,
+      "words": 197479,
+      "qwen_per_word": 1.255,
+      "urdu_bpe_per_word": 2.118
+    }
+  }
+}
