@@ -64,7 +64,9 @@ def answer_all(model_path, prompts, max_new_tokens, batch_size):
 
     tokenizer = common.load_tokenizer(model_path)
     tokenizer.padding_side = "left"
-    model = common.load_model(model_path, "full").eval()
+    # Without CUDA an Apple GPU (MPS) is much faster than the CPU.
+    device = "mps" if not torch.cuda.is_available() and torch.backends.mps.is_available() else None
+    model = common.load_model(model_path, "full", device=device).eval()
     device = next(model.parameters()).device
     stop = common.end_of_turn_ids(tokenizer)
     out = []

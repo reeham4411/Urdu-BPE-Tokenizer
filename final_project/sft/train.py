@@ -199,7 +199,8 @@ def train_run(cfg, run):
         gradient_checkpointing=train["gradient_checkpointing"],
         bf16=precision == "bf16",
         fp16=precision == "fp16",
-        use_cpu=precision == "fp32",
+        # fp32 means no CUDA; an Apple GPU (MPS) is still used when there is one.
+        use_cpu=precision == "fp32" and not torch.backends.mps.is_available(),
         logging_steps=train["logging_steps"],
         logging_first_step=True,
         eval_strategy="steps",

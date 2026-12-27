@@ -43,6 +43,24 @@ Each run keeps its last step; nothing is chosen by early stopping, so both runs 
 
 **Answers.** Each model answers the 60 evaluation prompts with greedy decoding and at most 512 new tokens. Simple checks need no judge: whether the reply is in the expected language, whether the model stopped by itself, and the share of Chinese characters (Qwen sometimes drifts into Chinese). The quality of the answers is judged in stage 4. `generate.py --extra` answers the same prompts with any other model in exactly the same way, for the baselines of stage 4.
 
+### What was actually run
+
+The settings above are the plan. Colab's free GPU allowance ran out during stage 2, so both runs were trained on a MacBook (Apple M1, MPS) with a reduced budget to meet the deadline. These settings are in [sft_mac.json](../configs/sft_mac.json):
+
+| Setting | Plan | Run |
+|---|---|---|
+| Training examples | 49,000 | The first 4,000 of the shuffled training set (fewer if some are longer than 1,024 tokens) |
+| Validation examples | 1,000 | The first 400 |
+| Length | 2 epochs | 1 epoch |
+| Batch | 4 blocks x 4 accumulation | 1 block x 16 accumulation: the same 16 blocks per step |
+| Gradient checkpointing | Off | On, to fit in memory |
+| Precision | fp16 / bf16 | fp32 (MPS) |
+| Validation points | 10 | 2, plus the starting model |
+| Answer length | 512 new tokens | 384 new tokens |
+| Run A starts from | The best of the three CPT runs | CPT run 1 (`ur70_en30`) at step 1,464 of 1,831 (80%), merged into the base model. Runs 2 and 3 were not trained |
+
+The learning rate, LoRA settings, loss masking and template are unchanged, and runs A and B still use exactly the same data and settings, so the comparison for research question 2 stays fair. Both models saw far less data than planned, so their answers are weaker than a full run would give, and run A's advantage, if any, comes from a partly trained CPT model.
+
 ## Running it
 
 The runs need a GPU. [run_sft_colab.ipynb](../sft/run_sft_colab.ipynb) does everything on a free Colab or Kaggle T4. From a machine with a GPU:
