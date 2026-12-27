@@ -1,0 +1,130 @@
+{
+  "summary": {
+    "run": "sft_cpt",
+    "label": "CPT then SFT (run A)",
+    "start": "cpt",
+    "start_model": "/Users/macbookpro/Desktop/Urdu-BPE-Tokenizer-1/final_project/data/cpt_partial/ur70_en30_step1464_merged",
+    "method": "lora",
+    "lora": {
+      "r": 16,
+      "alpha": 32,
+      "dropout": 0.05,
+      "use_rslora": false,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "train": {
+      "epochs": 1,
+      "max_length": 1024,
+      "packing": true,
+      "batch_size": 1,
+      "gradient_accumulation": 16,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.0,
+      "warmup_fraction": 0.03,
+      "lr_scheduler": "cosine",
+      "max_grad_norm": 1.0,
+      "gradient_checkpointing": true,
+      "logging_steps": 10,
+      "eval_points": 2,
+      "save_points": 2,
+      "max_examples": 4000
+    },
+    "seed": 417,
+    "steps": 37,
+    "data": {
+      "train": {
+        "examples": 3991,
+        "dropped_too_long": 9,
+        "tokens": 592471
+      },
+      "val": {
+        "examples": 399,
+        "dropped_too_long": 1,
+        "tokens": 59294
+      }
+    },
+    "tokens_per_step": 16232.1,
+    "tokens_trained": 600587,
+    "base_eval": {
+      "eval_loss": 1.8308755159378052
+    },
+    "final_eval": {
+      "eval_loss": 1.4170145988464355
+    },
+    "chat_token_norms": {
+      "<|im_start|>": 0.653,
+      "<|im_end|>": 0.653
+    },
+    "merged_model": "/Users/macbookpro/Desktop/Urdu-BPE-Tokenizer-1/final_project/data/sft_runs/sft_cpt/merged",
+    "precision": "fp32",
+    "device": "arm",
+    "resumed_from_step": 0,
+    "seconds_this_session": 3232.1,
+    "tokens_per_second": 185.8,
+    "peak_gpu_memory_gb": null,
+    "versions": {
+      "torch": "2.13.0",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "trl": "1.20.0"
+    }
+  },
+  "log": [
+    {
+      "step": 0,
+      "eval_loss": 1.8308755159378052,
+      "tokens": 0
+    },
+    {
+      "step": 1,
+      "loss": 1.771681785583496,
+      "grad_norm": 1.8192510604858398,
+      "learning_rate": 0.0,
+      "tokens": 16232
+    },
+    {
+      "step": 10,
+      "loss": 1.5871065987481012,
+      "grad_norm": 0.7240795493125916,
+      "learning_rate": 0.0001766044443118978,
+      "tokens": 162320
+    },
+    {
+      "step": 18,
+      "eval_loss": 1.4477161169052124,
+      "tokens": 292177
+    },
+    {
+      "step": 20,
+      "loss": 1.4485005378723144,
+      "grad_norm": 0.49000293016433716,
+      "learning_rate": 0.0001,
+      "tokens": 324641
+    },
+    {
+      "step": 30,
+      "loss": 1.4307195663452148,
+      "grad_norm": 0.5185173153877258,
+      "learning_rate": 2.339555568810221e-05,
+      "tokens": 486962
+    },
+    {
+      "step": 36,
+      "eval_loss": 1.417032241821289,
+      "tokens": 584354
+    },
+    {
+      "step": 37,
+      "eval_loss": 1.4170145988464355,
+      "tokens": 600587
+    }
+  ]
+}

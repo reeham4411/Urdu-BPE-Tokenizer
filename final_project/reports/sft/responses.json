@@ -1,0 +1,68 @@
+{
+  "settings": {
+    "max_new_tokens": 384,
+    "do_sample": false,
+    "repetition_penalty": 1.15,
+    "template": "Qwen chat template, default system message"
+  },
+  "models": {
+    "sft_cpt": {
+      "model": "/Users/macbookpro/Desktop/Urdu-BPE-Tokenizer-1/final_project/data/sft_runs/sft_cpt/merged",
+      "summary": {
+        "all": {
+          "prompts": 60,
+          "right_language": 0.9167,
+          "stopped": 0.1333,
+          "chinese_share": 0.0037,
+          "empty": 0.0,
+          "answer_tokens": 348.0
+        },
+        "en": {
+          "prompts": 30,
+          "right_language": 0.9667,
+          "stopped": 0.2,
+          "chinese_share": 0.0065,
+          "empty": 0.0,
+          "answer_tokens": 323.6
+        },
+        "ur": {
+          "prompts": 30,
+          "right_language": 0.8667,
+          "stopped": 0.0667,
+          "chinese_share": 0.0009,
+          "empty": 0.0,
+          "answer_tokens": 372.4
+        }
+      }
+    },
+    "sft_base": {
+      "model": "/Users/macbookpro/Desktop/Urdu-BPE-Tokenizer-1/final_project/data/sft_runs/sft_base/merged",
+      "summary": {
+        "all": {
+          "prompts": 60,
+          "right_language": 0.85,
+          "stopped": 0.3167,
+          "chinese_share": 0.0015,
+          "empty": 0.0,
+          "answer_tokens": 312.0
+        },
+        "en": {
+          "prompts": 30,
+          "right_language": 1.0,
+          "stopped": 0.1667,
+          "chinese_share": 0.0014,
+          "empty": 0.0,
+          "answer_tokens": 336.4
+        },
+        "ur": {
+          "prompts": 30,
+          "right_language": 0.7,
+          "stopped": 0.4667,
+          "chinese_share": 0.0015,
+          "empty": 0.0,
+          "answer_tokens": 287.6
+        }
+      }
+    }
+  }
+}

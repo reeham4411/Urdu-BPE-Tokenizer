@@ -57,9 +57,12 @@ The settings above are the plan. Colab's free GPU allowance ran out during stage
 | Precision | fp16 / bf16 | fp32 (MPS) |
 | Validation points | 10 | 2, plus the starting model |
 | Answer length | 512 new tokens | 384 new tokens |
+| Decoding | Greedy | Greedy with repetition penalty 1.15 |
 | Run A starts from | The best of the three CPT runs | CPT run 1 (`ur70_en30`) at step 1,464 of 1,831 (80%), merged into the base model. Runs 2 and 3 were not trained |
 
 The learning rate, LoRA settings, loss masking and template are unchanged, and runs A and B still use exactly the same data and settings, so the comparison for research question 2 stays fair. Both models saw far less data than planned, so their answers are weaker than a full run would give, and run A's advantage, if any, comes from a partly trained CPT model.
+
+With plain greedy decoding both models repeated one sentence until the token limit (almost none stopped by itself), so the answers were generated again with a repetition penalty of 1.15. That breaks most loops but sometimes puts a stray foreign word into an answer. The answers are weak in both runs; with the full budget (49,000 examples, 2 epochs) they should improve. "Validation" in the results below means the 400 validation conversations used here, and "CPU" in the GPU memory column means the Apple GPU, whose memory is not measured.
 
 ## Running it
 
@@ -92,7 +95,44 @@ Output names without a folder are in `final_project/reports/sft/`. `run_all` run
 Everything between the two markers is written by `python -m final_project.sft.report` from the measured files. Do not edit it by hand.
 
 <!-- results:start -->
-No runs yet.
+### Runs
+
+| run | starts from | method | training examples | steps | tokens trained | hours | precision | peak GPU GB |
+|---|---|---|---|---|---|---|---|---|
+| sft_cpt: CPT then SFT (run A) | `/Users/macbookpro/Desktop/Urdu-BPE-Tokenizer-1/final_project/data/cpt_partial/ur70_en30_step1464_merged` | lora | 3,991 | 37 | 600,587 | 0.90 | fp32 | CPU |
+| sft_base: SFT only (run B) | `Qwen/Qwen2.5-0.5B` | lora | 3,991 | 37 | 600,587 | 0.88 | fp32 | CPU |
+
+Device: arm.
+
+Examples longer than the context were left out rather than cut: 9 in sft_cpt, 9 in sft_base.
+
+### Loss
+
+Loss per reply token; prompts are not scored. Validation is the same 2% split of the SFT data for both runs, scored with the same tokenizer, so the two runs compare directly.
+
+| run | last training loss | validation loss before | validation loss after |
+|---|---|---|---|
+| sft_cpt | 1.431 | 1.831 | 1.417 |
+| sft_base | 1.606 | 2.040 | 1.603 |
+
+### First look at question 2
+
+Run A (CPT then SFT) ended at a lower validation loss than run B (SFT only). Validation loss: run A 1.417, run B 1.603 (perplexity on the replies 4.12 and 4.97). Loss only shows how well each model predicts the reference replies. Whether the answers are better is decided by the LLM judge in stage 4, from the answers below.
+
+### Answers to the evaluation prompts
+
+Greedy decoding, repetition penalty 1.15, at most 384 new tokens. All answers are in [responses.md](../reports/sft/responses.md) and, one file per model, in `responses/`.
+
+| model | prompts in | right reply language | stopped by itself | Chinese characters | avg answer tokens |
+|---|---|---|---|---|---|
+| sft_cpt | en | 97% | 20% | 0.7% | 324 |
+| sft_cpt | ur | 87% | 7% | 0.1% | 372 |
+| sft_base | en | 100% | 17% | 0.1% | 336 |
+| sft_base | ur | 70% | 47% | 0.1% | 288 |
+
+### Figures
+
+![Training and validation loss](../reports/sft/loss_curves.png)
 <!-- results:end -->
 
 ## Handover to Rameen

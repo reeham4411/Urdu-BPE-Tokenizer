@@ -59,7 +59,7 @@ def load_prompts(limit=0):
     return prompts[:limit] if limit else prompts
 
 
-def answer_all(model_path, prompts, max_new_tokens, batch_size):
+def answer_all(model_path, prompts, max_new_tokens, batch_size, repetition_penalty=1.0):
     import torch
 
     tokenizer = common.load_tokenizer(model_path)
@@ -76,7 +76,7 @@ def answer_all(model_path, prompts, max_new_tokens, batch_size):
                                                add_generation_prompt=True) for p in batch]
         inputs = tokenizer(texts, return_tensors="pt", padding=True, add_special_tokens=False).to(device)
         with torch.no_grad():
-            ids = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, repetition_penalty=1.0,
+            ids = model.generate(**inputs, max_new_tokens=max_new_tokens, do_sample=False, repetition_penalty=repetition_penalty,
                                  eos_token_id=stop, pad_token_id=tokenizer.pad_token_id)
         for prompt, row in zip(batch, ids[:, inputs["input_ids"].shape[1]:].tolist()):
             ends = [i for i, t in enumerate(row) if t in stop]
@@ -96,7 +96,7 @@ def answer_all(model_path, prompts, max_new_tokens, batch_size):
 def markdown(results, settings):
     names = list(results)
     lines = ["# Answers to the evaluation prompts", "",
-             f"Greedy decoding, at most {settings['max_new_tokens']} new tokens, Qwen chat template with its "
+             f"Greedy decoding, repetition penalty {settings.get('repetition_penalty', 1.0)}, at most {settings['max_new_tokens']} new tokens, Qwen chat template with its "
              "default system message. The checks need no judge; the quality of the answers is judged in stage 4.", "",
              "| Model | Prompts in | Right reply language | Stopped by itself | Chinese characters | Avg answer tokens |",
              "|---|---|---|---|---|---|"]
@@ -139,6 +139,7 @@ def main():
         raise SystemExit("no finished SFT run and no --extra model to answer with")
 
     settings = {"max_new_tokens": cfg["generate"]["max_new_tokens"], "do_sample": False,
+                "repetition_penalty": cfg["generate"].get("repetition_penalty", 1.0),
                 "template": "Qwen chat template, default system message"}
     prompts = load_prompts(cfg["generate"]["max_prompts"])
     reports = common.reports_dir(cfg)
@@ -150,7 +151,8 @@ def main():
             print(f"{name}: answers exist, skipping")
             continue
         print(f"{name}: answering {len(prompts)} prompts with {path}")
-        rows = answer_all(path, prompts, settings["max_new_tokens"], cfg["generate"]["batch_size"])
+        rows = answer_all(path, prompts, settings["max_new_tokens"], cfg["generate"]["batch_size"],
+                          settings["repetition_penalty"])
         write_jsonl(target, rows)
 
     # The summary covers every model with answers, including those of earlier calls.

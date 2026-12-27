@@ -74,7 +74,8 @@ def responses_section(responses, relative):
                          f"{s['answer_tokens']:.0f}"])
     settings = responses["settings"]
     return ["### Answers to the evaluation prompts", "",
-            f"Greedy decoding, at most {settings['max_new_tokens']} new tokens. All answers are in "
+            f"Greedy decoding, repetition penalty {settings.get('repetition_penalty', 1.0)}, "
+            f"at most {settings['max_new_tokens']} new tokens. All answers are in "
             f"[responses.md]({relative}/responses.md) and, one file per model, in `responses/`.", "",
             table(["model", "prompts in", "right reply language", "stopped by itself", "Chinese characters",
                    "avg answer tokens"], rows)]
