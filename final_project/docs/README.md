@@ -36,7 +36,7 @@ The work runs as a chain. Each member finishes a stage, writes the matching sect
 | [01_data_preparation.md](01_data_preparation.md) | Data preparation (Adeena) | Code ready |
 | [data_sources.md](data_sources.md) | Every dataset used, with licence | Ready |
 | [02_continual_pretraining.md](02_continual_pretraining.md) | CPT (Zaynab) | Code ready |
-| [03_supervised_finetuning.md](03_supervised_finetuning.md) | SFT (Laiba) | Code ready |
+| [03_supervised_finetuning.md](03_supervised_finetuning.md) | SFT (Laiba) | Done (reduced budget, see the doc) |
 | `04_evaluation_and_demo.md` | Evaluation and demo (Rameen) | To do |
 
 ## How Assignment 1 is reused
