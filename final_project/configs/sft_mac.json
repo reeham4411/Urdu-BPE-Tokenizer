@@ -1,7 +1,7 @@
 {
   "seed": 417,
   "base_model": "Qwen/Qwen2.5-0.5B",
-  "cpt_model": "final_project/data/cpt_partial/ur70_en30_step1464_merged",
+  "cpt_model": "Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt",
   "data_dir": "final_project/data",
   "output_dir": "final_project/data/sft_runs",
   "reports_dir": "final_project/reports/sft",
