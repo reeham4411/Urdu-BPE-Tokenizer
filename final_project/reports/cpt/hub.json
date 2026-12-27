@@ -1,0 +1,9 @@
+{
+  "public": true,
+  "repos": {
+    "merged": "https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt",
+    "ur70_en30": "https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt-ur70-en30",
+    "ur80_en20": "https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt-ur80-en20",
+    "ur90_en10": "https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt-ur90-en10"
+  }
+}

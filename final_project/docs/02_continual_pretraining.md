@@ -92,6 +92,15 @@ How to read the results:
 * Without the pilot, the LoRA rank and learning rate were not compared against alternatives.
 * The source of each Urdu document is not recorded for this split, so results by source show as unknown.
 
+## Models on the Hugging Face Hub
+
+| Model | Link |
+|---|---|
+| Best checkpoint, merged (90/10) | https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt |
+| Adapter, 70/30 | https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt-ur70-en30 |
+| Adapter, 80/20 | https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt-ur80-en20 |
+| Adapter, 90/10 | https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt-ur90-en10 |
+
 ## Results
 
 Everything between the two markers is written by `python -m final_project.cpt.report` from the measured files. Do not edit it by hand.
@@ -197,7 +206,7 @@ The bars of the last figure show each model's own interval. Whether two models d
 
 | What | Where |
 |---|---|
-| Best CPT checkpoint, merged | `final_project/data/cpt_runs/best_merged/`, or the `qwen2.5-0.5b-urdu-cpt` repository on the Hub |
+| Best CPT checkpoint, merged | [Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt](https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt) on the Hub |
 | Which run it is and why | `final_project/reports/cpt/best.json` |
 | Perplexity of the base model and all runs | `final_project/reports/cpt/perplexity.json` and the tables above |
 | SFT data | `final_project/data/sft/`, unchanged from data preparation |
@@ -213,5 +222,5 @@ For run B of question 2, use `Qwen/Qwen2.5-0.5B` with the same data and settings
 
 * [x] Three runs finished (reduced budget, no pilot)
 * [x] `final_project/reports/cpt/` committed
-* [ ] Adapters and merged model on the Hub
+* [x] Adapters and merged model on the Hub
 * [ ] `best_merged/` uploaded to the shared drive
