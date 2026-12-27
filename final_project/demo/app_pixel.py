@@ -35,7 +35,7 @@ EXAMPLES = ["پاکستان کا دارالحکومت کون سا شہر ہے؟"
 CURSOR = '<span class="dcursor">▌</span>'
 DOTS = '<span class="ddots"><span></span><span></span><span></span></span>'
 WAKE = ('<span class="dwake"><span class="dbar"><span></span></span>'
-        '<span class="dwake-text">Harfgosh is waking up... <span class="d-ur-inline" dir="rtl">خرگوش جاگ رہا ہے</span>'
+        '<span class="dwake-text">Harfgosh is waking up...'
         '</span></span>')
 PLACEHOLDERS = re.compile(r'<span class="(dcursor|ddots|dwake)">.*$', re.S)
 GREETING = ('<div class="d-greet"><p>Salam! Ask me anything in Urdu or English.</p>'
@@ -89,8 +89,7 @@ def title_html():
     sparks = "".join(f'<span class="d-spark s{i}"></span>' for i in range(1, 5))
     return (f'<div class="d-title">{floating}{sparks}<h1 class="d-type" aria-label="Harfgosh">{letters}</h1>'
             '<p class="d-ur d-name" dir="rtl">حرف گوش</p>'
-            '<p class="d-tag">the bunny who listens to every letter</p>'
-            '<p class="d-ur d-ur-tag" dir="rtl">ہر حرف سننے والا خرگوش</p></div>')
+            '<p class="d-tag">the bunny who listens to every letter</p></div>')
 
 
 def cards_html(models, default):
@@ -108,17 +107,21 @@ def cards_html(models, default):
     return '<div class="d-cards">' + "".join(cards) + "</div>"
 
 
+DECODING_NOTE = "greedy decoding · repetition penalty 1.15 · 384 new tokens"
+TEAM = ["Rameen Arshad", "Adeena Reeham", "Laiba Riaz", "Zaynab Shahid"]
 ABOUT_HTML = (
-    "<h2>ABOUT</h2>"
-    "<p>Harfgosh is Qwen2.5-0.5B adapted to Urdu in two steps: continual pre-training on Urdu text with an English "
-    "replay buffer, then supervised fine-tuning on Urdu and English instructions. It is a small model, so its "
-    "answers are often wrong; treat it as a demo.</p>"
-    '<p>Khargosh (<span class="d-ur-inline" dir="rtl">خرگوش</span>), the Urdu word for rabbit, literally means '
-    "'donkey ear' in Persian: khar + gosh. Harfgosh (<span class=\"d-ur-inline\" dir=\"rtl\">حرف گوش</span>) swaps "
-    "'khar' for 'harf' (letter), so it means 'the one who listens to letters', a nod to our Urdu tokenizer, which "
-    "breaks words into pieces before the model reads them.</p>"
-    "<p>CS 417 Large Language Models, LLM-Group-02: Rameen Arshad, Adeena Reeham, Laiba Riaz, Zaynab Shahid.</p>"
-    '<p class="d-tiny">greedy decoding · repetition penalty 1.15 · 384 new tokens</p>')
+    "<h2>The project</h2>"
+    "<p>Large language models work well in English but much worse in Urdu, and the big models that handle Urdu are "
+    "too costly to run locally. We adapted a compact open model, Qwen2.5-0.5B, into a bilingual Urdu and English "
+    "assistant in two stages: continual pre-training on Urdu text with an English replay buffer, so it learns Urdu "
+    "without forgetting English, then supervised fine-tuning on Urdu and English instructions in a chat format, so it "
+    "follows instructions and replies in the language it is asked in. It is a small model, so its answers can be "
+    "wrong; treat it as a demo.</p>"
+    '<p class="d-tiny d-course">CS 417 Large Language Models · BSCS-13 · LLM-Group-02 · Instructor: Prof. Dr. Naima Iltaf</p>'
+    '<h3 class="d-made"><span class="d-heart" aria-hidden="true"></span>Made by</h3>'
+    '<div class="d-team">' + "".join(f'<div class="d-member{" d-member-mint" if i % 2 else ""}">{n}</div>'
+                                   for i, n in enumerate(TEAM)) + "</div>"
+    f'<p class="d-tiny">{DECODING_NOTE}</p>')
 
 
 ARROW = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' "
@@ -286,6 +289,23 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
 .d-about p { font-family: "Nunito", sans-serif !important; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
 .d-about .d-ur-inline { font-size: 15px; }
 .d-about h2 { margin: 0 0 6px !important; }
+.d-about .d-course { margin: 2px 0 14px !important; line-height: 1.6; }
+.d-made { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px !important; font-size: 20px !important; }
+.d-heart { position: relative; display: inline-block; width: 3px; height: 3px; margin: 0 14px 10px 4px; color: var(--coral);
+  box-shadow: 3px 0 0, 6px 0 0, 12px 0 0, 15px 0 0,
+    0 3px 0, 3px 3px 0, 6px 3px 0, 9px 3px 0, 12px 3px 0, 15px 3px 0, 18px 3px 0,
+    0 6px 0, 3px 6px 0, 6px 6px 0, 9px 6px 0, 12px 6px 0, 15px 6px 0, 18px 6px 0,
+    3px 9px 0, 6px 9px 0, 9px 9px 0, 12px 9px 0, 15px 9px 0,
+    6px 12px 0, 9px 12px 0, 12px 12px 0, 9px 15px 0;
+  animation: d-beat 1.6s steps(2, end) infinite; }
+@keyframes d-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.d-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 6px 16px; }
+.d-member { font-family: "Pixelify Sans", monospace !important; font-size: 16px; text-align: center; padding: 12px 8px;
+  display: flex; align-items: center; justify-content: center; min-height: 64px;
+  background: #fffcf3; color: var(--ink); box-shadow: var(--pix3), 0 6px 0 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+.d-member-mint { background: var(--mint); }
+.d-member:hover { transform: translateY(-3px); box-shadow: var(--pix3), 0 9px 0 0 var(--ink); }
+@media (max-width: 700px) { .d-team { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- title ---------- */
 .d-title { position: relative; text-align: center; padding: 18px 0 6px; overflow: hidden; }
@@ -298,7 +318,6 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
 .d-name { font-size: clamp(26px, 5vw, 36px); margin: 0 !important; opacity: 0; animation: d-fade .8s ease-out 1.3s forwards; }
 @keyframes d-fade { to { opacity: 1; } }
 .d-tag { font-family: "Pixelify Sans", monospace; font-size: 18px; margin: 0 !important; }
-.d-ur-tag { font-size: 17px; margin: 0 !important; }
 .d-float { position: absolute; bottom: 0; font-family: "Noto Nastaliq Urdu", serif; font-size: 22px; color: var(--teal);
   opacity: 0; animation: d-rise 9s linear infinite; pointer-events: none; }
 .d-float.l0 { left: 8%; animation-delay: 0s; }
@@ -403,6 +422,9 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
   animation: d-bar 1.6s steps(10, end) infinite; }
 @keyframes d-bar { from { left: -30%; } to { left: 100%; } }
 .dwake-text { font-size: 15px; }
+#dchat .md { opacity: 1 !important; }   /* Gradio dims a reply while it is generated */
+#dchat .dwake, #dchat .dwake-text { background: transparent !important; color: var(--ink) !important;
+  box-shadow: none !important; user-select: none; -webkit-user-select: none; }
 #dmsg textarea { font-family: "Nunito", "Noto Nastaliq Urdu", sans-serif !important; font-size: 16px !important;
   background: #fffcf3 !important; border-radius: 0 !important; border: 3px solid var(--ink) !important; color: var(--ink) !important; }
 #dmsg textarea[dir="rtl"] { font-family: "Noto Nastaliq Urdu", serif !important; line-height: 2.2 !important; }
@@ -425,7 +447,7 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
 
 @media (prefers-reduced-motion: reduce) {
   .d-scene *, .d-front *, .d-panel, .d-type, .d-type span, .d-name, .d-float, .d-spark, .dcursor, .ddots span,
-  .dbar span, #dchat .message-row, .d-btn, .d-chip, .d-card { animation: none !important; transition: none !important; }
+  .dbar span, #dchat .message-row, .d-btn, .d-chip, .d-card, .d-heart, .d-member { animation: none !important; transition: none !important; }
   .d-type span, .d-name { opacity: 1 !important; }
   .d-cloud, .d-petal, .d-fly, .d-float { display: none; }
   .dbar span { left: 0; width: 100%; opacity: .6; }
@@ -545,8 +567,8 @@ def add_user(message, history):
 
 
 def model_loaded(key):
-    """True when the backend already holds this model in memory (reads its cache, changes nothing)."""
-    return getattr(backend, "_loaded", {}).get("key") == key
+    """True when the reply can start without the waking-up bar (model in memory, or Gemini has answered)."""
+    return backend.is_warm(key)
 
 
 def reply(history, model_key, hint):
@@ -580,8 +602,10 @@ def build():
     labels = {k: label for k, label, _ in models}
     head = ASSETS / "bunny_head.png"
 
-    def model_line(key):
-        return f'<p class="d-model-name">model: {html.escape(labels.get(key, key))}</p>'
+    gemini = backend.source_label() is not None
+    models_note = ("replies currently come from the Gemini API" if gemini
+                   else "the first message loads the model, about a minute on a CPU")
+    about_html = ABOUT_HTML.replace(DECODING_NOTE, "replies: Gemini API (flash)") if gemini else ABOUT_HTML
 
     with gr.Blocks(title="Harfgosh · Urdu and English assistant") as demo:
         gr.HTML(scene_html(), elem_id="d-scene-holder", padding=False)
@@ -599,7 +623,6 @@ def build():
             with gr.Column(elem_classes="d-panel"):
                 with gr.Row(elem_classes="d-chat-head"):
                     menu1 = gr.Button("◀ MENU", elem_classes=["d-btn", "d-small"], scale=0, size="sm")
-                    current = gr.HTML(model_line(default))
                     hint = gr.Radio([("Auto", "auto"), ("اردو", "ur"), ("English", "en")], value="auto",
                                     show_label=False, container=False, elem_id="dhint", scale=0)
                 chat = gr.Chatbot(elem_id="dchat", height="38vh", show_label=False, buttons=[],
@@ -616,8 +639,7 @@ def build():
         with gr.Column(elem_classes=["d-screen", "d-mid"], visible=False) as models_screen:
             with gr.Column(elem_classes="d-panel"):
                 gr.HTML('<h2 class="d-pixel" style="margin:0">MODELS</h2>'
-                        '<p class="d-tiny" style="margin:4px 0 0">the first message loads the model, '
-                        'about a minute on a CPU</p>' + cards_html(models, default))
+                        f'<p class="d-tiny" style="margin:4px 0 0">{models_note}</p>' + cards_html(models, default))
                 model = gr.Radio([(labels[k], k) for k in keys], value=default, elem_id="dmodel", show_label=False)
                 with gr.Row(elem_classes="d-menu-row"):
                     menu2 = gr.Button("◀ MENU", elem_classes=["d-btn"], scale=0)
@@ -625,7 +647,7 @@ def build():
 
         with gr.Column(elem_classes=["d-screen", "d-mid"], visible=False) as about_screen:
             with gr.Column(elem_classes=["d-panel", "d-about"]):
-                gr.HTML(ABOUT_HTML)
+                gr.HTML(about_html)
                 menu3 = gr.Button("◀ MENU", elem_classes=["d-btn"], scale=0)
 
         screens = [title_screen, chat_screen, models_screen, about_screen]
@@ -638,7 +660,6 @@ def build():
                              (menu1, "title"), (menu2, "title"), (menu3, "title")]:
             button.click(go(name), None, screens, js=screen_js(name), queue=False)
 
-        model.change(model_line, model, current, queue=False)
 
         def chain(event):
             (event.then(None, None, None, js=THINK_JS)
