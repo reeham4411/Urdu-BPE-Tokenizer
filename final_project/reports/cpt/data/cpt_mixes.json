@@ -1,0 +1,88 @@
+{
+  "seed": 417,
+  "train_tokens": 2000000,
+  "val_tokens": 100000,
+  "mixes": {
+    "ur70_en30": {
+      "urdu_ratio": 0.7,
+      "train": {
+        "ur": {
+          "docs": 687,
+          "tokens": 1400670
+        },
+        "en": {
+          "docs": 731,
+          "tokens": 602865
+        },
+        "total_tokens": 2003535,
+        "urdu_share": 0.6991
+      },
+      "val": {
+        "ur": {
+          "docs": 34,
+          "tokens": 72360
+        },
+        "en": {
+          "docs": 38,
+          "tokens": 30195
+        },
+        "total_tokens": 102555,
+        "urdu_share": 0.7056
+      }
+    },
+    "ur80_en20": {
+      "urdu_ratio": 0.8,
+      "train": {
+        "ur": {
+          "docs": 791,
+          "tokens": 1600780
+        },
+        "en": {
+          "docs": 485,
+          "tokens": 401156
+        },
+        "total_tokens": 2001936,
+        "urdu_share": 0.7996
+      },
+      "val": {
+        "ur": {
+          "docs": 38,
+          "tokens": 81318
+        },
+        "en": {
+          "docs": 25,
+          "tokens": 20361
+        },
+        "total_tokens": 101679,
+        "urdu_share": 0.7998
+      }
+    },
+    "ur90_en10": {
+      "urdu_ratio": 0.9,
+      "train": {
+        "ur": {
+          "docs": 892,
+          "tokens": 1801674
+        },
+        "en": {
+          "docs": 230,
+          "tokens": 200731
+        },
+        "total_tokens": 2002405,
+        "urdu_share": 0.8998
+      },
+      "val": {
+        "ur": {
+          "docs": 43,
+          "tokens": 91014
+        },
+        "en": {
+          "docs": 11,
+          "tokens": 10224
+        },
+        "total_tokens": 101238,
+        "urdu_share": 0.899
+      }
+    }
+  }
+}

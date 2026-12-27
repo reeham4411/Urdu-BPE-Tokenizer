@@ -1,0 +1,45 @@
+{
+  "best": "ur90_en10",
+  "rule": "lowest Urdu validation perplexity among runs whose English perplexity rose at most 5%",
+  "eligible": [
+    "ur70_en30",
+    "ur80_en20",
+    "ur90_en10"
+  ],
+  "ratios_to_base": {
+    "ur70_en30": {
+      "urdu": 0.5750541145725412,
+      "english": 0.9994592654536504
+    },
+    "ur80_en20": {
+      "urdu": 0.5644399035980332,
+      "english": 1.0054829864373365
+    },
+    "ur90_en10": {
+      "urdu": 0.5562968487489344,
+      "english": 1.0119663561489887
+    }
+  },
+  "max_english_ppl_increase": 0.05,
+  "validation_ppl": {
+    "base": {
+      "urdu": 18.827800968091406,
+      "english": 14.822619885055008
+    },
+    "ur70_en30": {
+      "urdu": 10.827004415053837,
+      "english": 14.814604782415751
+    },
+    "ur80_en20": {
+      "urdu": 10.62716216339247,
+      "english": 14.90389210885056
+    },
+    "ur90_en10": {
+      "urdu": 10.473846347421386,
+      "english": 14.999992633660659
+    }
+  },
+  "candidates_missing": [],
+  "method": "lora",
+  "merged_model": "final_project/data/cpt_runs/best_merged"
+}

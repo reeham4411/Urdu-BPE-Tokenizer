@@ -1,0 +1,165 @@
+{
+  "max_new_tokens": 80,
+  "models": {
+    "base": {
+      "metrics": {
+        "ur": {
+          "script_share": 0.9038,
+          "chinese_share": 0.0,
+          "repetition": 0.6088
+        },
+        "en": {
+          "script_share": 0.9974,
+          "chinese_share": 0.0016,
+          "repetition": 0.385
+        }
+      },
+      "continuations": {
+        "ur": [
+          "ی کے میں ایک ایک میں ایک میں ایک میں ایک میں ایک میں ایک میں ایک میں ایک میں ایک میں ایک میں ایک میں ایک می",
+          " ہیں ہے۔ اس کے یہ ہیں ہے ہیں ہے۔ اس کے یہ ہیں ہے ہیں ہے۔ اس کے یہ ہیں ہے ہیں ہے۔ اس کے ی",
+          " یہ ہم ہیں ہے۔ اس کے ہم ہیں ہے۔ اس کے ہم ہیں ہے۔ اس کے ہم ہیں ہے۔ اس کے ہم ہیں ہے۔ اس کے ہ",
+          " کیا ہے؟\nA. 100\nB. 1000\nC. 10000\nD. 100000\nAnswer:\n\nC\n\nWhich of the following is NOT a characteristic of the 19th century?\nA. The Industrial Revolution\nB. The rise of the bourgeoisie\nC. The emergence",
+          " ہیں ہے۔ کرکٹ پاکستان کا ایک ہیں ہے۔ اس کا ایک ہیں ہے۔ اس کا ایک ہیں ہے۔ اس کا ایک ہیں ہے۔ اس کا ای",
+          "وں کے ایک ہیں ہے۔\n\nچیکی ہیں ہے۔\n\nچیکی ہیں ہے۔\n\nچیکی ہیں ہے۔\n\nچیکی ہیں ہے۔\n\nچیکی ہیں ہے۔",
+          " ایک ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ای",
+          " ہمکی ہمکی کے مجموعہ ہماری زندگی کے مجموعہ ہماری زندگی کے مجموعہ ہماری زندگی کے مجموعہ ہماری زندگی کے مجموعہ ہماری زندگی کے مجموعہ",
+          "ی کے میں ہیں ہے۔\n\n== مزید دیکھیے ==\n* سندھ\n* سندھ کے میں ہیں ہے۔\n\n== حوالہ جات ==\nزمرہ:سندھ کے میں ہیں ہے۔",
+          " یہ ہندوستان کے یہ ہندوستان کے یہ ہندوستان کے یہ ہندوستان کے یہ ہندوستان کے یہ ہندوستان کے یہ ہندوستان کے یہ ہندوستان کے"
+        ],
+        "en": [
+          " Karachi. It is the capital of the province of Sindh. Karachi is the largest city in Pakistan. It is the capital of the province of Sindh. Karachi is the largest city in Pakistan. It is the capital of the province of Sindh. Karachi is the largest city in Pakistan. It is the capital of the province of Sindh. Karachi is the largest city in Pakistan. It is",
+          " it helps you to ________ your body and mind.\nA. get\nB. get up\nC. get on\nD. get off\n答案:\nB\n\nThe boy is ________ to the teacher because he is very shy.\nA. afraid\nB. afraid of\nC. afraid of being\nD. afraid of being\n答案:\nD\n\nThe boy is ________ to the",
+          " it is the most abundant substance on Earth. It is also the most important component of the human body. Water is the most abundant substance on Earth. It is also the most important component of the human body. Water is the most abundant substance on Earth. It is also the most important component of the human body. Water is the most abundant substance on Earth. It is also the most important component of",
+          " develop and to become a better place. Education is the key to a better future. It is the key to a better life. It is the key to a better future. Education is the key to a better life. It is the key to a better life. Education is the key to a better life. It is the key to a better life. Education is the key to a better life.",
+          " is played by two teams of 11 players each. The game is played on a rectangular field with a length of 220 meters and a width of 110 meters. The field is divided into two halves by a boundary line that is 10 meters wide. The field is divided into two halves by a boundary line that is 10 meters wide. The field is",
+          " often wear thick coats and hats. The main reason for this is ____\nA. to prevent frostbite\nB. to prevent cold\nC. to prevent heatstroke\nD. to prevent hypothermia\nAnswer:\nA\n\nWhich of the following statements about the structure and function of the cell membrane is incorrect?\nA. The cell membrane is a double-layered membrane, with phospholip",
+          " in the 15th century was a major event in the history of printing. The printing press was invented by Johannes Gutenberg in 1440. The printing press was a major innovation in the history of printing. It was a major event in the history of printing. The printing press was invented by Johannes Gutenberg in 1440. The printing press was a major innovation in the",
+          " making it possible to do many things that were once impossible. Computers have made it possible to do many things that were once impossible. Computers have made it possible to do many things that were once impossible. Computers have made it possible to do many things that were once impossible. Computers have made it possible to do many things that were once impossible. Computers have made it possible to do many things that were once",
+          " there are 100 trees. Each tree bears 100 apples. A group of monkeys, each with 100 heads and 200 arms, decides to share the apples equally among themselves. How many apples does each monkey get?\nTo determine how many apples each monkey gets, we need to follow these steps:\n\n1. Calculate the total number of heads and arms among",
+          " a little girl named Lily. She loved to play with her toys and watch the stars. One day, she found a special toy that could make her see in different colors. She named it the \"Color Wheel.\" \n\nOne day, Lily decided to play with her toy and saw a rainbow of colors. She noticed that the colors were not in order, but she wanted to know how to make them"
+        ]
+      }
+    },
+    "ur70_en30": {
+      "metrics": {
+        "ur": {
+          "script_share": 1.0,
+          "chinese_share": 0.0,
+          "repetition": 0.7387
+        },
+        "en": {
+          "script_share": 1.0,
+          "chinese_share": 0.0,
+          "repetition": 0.4179
+        }
+      },
+      "continuations": {
+        "ur": [
+          " ہے۔\nاس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے",
+          " ہیں۔\nاس کے لیے اس کے لیے ہیں۔\nاس کے لیے اس کے لیے ہیں۔\nاس کے لیے اس کے لیے ہیں۔\nاس کے لیے اس کے لیے ہیں",
+          " ایک ایک ہے۔\nاس کے لیے ایک ایک ہے۔\nاس کے لیے ایک ایک ہے۔\nاس کے لیے ایک ایک ہے۔\nاس کے لیے ایک ایک ہے۔\nاس",
+          " کیا گیا ہے۔\nمیں اس کے لیے یہ ہے کہ اس کے لیے یہ ہے کہ اس کے لیے یہ ہے کہ اس کے لیے یہ ہے کہ اس کے ل",
+          " ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ای",
+          "وں کو ایک ہی ایک ہی کیا ہے۔\nمیں اس کے لیے یہ ہے کہ اس کے لیے یہ ہے کہ اس کے لیے یہ ہے کہ اس کے لیے ",
+          " ایک میں ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک کی ایک ک",
+          " ایک ایک ہیں۔\nکیا ایک ایک ہیں؟\nکیا ایک ایک ہیں؟\nکیا ایک ایک ہیں؟\nکیا ایک ایک ہیں؟\nکیا ایک ای",
+          " کے گھر میں ہیں۔\nمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہیں۔\nم",
+          " اس کے لیے اس کے لیے ہیں۔\nاس کے لیے اس کے لیے ہیں۔\nاس کے لیے اس کے لیے ہیں۔\nاس کے لیے اس کے لیے ہیں۔\nاس کے"
+        ],
+        "en": [
+          " Karachi, which is located in the province of Sindh. Karachi is the second largest city in Pakistan, after Lahore. Karachi is the capital of Sindh province, which is located in the northwest of Pakistan. Karachi is the largest city in Pakistan, and it is the second largest city in the country. Karachi is the second largest city in Pakistan, after Lahore. Karachi is the capital of Sindh",
+          " it helps you to get the most out of your day. But if you wake up too early, you may not get the right amount of sleep. This can lead to a lot of problems, including weight gain, high blood pressure, and heart disease. So, how much sleep do you need? The answer is 7 to 8 hours a night. But how much sleep do you need for",
+          " it is the most abundant substance on Earth. It is the most abundant substance on Earth. It is the most abundant substance on Earth. It is the most abundant substance on Earth. It is the most abundant substance on Earth. It is the most abundant substance on Earth. It is the most abundant substance on Earth. It is the most abundant substance on Earth. It is the most abundant substance on Earth",
+          " be a better place to live in. It is a way to help people learn and grow. It is also a way to help people learn about the world around them. Education is a way to help people learn about themselves. It is a way to help people learn about the world around them. Education is a way to help people learn about themselves. It is a way to help people learn about the",
+          " is played by two teams of 11 players each. The game is played on a rectangular field with a length of 220 yards and a width of 110 yards. The field is divided into two halves by a line that is 10 yards wide. The field is divided into two halves by a line that is 10 yards wide. The field is divided into",
+          " of the Himalayas often experience a phenomenon where the temperature drops to -40°C, and the air is so cold that it feels like it's freezing. This is because the air in the mountains is so cold that it can't hold any more water vapor. This is because the air in the mountains is so cold that it can't hold any more water vapor.\nThe air in the mountains is",
+          " in the 15th century revolutionized the way that books were produced. The printing press allowed for the mass production of books, which made books more accessible to the general public. The printing press also allowed for the mass production of books, which made books more accessible to the general public.\nThe printing press was invented by Johannes Gutenberg in 1439. Gutenberg was a German monk who",
+          " making it possible to do almost everything. But they have also changed the way we think about the world. Computers have made it possible to do things that used to take a lot of time and effort. They have made it possible to do things that used to take a lot of money. They have made it possible to do things that used to take a lot of space. They have made it possible to",
+          " the riverbank is a beautiful place to walk. The riverbank is a place where you can see the river flowing. The riverbank is a place where you can see the river flowing. The riverbank is a place where you can see the river flowing. The riverbank is a place where you can see the river flowing. The riverbank is a place where you can see the river flowing.",
+          " a man who was very rich. He had a lot of money and he wanted to give it away. He decided to give away all his money to the poor people. He started to do this and he gave away all his money to the poor people. He gave away all his money to the poor people and he was very happy. He was very happy because he had given away all his money to"
+        ]
+      }
+    },
+    "ur80_en20": {
+      "metrics": {
+        "ur": {
+          "script_share": 1.0,
+          "chinese_share": 0.0,
+          "repetition": 0.7088
+        },
+        "en": {
+          "script_share": 1.0,
+          "chinese_share": 0.0,
+          "repetition": 0.3918
+        }
+      },
+      "continuations": {
+        "ur": [
+          "یہ ہے۔\nاس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس",
+          " ہیں۔\nاس کے لیے اس کے لیے ہیں۔\nمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہیں۔\nمیں اس کے",
+          " ایک ایک ہے۔\nمیں اس کے لیے یہاں ہیں\nمیں اس کے لیے یہاں ہیں\nمیں اس کے لیے یہاں ہیں\nمیں اس کے لی",
+          "ی کاروائی کے لیے ہیں۔\nمیں اس کے لیے ہیں کہ اس کے لیے ہیں کہ اس کے لیے ہیں کہ اس کے لیے ہیں کہ اس کے لیے ",
+          " ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ای",
+          "وں کو ایک ہی ایک ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ",
+          " اس کا مزید کتاب کی ذیل میں اس موضوع کا آغاز کیا، اور اس کا مزید کتاب کی ذیل میں اس موضوع کا آغاز کیا، اور اس کا مزید کتاب کی ذیل میں اس موضوع",
+          " ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ای",
+          " کے ایک گھر میں ہیں۔\nمیں اس کے لیے یہاں ہیں کہ اس کے لیے یہاں ہیں کہ اس کے لیے یہاں ہیں کہ اس کے ل",
+          " اس کا ایک ہی ہے۔\nاس کے لیے اس کے لیے اس کے لیے اس کے لیے اس کے لیے اس کے لیے اس کے لیے اس کے لیے اس کے لیے اس ک"
+        ],
+        "en": [
+          " Karachi, which is located in the province of Sindh. Karachi is the capital of Sindh province and is the largest city in Pakistan. Karachi is the second largest city in Pakistan after Islamabad. Karachi is the second largest city in Pakistan after Islamabad. Karachi is the second largest city in Pakistan after Islamabad. Karachi is the second largest city in Pakistan after Islamabad. Karachi is the second largest city in Pakistan",
+          " it helps you to get the most out of your day. But if you wake up too early, you may not get the right amount of sleep. This can lead to a lot of problems, including weight gain, high blood pressure, and heart disease. So, how much sleep do you need?\nThe average adult needs 7 to 9 hours of sleep per night. But if you’re a",
+          " it is the most abundant substance on earth. It is also the most important substance for the survival of all living things. Water is the most important substance for the survival of all living things. It is the most important substance for the survival of all living things. It is the most important substance for the survival of all living things. It is the most important substance for the survival of all living things.",
+          " become a better place. It is a way to help people learn and grow. It is also a way to help people learn about the world. It is a way to help people learn about themselves. It is a way to help people learn about the world. It is a way to help people learn about the world. It is a way to help people learn about the world. It is a way",
+          " is played by two teams of 11 players each. The game is played on a rectangular field with a length of 220 yards and a width of 160 yards. The field is divided into two halves by a line that runs from the center of the field to the opposite side. The field is divided into two halves by a line that runs from the center of the field",
+          " of the United States often wear heavy woolen coats and heavy boots. This is because the climate in the mountains is ____. \nA. Hot and dry\nB. Hot and humid\nC. Cold and dry\nD. Cold and humid\nAnswer:\nC\n\nWhich of the following statements about the structure of the human body is incorrect?\nA. The human body is composed of 20",
+          " in the 15th century revolutionized the way that books were produced. The printing press allowed for the mass production of books, which made books more accessible to the general public. The printing press also allowed for the mass production of books, which made books more accessible to the general public. The printing press also allowed for the mass production of books, which made books more accessible to the general public",
+          " making it possible to do almost everything. But they have also changed the way we think about the world. Computers have made it possible to do things that used to take a lot of time. They have made it possible to do things that used to take a lot of money. They have made it possible to do things that used to take a lot of effort. Computers have made it possible to do things",
+          " the riverbank is a beautiful place to walk. The riverbank is a place where you can see the river flowing. The riverbank is a place where you can see the river flowing. The riverbank is a place where you can see the river flowing. The riverbank is a place where you can see the river flowing. The riverbank is a place where you can see the river flowing.",
+          " a man who was very rich. He had a lot of money and he wanted to buy a lot of things. He went to a shop and asked the shopkeeper to buy him some things. The shopkeeper said, \"I don't have any money to buy you anything. But I can give you a promise. I will give you a promise that I will give you a lot of money in"
+        ]
+      }
+    },
+    "ur90_en10": {
+      "metrics": {
+        "ur": {
+          "script_share": 1.0,
+          "chinese_share": 0.0,
+          "repetition": 0.6847
+        },
+        "en": {
+          "script_share": 1.0,
+          "chinese_share": 0.0,
+          "repetition": 0.3948
+        }
+      },
+      "continuations": {
+        "ur": [
+          " ہے۔\nاس کے بعد اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطابق اس کے مطاب",
+          " ہیں۔\nاس کے بعد اس کے لیے ہمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہی",
+          " ایک ایک ہے۔\nاس کے لیے اس کے لیے ایک ایک ہے۔\nاس کے لیے اس کے لیے ایک ایک ہے۔\nاس کے لیے اس کے لیے ایک ایک ہ",
+          "ی کاروائی کے لیے ہیں۔\nمیں اس کے لیے ہمیں اس کے لیے ہیں۔\nمیں اس کے لیے ہمیں اس کے لیے ہیں۔\nمیں اس کے",
+          " ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ای",
+          "وں کو ایک ہی ایک ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ہی ",
+          " اس کے لیے ایک ایک کیا ہے۔\nاس کے لیے اس کے لیے ایک ایک کیا ہے۔\nاس کے لیے اس کے لیے ایک ایک کیا ہے۔\nاس کے لی",
+          " ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ایک ای",
+          " کے ایک ایک ہیں۔\nمیں اس کے لیے ہمیں اس کے لیے ہمیں اس کے لیے ہمیں اس کے لیے ہمیں اس کے لیے ہمیں اس ک",
+          " اس کا ایک ایک ہے۔\nاس کے لیے اس کے لیے ہمیں اس کے لیے ہمیں اس کے لیے ہمیں اس کے لیے ہمیں اس کے لیے ہمی"
+        ],
+        "en": [
+          " Karachi, which is the capital of the country. Karachi is the largest city in Pakistan. It is located in the southern part of the country. It is the second largest city in Pakistan. Karachi is the second largest city in Pakistan. It is located in the southern part of the country. It is the second largest city in Pakistan. It is located in the southern part of the country. It is",
+          " it helps you to get the best of the day. But if you wake up too early, you may not get the full benefits of the day. Here are some tips to help you wake up early and get the most out of your day.\n1. Wake up early and get up early\nIf you wake up early, you will get the best of the day. If you wake up too early",
+          " it is the most abundant substance on earth. It is also the most important substance for the survival of all living things. Water is the most important substance for the survival of all living things. It is the most important substance for the survival of all living things. It is the most important substance for the survival of all living things. It is the most important substance for the survival of all living things.",
+          " grow and prosper. It is a powerful tool for the development of the nation. It is a tool for the development of the individual. It is a tool for the development of the family. It is a tool for the development of the community. It is a tool for the development of the nation. It is a tool for the development of the individual. It is a tool for the development of the",
+          " is played by two teams of 11 players each. The game is played on a rectangular field with a length of 220 yards and a width of 180 yards. The field is divided into two halves by a line that is 10 yards wide. The field is divided into two halves by a line that is 10 yards wide. The field is divided into",
+          " often wear thick coats and hats. The main reason for this is ____\nA. to prevent the cold from penetrating the body\nB. to prevent the cold from entering the body\nC. to prevent the cold from being absorbed by the body\nD. to prevent the cold from being dissipated by the body\nAnswer:\nA\n\nWhich of the following statements about the structure and function of the",
+          " in the 15th century brought about a revolution in the way books were produced. The printing press made it possible to produce large numbers of books at a much lower cost than before. This allowed the spread of knowledge to be made more accessible to the general public. The printing press also allowed the spread of knowledge to be made more accessible to the general public.\nThe printing press was invented by Johannes",
+          " making it possible to do almost everything. But they have also changed our lives in a negative way. Computers have made it possible for people to do things that they could not do before. They have made it possible for people to do things that they could not do before. They have made it possible for people to do things that they could not do before. They have made it possible for people to do",
+          " the riverbank is a beautiful place. The riverbank is a place where people can walk, play, and enjoy the beauty of nature. The riverbank is a place where people can enjoy the beauty of nature. The riverbank is a place where people can enjoy the beauty of nature. The riverbank is a place where people can enjoy the beauty of nature. The riverbank is a place where",
+          " a man who was very rich. He had a lot of money and he wanted to give it away. He decided to give away all his money to the poor people. He started to do this by giving away a small amount of money to each person. He did this for many years. He gave away money to the poor people and he was very happy. He thought that he was helping the poor"
+        ]
+      }
+    }
+  }
+}

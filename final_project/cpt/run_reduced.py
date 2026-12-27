@@ -60,7 +60,7 @@ def data_config():
     cfg["output_dir"] = str(WORK)
     cfg["reports_dir"] = str(REPORTS / "data")
     cfg["urdu"]["heldout_tokens"] = 100_000
-    cfg["english"].update(heldout_tokens=100_000, pool_tokens=int(TRAIN_TOKENS * 0.35), shuffle_buffer=1000)
+    cfg["english"].update(heldout_tokens=100_000, pool_tokens=int(TRAIN_TOKENS * 0.35), single_file=True)
     cfg["cpt"].update(train_tokens=TRAIN_TOKENS, val_tokens=100_000)
     path = WORK / "data.json"
     path.write_text(json.dumps(cfg, indent=2), encoding="utf-8")

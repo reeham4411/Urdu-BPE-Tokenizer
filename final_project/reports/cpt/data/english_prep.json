@@ -1,0 +1,29 @@
+{
+  "dataset": "HuggingFaceFW/fineweb-edu",
+  "config": "sample-10BT",
+  "license": "ODC-By 1.0",
+  "scanned": 1243,
+  "dropped": {
+    "too_short": 11,
+    "low_language_score": 190,
+    "too_long": 40
+  },
+  "splits": {
+    "heldout": {
+      "docs": 110,
+      "chars": 465709,
+      "tokens": 100057
+    },
+    "val": {
+      "docs": 38,
+      "chars": 144134,
+      "tokens": 30195
+    },
+    "train": {
+      "docs": 854,
+      "chars": 3280124,
+      "tokens": 700637
+    }
+  },
+  "seconds": 25.1
+}

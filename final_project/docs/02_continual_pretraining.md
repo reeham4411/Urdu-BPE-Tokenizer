@@ -71,12 +71,126 @@ The names in the last column without a folder are in `final_project/reports/cpt/
 
 `cpt.perplexity --extra name=model` scores any other model, such as the fine-tuned one, on the same sets for stage 4.
 
+## What was actually run
+
+The full budget did not fit the deadline, so the three runs used `python -m final_project.cpt.run_reduced` on a free Colab T4. The model, LoRA settings, packing, learning rate and selection rule are those above.
+
+| Setting | Plan | Run |
+|---|---|---|
+| Training tokens per mix | 30M (1,831 steps) | 2M (122 steps) |
+| Urdu text | Final Assignment 1 corpus | `val.txt` of the earlier split, without the Wikipedia dump |
+| Urdu held-out set | 500k tokens | 45 documents (100,827 tokens) from the earlier `test.txt` |
+| English text | Streamed sample of FineWeb-Edu | One data file of FineWeb-Edu |
+| Pilot | Seven settings compared | Not run |
+
+How to read the results:
+
+* Urdu perplexity fell by about 40% against the base model in all three runs.
+* The differences between the mixes are small: 2.8% in Urdu and 1.0% in English between 70/30 and 90/10. The English change is only just at the 1% threshold.
+* Each mix was trained once, on little data, so these differences could change in a full run.
+* The sample continuations are in the right script but still repeat themselves heavily, so lower perplexity does not yet mean usable Urdu text.
+* Without the pilot, the LoRA rank and learning rate were not compared against alternatives.
+* The source of each Urdu document is not recorded for this split, so results by source show as unknown.
+
 ## Results
 
 Everything between the two markers is written by `python -m final_project.cpt.report` from the measured files. Do not edit it by hand.
 
 <!-- results:start -->
-No runs yet.
+### Runs
+
+| run | method | Urdu share | steps | tokens trained | tokens/s | hours | precision | peak GPU GB |
+|---|---|---|---|---|---|---|---|---|
+| ur70_en30 | lora | 69.9% | 122 | 1,988,652 | 2,826 | 0.20 | fp16 | 7.61 |
+| ur80_en20 | lora | 80.0% | 122 | 1,979,883 | 2,755 | 0.20 | fp16 | 7.61 |
+| ur90_en10 | lora | 90.0% | 122 | 1,959,361 | 2,783 | 0.20 | fp16 | 7.62 |
+
+Device: Tesla T4.
+
+### Loss
+
+Validation loss before training (base model) and after it.
+
+| run | last training loss | validation, own mix | validation, Urdu | validation, English |
+|---|---|---|---|---|
+| ur70_en30 | 2.449 | 2.806 to 2.442 | 2.924 to 2.376 | 2.678 to 2.682 |
+| ur80_en20 | 2.405 | 2.849 to 2.418 | 2.924 to 2.357 | 2.678 to 2.687 |
+| ur90_en10 | 2.393 | 2.888 to 2.388 | 2.924 to 2.345 | 2.678 to 2.694 |
+
+### Held-out perplexity
+
+Urdu: 45 documents, 100,827 tokens. English: 110 documents, 100,057 tokens. Lower is better. Intervals are 95% bootstrap intervals over documents.
+
+| model | Urdu PPL | vs base | English PPL | vs base |
+|---|---|---|---|---|
+| base | 18.122 [16.336, 19.653] |  | 14.222 [13.015, 15.712] |  |
+| ur70_en30 | 10.963 [10.256, 11.754] | -39.5% | 14.278 [13.066, 15.766] | +0.4% |
+| ur80_en20 | 10.790 [10.110, 11.546] | -40.5% | 14.326 [13.115, 15.831] | +0.7% |
+| ur90_en10 | 10.656 [9.996, 11.404] | -41.2% | 14.421 [13.213, 15.920] | +1.4% |
+
+Paired comparisons between mixes (same documents):
+
+| language | comparison | change in perplexity | clear difference |
+|---|---|---|---|
+| Urdu | ur80_en20 vs ur70_en30 | -1.6% (95% interval -1.8% to -1.4%) | yes |
+| Urdu | ur90_en10 vs ur70_en30 | -2.8% (95% interval -3.1% to -2.4%) | yes |
+| Urdu | ur90_en10 vs ur80_en20 | -1.2% (95% interval -1.5% to -1.0%) | yes |
+| English | ur80_en20 vs ur70_en30 | +0.3% (95% interval +0.2% to +0.5%) | yes |
+| English | ur90_en10 vs ur70_en30 | +1.0% (95% interval +0.8% to +1.2%) | yes |
+| English | ur90_en10 vs ur80_en20 | +0.7% (95% interval +0.5% to +0.8%) | yes |
+
+Urdu held-out perplexity by corpus source:
+
+| model | unknown (45 docs) |
+|---|---|
+| base | 18.122 |
+| ur70_en30 | 10.963 |
+| ur80_en20 | 10.790 |
+| ur90_en10 | 10.656 |
+
+### Answer to question 1
+
+**Yes.** More Urdu improved Urdu fluency, and English got worse.
+
+A difference counts when its 95% interval excludes zero and it is at least 1%.
+
+Going from `ur70_en30` to `ur90_en10`, held-out Urdu perplexity changed by -2.8% (95% interval -3.1% to -2.4%) and held-out English perplexity by +1.0% (95% interval +0.8% to +1.2%).
+
+* Against the base model, `ur70_en30` changed Urdu perplexity by -39.5% and English by +0.4%.
+* Against the base model, `ur90_en10` changed Urdu perplexity by -41.2% and English by +1.4%.
+
+With more Urdu across the 3 mixes, Urdu perplexity fell at every step and English perplexity rose at every step.
+
+Each mix was trained once with one seed. The intervals show how much the result depends on which documents are scored, not how much it would change with another seed.
+
+### Best checkpoint
+
+`ur90_en10`: lowest Urdu validation perplexity among runs whose English perplexity rose at most 5%. The choice used validation perplexity only.
+
+### What the models write
+
+Greedy continuations of ten sentence starts per language. All of them are in [probe.md](../reports/cpt/probe.md).
+
+| model | language | in the right script | Chinese characters | repeated trigrams |
+|---|---|---|---|---|
+| base | ur | 90.4% | 0.0% | 60.9% |
+| base | en | 99.7% | 0.2% | 38.5% |
+| ur70_en30 | ur | 100.0% | 0.0% | 73.9% |
+| ur70_en30 | en | 100.0% | 0.0% | 41.8% |
+| ur80_en20 | ur | 100.0% | 0.0% | 70.9% |
+| ur80_en20 | en | 100.0% | 0.0% | 39.2% |
+| ur90_en10 | ur | 100.0% | 0.0% | 68.5% |
+| ur90_en10 | en | 100.0% | 0.0% | 39.5% |
+
+### Figures
+
+The bars of the last figure show each model's own interval. Whether two models differ is judged by the paired comparisons above, which can be clear even where these bars overlap.
+
+![Training and validation loss](../reports/cpt/loss_curves.png)
+
+![Validation perplexity per language during training](../reports/cpt/monitor_ppl.png)
+
+![Held-out perplexity](../reports/cpt/heldout_ppl.png)
 <!-- results:end -->
 
 ## Handover to Laiba
@@ -97,7 +211,7 @@ tokenizer = AutoTokenizer.from_pretrained("final_project/data/cpt_runs/best_merg
 
 For run B of question 2, use `Qwen/Qwen2.5-0.5B` with the same data and settings.
 
-* [ ] Pilot and three runs finished
-* [ ] `final_project/reports/cpt/` committed
+* [x] Three runs finished (reduced budget, no pilot)
+* [x] `final_project/reports/cpt/` committed
 * [ ] Adapters and merged model on the Hub
 * [ ] `best_merged/` uploaded to the shared drive

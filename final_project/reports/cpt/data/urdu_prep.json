@@ -1,0 +1,48 @@
+{
+  "heldout": {
+    "docs_in": 64,
+    "chars_in": 205792,
+    "docs_out": 45,
+    "chars_out": 151870,
+    "tokens_out": 100827,
+    "changed_by_cleaning": 1,
+    "personal_data_removed": 0,
+    "dropped": {},
+    "tokens_by_source": {
+      "unknown": 100827
+    }
+  },
+  "val": {
+    "docs_in": 200,
+    "chars_in": 594481,
+    "docs_out": 198,
+    "chars_out": 592555,
+    "tokens_out": 398068,
+    "changed_by_cleaning": 0,
+    "personal_data_removed": 0,
+    "dropped": {
+      "not_mostly_urdu": 1,
+      "too_short": 1
+    },
+    "tokens_by_source": {
+      "unknown": 398068
+    }
+  },
+  "train": {
+    "docs_in": 1448,
+    "chars_in": 4308103,
+    "docs_out": 1441,
+    "chars_out": 4307205,
+    "tokens_out": 2898227,
+    "changed_by_cleaning": 2,
+    "personal_data_removed": 0,
+    "dropped": {
+      "too_short": 7
+    },
+    "tokens_by_source": {
+      "unknown": 2898227
+    }
+  },
+  "seconds": 9.6,
+  "limit": 0
+}

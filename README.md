@@ -56,7 +56,7 @@ Stage 2 of the semester project: adapting `Qwen2.5-0.5B` to Urdu without losing 
 | Hub upload | Publishes the adapters and merged model with model cards and licence | `push_to_hub.py` |
 | Beyond the brief | A pilot that compares training settings, a probe of what each model writes, a Colab notebook and tests | `pilot.py`, `probe.py`, `run_cpt_colab.ipynb`, `final_project/tests/test_cpt.py` |
 
-The code is tested end to end on a tiny model. The real training runs need a GPU and have not been run yet, so the stage document has no results so far.
+All three mixes were trained on a reduced budget (2M tokens each). Urdu held-out perplexity fell from 18.1 for the base model to 10.7 with the 90/10 mix, the selected checkpoint. The [stage document](final_project/docs/02_continual_pretraining.md) has the results and their limits.
 
 ### Laiba Riaz: supervised fine-tuning
 

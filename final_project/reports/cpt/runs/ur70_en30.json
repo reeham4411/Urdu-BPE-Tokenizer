@@ -1,0 +1,166 @@
+{
+  "summary": {
+    "run_name": "ur70_en30",
+    "mix": "ur70_en30",
+    "method": "lora",
+    "base_model": "Qwen/Qwen2.5-0.5B",
+    "lora": {
+      "r": 32,
+      "alpha": 64,
+      "dropout": 0.0,
+      "use_rslora": false,
+      "target_modules": [
+        "q_proj",
+        "k_proj",
+        "v_proj",
+        "o_proj",
+        "gate_proj",
+        "up_proj",
+        "down_proj"
+      ]
+    },
+    "packing": {
+      "block_size": 1024,
+      "strategy": "bfd_split"
+    },
+    "train": {
+      "train_tokens": 2000000,
+      "batch_size": 4,
+      "gradient_accumulation": 4,
+      "learning_rate": 0.0002,
+      "weight_decay": 0.01,
+      "warmup_fraction": 0.05,
+      "lr_scheduler": "cosine",
+      "max_grad_norm": 1.0,
+      "gradient_checkpointing": false,
+      "logging_steps": 20,
+      "eval_points": 5,
+      "save_points": 5,
+      "monitor_tokens": 50000
+    },
+    "seed": 417,
+    "steps": 122,
+    "tokens_per_step": 16300.4,
+    "tokens_trained": 1988652,
+    "packed_blocks": 1968,
+    "urdu_share": 0.6991,
+    "base_eval": {
+      "eval_mix_loss": 2.8062899112701416,
+      "eval_urdu_loss": 2.924081802368164,
+      "eval_english_loss": 2.677673101425171
+    },
+    "final_eval": {
+      "eval_mix_loss": 2.441615104675293,
+      "eval_urdu_loss": 2.376201629638672,
+      "eval_english_loss": 2.6817502975463867
+    },
+    "precision": "fp16",
+    "device": "Tesla T4",
+    "resumed_from_step": 0,
+    "seconds_this_session": 703.7,
+    "tokens_per_second": 2825.9,
+    "peak_gpu_memory_gb": 7.61,
+    "versions": {
+      "torch": "2.14.1+cu130",
+      "transformers": "5.24.1",
+      "peft": "0.22.0",
+      "trl": "1.20.0"
+    }
+  },
+  "log": [
+    {
+      "step": 0,
+      "eval_mix_loss": 2.8062899112701416,
+      "eval_urdu_loss": 2.924081802368164,
+      "eval_english_loss": 2.677673101425171,
+      "tokens": 0
+    },
+    {
+      "step": 1,
+      "loss": 2.905963182449341,
+      "grad_norm": 0.9508535861968994,
+      "learning_rate": 0.0,
+      "tokens": 16300
+    },
+    {
+      "step": 20,
+      "loss": 2.7295480025442025,
+      "grad_norm": 0.6476456522941589,
+      "learning_rate": 0.00019386591647471506,
+      "tokens": 326008
+    },
+    {
+      "step": 24,
+      "eval_mix_loss": 2.5971121788024902,
+      "eval_urdu_loss": 2.601877212524414,
+      "eval_english_loss": 2.6895360946655273,
+      "tokens": 391210
+    },
+    {
+      "step": 40,
+      "loss": 2.5948196411132813,
+      "grad_norm": 0.641436755657196,
+      "learning_rate": 0.00016265099998359866,
+      "tokens": 652017
+    },
+    {
+      "step": 48,
+      "eval_mix_loss": 2.509709358215332,
+      "eval_urdu_loss": 2.477123975753784,
+      "eval_english_loss": 2.683633327484131,
+      "tokens": 782420
+    },
+    {
+      "step": 60,
+      "loss": 2.542001152038574,
+      "grad_norm": 0.596393346786499,
+      "learning_rate": 0.00011350000138532902,
+      "tokens": 978025
+    },
+    {
+      "step": 72,
+      "eval_mix_loss": 2.4675917625427246,
+      "eval_urdu_loss": 2.4146134853363037,
+      "eval_english_loss": 2.683212995529175,
+      "tokens": 1173631
+    },
+    {
+      "step": 80,
+      "loss": 2.485819435119629,
+      "grad_norm": 0.6349620223045349,
+      "learning_rate": 6.048414614698448e-05,
+      "tokens": 1304034
+    },
+    {
+      "step": 96,
+      "eval_mix_loss": 2.447122812271118,
+      "eval_urdu_loss": 2.384000539779663,
+      "eval_english_loss": 2.682000160217285,
+      "tokens": 1564841
+    },
+    {
+      "step": 100,
+      "loss": 2.4608232498168947,
+      "grad_norm": 0.6131978034973145,
+      "learning_rate": 1.87811127219789e-05,
+      "tokens": 1630043
+    },
+    {
+      "step": 120,
+      "loss": 2.449380111694336,
+      "grad_norm": 0.6071361303329468,
+      "learning_rate": 3.298810439777311e-07,
+      "eval_mix_loss": 2.441652774810791,
+      "eval_urdu_loss": 2.3761961460113525,
+      "eval_english_loss": 2.6817543506622314,
+      "tokens": 1956051
+    },
+    {
+      "step": 122,
+      "eval_mix_loss": 2.441615104675293,
+      "eval_urdu_loss": 2.376201629638672,
+      "eval_english_loss": 2.6817502975463867,
+      "tokens": 1988652
+    }
+  ]
+}
