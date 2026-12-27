@@ -8,8 +8,8 @@ Qwen2.5-0.5B adapted to Urdu and English through continual pre-training and inst
 | `data_prep/` | 1. Data preparation | Adeena Reeham |
 | `eval_prompts/` | The 60 evaluation prompts, built in stage 1 | Adeena Reeham |
 | `cpt/` | 2. Continual pre-training | Zaynab Shahid |
-| `sft/` | 3. Supervised fine-tuning (to be added) | Rameen Arshad |
-| `eval/`, `demo/` | 4. Evaluation and demo (to be added) | Laiba Riaz |
+| `sft/` | 3. Supervised fine-tuning | Laiba Riaz |
+| `eval/`, `demo/` | 4. Evaluation and demo (to be added) | Rameen Arshad |
 | `docs/` | One document per stage and the list of data sources | All |
 | `reports/` | Small JSON and Markdown results written by the scripts | All |
 | `tests/` | Tests for each stage | All |

@@ -58,4 +58,20 @@ Stage 2 of the semester project: adapting `Qwen2.5-0.5B` to Urdu without losing 
 
 The code is tested end to end on a tiny model. The real training runs need a GPU and have not been run yet, so the stage document has no results so far.
 
+### Laiba Riaz: supervised fine-tuning
+
+Stage 3 of the semester project: teaching the model to follow instructions in Urdu and English, with and without continual pre-training first. Laiba and Rameen swapped stages, so Laiba does fine-tuning and Rameen does evaluation and the demo. Code in [final_project/sft](final_project/sft), method and results in the [stage document](final_project/docs/03_supervised_finetuning.md).
+
+| Work | What it covers | File |
+|---|---|---|
+| Training | LoRA, QLoRA or full fine-tuning with `transformers`, `peft` and `trl`; ChatML through the Qwen chat template; loss on the replies and their `<|im_end|>` only; packing that keeps conversations apart; resume after a disconnect | `train.py` |
+| Question 2 | Run A from the best CPT checkpoint and run B from the base model, with the same data, settings and number of steps | `train.py`, `run_all.py` |
+| Loss curves | Training loss, and validation loss on the replies, starting from the model before fine-tuning | `train.py`, `plots.py` |
+| Answers | Both models answer the 60 evaluation prompts with greedy decoding, with checks for reply language, stopping and drift into Chinese; the same script answers with the baselines for stage 4 | `generate.py` |
+| Hub upload | Publishes both merged models with model cards, training logs and the loss figure | `push_to_hub.py` |
+| Report | The SFT section with the hyperparameter choices; results written from the measured files | `report.py`, [stage document](final_project/docs/03_supervised_finetuning.md) |
+| Beyond the brief | A Colab notebook and tests, including one that checks exactly which tokens are trained | `run_sft_colab.ipynb`, `final_project/tests/test_sft.py` |
+
+The code is tested end to end on a tiny model. The real training runs need a GPU and have not been run yet, and run A needs the CPT checkpoint, so the stage document has no results so far.
+
 The other stages and their owners are listed in the [work plan](final_project/docs/README.md#work-plan).

@@ -1,0 +1,56 @@
+{
+  "seed": 417,
+  "base_model": "Qwen/Qwen2.5-0.5B",
+  "cpt_model": "final_project/data/cpt_partial/ur70_en30_step1464_merged",
+  "data_dir": "final_project/data",
+  "output_dir": "final_project/data/sft_runs",
+  "reports_dir": "final_project/reports/sft",
+  "report_doc": "final_project/docs/03_supervised_finetuning.md",
+  "runs": {
+    "sft_cpt": "cpt",
+    "sft_base": "base"
+  },
+  "method": "lora",
+  "lora": {
+    "r": 16,
+    "alpha": 32,
+    "dropout": 0.05,
+    "use_rslora": false,
+    "target_modules": [
+      "q_proj",
+      "k_proj",
+      "v_proj",
+      "o_proj",
+      "gate_proj",
+      "up_proj",
+      "down_proj"
+    ]
+  },
+  "train": {
+    "epochs": 1,
+    "max_length": 1024,
+    "packing": true,
+    "batch_size": 1,
+    "gradient_accumulation": 16,
+    "learning_rate": 0.0002,
+    "weight_decay": 0.0,
+    "warmup_fraction": 0.03,
+    "lr_scheduler": "cosine",
+    "max_grad_norm": 1.0,
+    "gradient_checkpointing": true,
+    "logging_steps": 10,
+    "eval_points": 2,
+    "save_points": 2,
+    "max_examples": 4000
+  },
+  "generate": {
+    "max_new_tokens": 384,
+    "batch_size": 8,
+    "max_prompts": 0,
+    "repetition_penalty": 1.15
+  },
+  "hub": {
+    "repo_prefix": "qwen2.5-0.5b-urdu",
+    "license": "cc-by-nc-sa-3.0"
+  }
+}

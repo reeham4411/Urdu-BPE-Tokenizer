@@ -1,0 +1,61 @@
+{
+  "heldout": {
+    "docs_in": 258,
+    "chars_in": 783626,
+    "docs_out": 244,
+    "chars_out": 747165,
+    "tokens_out": 500738,
+    "changed_by_cleaning": 1,
+    "personal_data_removed": 0,
+    "dropped": {
+      "not_mostly_urdu": 1,
+      "too_short": 1
+    },
+    "tokens_by_source": {
+      "wikipedia_dump": 312489,
+      "ufal": 177385,
+      "urwiki": 8234,
+      "urwikisource": 2630
+    }
+  },
+  "val": {
+    "docs_in": 1448,
+    "chars_in": 4308103,
+    "docs_out": 1441,
+    "chars_out": 4307205,
+    "tokens_out": 2898227,
+    "changed_by_cleaning": 2,
+    "personal_data_removed": 0,
+    "dropped": {
+      "too_short": 7
+    },
+    "tokens_by_source": {
+      "wikipedia_dump": 1661327,
+      "ufal": 1163812,
+      "urwiki": 57065,
+      "urwikisource": 16023
+    }
+  },
+  "train": {
+    "docs_in": 141939,
+    "chars_in": 419968470,
+    "docs_out": 141618,
+    "chars_out": 419909904,
+    "tokens_out": 282570565,
+    "changed_by_cleaning": 96,
+    "personal_data_removed": 0,
+    "dropped": {
+      "too_short": 313,
+      "not_urdu_language": 3,
+      "not_mostly_urdu": 5
+    },
+    "tokens_by_source": {
+      "ufal": 113734902,
+      "wikipedia_dump": 161958131,
+      "urwiki": 6463548,
+      "urwikisource": 413984
+    }
+  },
+  "seconds": 245.7,
+  "limit": 0
+}
