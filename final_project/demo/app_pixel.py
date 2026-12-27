@@ -35,7 +35,7 @@ EXAMPLES = ["پاکستان کا دارالحکومت کون سا شہر ہے؟"
 CURSOR = '<span class="dcursor">▌</span>'
 DOTS = '<span class="ddots"><span></span><span></span><span></span></span>'
 WAKE = ('<span class="dwake"><span class="dbar"><span></span></span>'
-        '<span class="dwake-text">Harfgosh is waking up... <span class="d-ur-inline" dir="rtl">خرگوش جاگ رہا ہے</span>'
+        '<span class="dwake-text">Harfgosh is waking up...'
         '</span></span>')
 PLACEHOLDERS = re.compile(r'<span class="(dcursor|ddots|dwake)">.*$', re.S)
 GREETING = ('<div class="d-greet"><p>Salam! Ask me anything in Urdu or English.</p>'
@@ -421,6 +421,9 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
   animation: d-bar 1.6s steps(10, end) infinite; }
 @keyframes d-bar { from { left: -30%; } to { left: 100%; } }
 .dwake-text { font-size: 15px; }
+#dchat .md { opacity: 1 !important; }   /* Gradio dims a reply while it is generated */
+#dchat .dwake, #dchat .dwake-text { background: transparent !important; color: var(--ink) !important;
+  box-shadow: none !important; user-select: none; -webkit-user-select: none; }
 #dmsg textarea { font-family: "Nunito", "Noto Nastaliq Urdu", sans-serif !important; font-size: 16px !important;
   background: #fffcf3 !important; border-radius: 0 !important; border: 3px solid var(--ink) !important; color: var(--ink) !important; }
 #dmsg textarea[dir="rtl"] { font-family: "Noto Nastaliq Urdu", serif !important; line-height: 2.2 !important; }
