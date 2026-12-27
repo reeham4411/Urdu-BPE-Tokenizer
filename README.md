@@ -220,19 +220,6 @@ Stage 1 of the semester project: building every dataset the later stages train a
 
 The Urdu pool holds 141,618 documents (282.6M Qwen tokens) and the English pool 12.0M tokens; the three mixes came out at exactly 70.0, 80.0 and 90.0% Urdu. The SFT dataset has 50,000 examples, of which 3,700 teach translation from Urdu into English. The statistics show why the project matters: Qwen needs 3.06 tokens per Urdu word, against 1.19 for our Urdu tokenizer.
 
-### Zaynab Shahid: repository reorganisation
-
-Done across the whole repository. The tokenizer's vocabulary and merges are unchanged.
-
-| Work | What changed |
-|---|---|
-| Folder structure | Split into `assignment1/` and `final_project/`, each with folders by purpose; superseded and draft files kept in `archive/` and `drafts/` folders |
-| Running the code | Scripts run as modules from the repository root, with imports and paths updated to match |
-| Code cleanup | Shorter docstrings and comments, shared helpers in place of copies, unused imports removed |
-| Privacy | Local machine paths removed from the tokenizer training log |
-| Documentation | READMEs updated for the new layout |
-| Checks | Tests pass, and the corpus and tokenizer scripts gave the same results before and after on a synthetic corpus |
-
 ### Zaynab Shahid: continual pre-training
 
 Stage 2 of the semester project: adapting `Qwen2.5-0.5B` to Urdu without losing English. Code in [final_project/cpt](final_project/cpt), method and results in the [stage document](final_project/docs/02_continual_pretraining.md).
