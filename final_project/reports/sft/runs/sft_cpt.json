@@ -3,7 +3,7 @@
     "run": "sft_cpt",
     "label": "CPT then SFT (run A)",
     "start": "cpt",
-    "start_model": "/Users/macbookpro/Desktop/Urdu-BPE-Tokenizer-1/final_project/data/cpt_partial/ur70_en30_step1464_merged",
+    "start_model": "Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt",
     "method": "lora",
     "lora": {
       "r": 16,
@@ -54,10 +54,10 @@
     "tokens_per_step": 16232.1,
     "tokens_trained": 600587,
     "base_eval": {
-      "eval_loss": 1.8308755159378052
+      "eval_loss": 1.9502369165420532
     },
     "final_eval": {
-      "eval_loss": 1.4170145988464355
+      "eval_loss": 1.529416799545288
     },
     "chat_token_norms": {
       "<|im_start|>": 0.653,
@@ -67,8 +67,8 @@
     "precision": "fp32",
     "device": "arm",
     "resumed_from_step": 0,
-    "seconds_this_session": 3232.1,
-    "tokens_per_second": 185.8,
+    "seconds_this_session": 3204.0,
+    "tokens_per_second": 187.4,
     "peak_gpu_memory_gb": null,
     "versions": {
       "torch": "2.13.0",
@@ -80,50 +80,50 @@
   "log": [
     {
       "step": 0,
-      "eval_loss": 1.8308755159378052,
+      "eval_loss": 1.9502369165420532,
       "tokens": 0
     },
     {
       "step": 1,
-      "loss": 1.771681785583496,
-      "grad_norm": 1.8192510604858398,
+      "loss": 1.9465736150741577,
+      "grad_norm": 1.573218822479248,
       "learning_rate": 0.0,
       "tokens": 16232
     },
     {
       "step": 10,
-      "loss": 1.5871065987481012,
-      "grad_norm": 0.7240795493125916,
+      "loss": 1.7100173102484808,
+      "grad_norm": 0.6677001714706421,
       "learning_rate": 0.0001766044443118978,
       "tokens": 162320
     },
     {
       "step": 18,
-      "eval_loss": 1.4477161169052124,
+      "eval_loss": 1.5609242916107178,
       "tokens": 292177
     },
     {
       "step": 20,
-      "loss": 1.4485005378723144,
-      "grad_norm": 0.49000293016433716,
+      "loss": 1.5731752395629883,
+      "grad_norm": 0.4981723129749298,
       "learning_rate": 0.0001,
       "tokens": 324641
     },
     {
       "step": 30,
-      "loss": 1.4307195663452148,
-      "grad_norm": 0.5185173153877258,
+      "loss": 1.5331087112426758,
+      "grad_norm": 0.5099215507507324,
       "learning_rate": 2.339555568810221e-05,
       "tokens": 486962
     },
     {
       "step": 36,
-      "eval_loss": 1.417032241821289,
+      "eval_loss": 1.5294344425201416,
       "tokens": 584354
     },
     {
       "step": 37,
-      "eval_loss": 1.4170145988464355,
+      "eval_loss": 1.529416799545288,
       "tokens": 600587
     }
   ]

@@ -58,9 +58,11 @@ The settings above are the plan. Colab's free GPU allowance ran out during stage
 | Validation points | 10 | 2, plus the starting model |
 | Answer length | 512 new tokens | 384 new tokens |
 | Decoding | Greedy | Greedy with repetition penalty 1.15 |
-| Run A starts from | The best of the three CPT runs | CPT run 1 (`ur70_en30`) at step 1,464 of 1,831 (80%), merged into the base model. Runs 2 and 3 were not trained |
+| Run A starts from | The best of the three CPT runs | The best of the three CPT runs from stage 2's reduced budget run, `ur90_en10` ([Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt](https://huggingface.co/Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt)) |
 
-The learning rate, LoRA settings, loss masking and template are unchanged, and runs A and B still use exactly the same data and settings, so the comparison for research question 2 stays fair. Both models saw far less data than planned, so their answers are weaker than a full run would give, and run A's advantage, if any, comes from a partly trained CPT model.
+The learning rate, LoRA settings, loss masking and template are unchanged, and runs A and B still use exactly the same data and settings, so the comparison for research question 2 stays fair. Both models saw far less data than planned, so their answers are weaker than a full run would give.
+
+An earlier version of run A started from CPT run 1 (`ur70_en30`) at 80% of its training, because stage 2 was not finished yet. It reached validation loss 1.417. Run A was trained again from the best CPT model once stage 2 was done; only the results of that run are reported below.
 
 With plain greedy decoding both models repeated one sentence until the token limit (almost none stopped by itself), so the answers were generated again with a repetition penalty of 1.15. That breaks most loops but sometimes puts a stray foreign word into an answer. The answers are weak in both runs; with the full budget (49,000 examples, 2 epochs) they should improve. "Validation" in the results below means the 400 validation conversations used here, and "CPU" in the GPU memory column means the Apple GPU, whose memory is not measured.
 
@@ -99,7 +101,7 @@ Everything between the two markers is written by `python -m final_project.sft.re
 
 | run | starts from | method | training examples | steps | tokens trained | hours | precision | peak GPU GB |
 |---|---|---|---|---|---|---|---|---|
-| sft_cpt: CPT then SFT (run A) | `/Users/macbookpro/Desktop/Urdu-BPE-Tokenizer-1/final_project/data/cpt_partial/ur70_en30_step1464_merged` | lora | 3,991 | 37 | 600,587 | 0.90 | fp32 | CPU |
+| sft_cpt: CPT then SFT (run A) | `Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt` | lora | 3,991 | 37 | 600,587 | 0.89 | fp32 | CPU |
 | sft_base: SFT only (run B) | `Qwen/Qwen2.5-0.5B` | lora | 3,991 | 37 | 600,587 | 0.88 | fp32 | CPU |
 
 Device: arm.
@@ -112,12 +114,12 @@ Loss per reply token; prompts are not scored. Validation is the same 2% split of
 
 | run | last training loss | validation loss before | validation loss after |
 |---|---|---|---|
-| sft_cpt | 1.431 | 1.831 | 1.417 |
+| sft_cpt | 1.533 | 1.950 | 1.529 |
 | sft_base | 1.606 | 2.040 | 1.603 |
 
 ### First look at question 2
 
-Run A (CPT then SFT) ended at a lower validation loss than run B (SFT only). Validation loss: run A 1.417, run B 1.603 (perplexity on the replies 4.12 and 4.97). Loss only shows how well each model predicts the reference replies. Whether the answers are better is decided by the LLM judge in stage 4, from the answers below.
+Run A (CPT then SFT) ended at a lower validation loss than run B (SFT only). Validation loss: run A 1.529, run B 1.603 (perplexity on the replies 4.62 and 4.97). Loss only shows how well each model predicts the reference replies. Whether the answers are better is decided by the LLM judge in stage 4, from the answers below.
 
 ### Answers to the evaluation prompts
 
@@ -125,8 +127,8 @@ Greedy decoding, repetition penalty 1.15, at most 384 new tokens. All answers ar
 
 | model | prompts in | right reply language | stopped by itself | Chinese characters | avg answer tokens |
 |---|---|---|---|---|---|
-| sft_cpt | en | 97% | 20% | 0.7% | 324 |
-| sft_cpt | ur | 87% | 7% | 0.1% | 372 |
+| sft_cpt | en | 100% | 23% | 0.4% | 308 |
+| sft_cpt | ur | 83% | 7% | 0.0% | 366 |
 | sft_base | en | 100% | 17% | 0.1% | 336 |
 | sft_base | ur | 70% | 47% | 0.1% | 288 |
 

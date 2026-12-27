@@ -12,26 +12,26 @@
         "all": {
           "prompts": 60,
           "right_language": 0.9167,
-          "stopped": 0.1333,
-          "chinese_share": 0.0037,
+          "stopped": 0.15,
+          "chinese_share": 0.0022,
           "empty": 0.0,
-          "answer_tokens": 348.0
+          "answer_tokens": 337.0
         },
         "en": {
           "prompts": 30,
-          "right_language": 0.9667,
-          "stopped": 0.2,
-          "chinese_share": 0.0065,
+          "right_language": 1.0,
+          "stopped": 0.2333,
+          "chinese_share": 0.0039,
           "empty": 0.0,
-          "answer_tokens": 323.6
+          "answer_tokens": 308.2
         },
         "ur": {
           "prompts": 30,
-          "right_language": 0.8667,
+          "right_language": 0.8333,
           "stopped": 0.0667,
-          "chinese_share": 0.0009,
+          "chinese_share": 0.0004,
           "empty": 0.0,
-          "answer_tokens": 372.4
+          "answer_tokens": 365.8
         }
       }
     },
