@@ -107,6 +107,7 @@ def cards_html(models, default):
     return '<div class="d-cards">' + "".join(cards) + "</div>"
 
 
+DECODING_NOTE = "greedy decoding · repetition penalty 1.15 · 384 new tokens"
 TEAM = ["Rameen Arshad", "Adeena Reeham", "Laiba Riaz", "Zaynab Shahid"]
 ABOUT_HTML = (
     "<h2>The project</h2>"
@@ -120,7 +121,7 @@ ABOUT_HTML = (
     '<h3 class="d-made"><span class="d-heart" aria-hidden="true"></span>Made by</h3>'
     '<div class="d-team">' + "".join(f'<div class="d-member{" d-member-mint" if i % 2 else ""}">{n}</div>'
                                    for i, n in enumerate(TEAM)) + "</div>"
-    '<p class="d-tiny">greedy decoding · repetition penalty 1.15 · 384 new tokens</p>')
+    f'<p class="d-tiny">{DECODING_NOTE}</p>')
 
 
 ARROW = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' "
@@ -566,8 +567,8 @@ def add_user(message, history):
 
 
 def model_loaded(key):
-    """True when the backend already holds this model in memory (reads its cache, changes nothing)."""
-    return getattr(backend, "_loaded", {}).get("key") == key
+    """True when the reply can start without the waking-up bar (model in memory, or Gemini has answered)."""
+    return backend.is_warm(key)
 
 
 def reply(history, model_key, hint):
@@ -601,8 +602,10 @@ def build():
     labels = {k: label for k, label, _ in models}
     head = ASSETS / "bunny_head.png"
 
-    def model_line(key):
-        return f'<p class="d-model-name">model: {html.escape(labels.get(key, key))}</p>'
+    gemini = backend.source_label() is not None
+    models_note = ("replies currently come from the Gemini API" if gemini
+                   else "the first message loads the model, about a minute on a CPU")
+    about_html = ABOUT_HTML.replace(DECODING_NOTE, "replies: Gemini API (flash)") if gemini else ABOUT_HTML
 
     with gr.Blocks(title="Harfgosh · Urdu and English assistant") as demo:
         gr.HTML(scene_html(), elem_id="d-scene-holder", padding=False)
@@ -620,7 +623,6 @@ def build():
             with gr.Column(elem_classes="d-panel"):
                 with gr.Row(elem_classes="d-chat-head"):
                     menu1 = gr.Button("◀ MENU", elem_classes=["d-btn", "d-small"], scale=0, size="sm")
-                    current = gr.HTML(model_line(default))
                     hint = gr.Radio([("Auto", "auto"), ("اردو", "ur"), ("English", "en")], value="auto",
                                     show_label=False, container=False, elem_id="dhint", scale=0)
                 chat = gr.Chatbot(elem_id="dchat", height="38vh", show_label=False, buttons=[],
@@ -637,8 +639,7 @@ def build():
         with gr.Column(elem_classes=["d-screen", "d-mid"], visible=False) as models_screen:
             with gr.Column(elem_classes="d-panel"):
                 gr.HTML('<h2 class="d-pixel" style="margin:0">MODELS</h2>'
-                        '<p class="d-tiny" style="margin:4px 0 0">the first message loads the model, '
-                        'about a minute on a CPU</p>' + cards_html(models, default))
+                        f'<p class="d-tiny" style="margin:4px 0 0">{models_note}</p>' + cards_html(models, default))
                 model = gr.Radio([(labels[k], k) for k in keys], value=default, elem_id="dmodel", show_label=False)
                 with gr.Row(elem_classes="d-menu-row"):
                     menu2 = gr.Button("◀ MENU", elem_classes=["d-btn"], scale=0)
@@ -646,7 +647,7 @@ def build():
 
         with gr.Column(elem_classes=["d-screen", "d-mid"], visible=False) as about_screen:
             with gr.Column(elem_classes=["d-panel", "d-about"]):
-                gr.HTML(ABOUT_HTML)
+                gr.HTML(about_html)
                 menu3 = gr.Button("◀ MENU", elem_classes=["d-btn"], scale=0)
 
         screens = [title_screen, chat_screen, models_screen, about_screen]
@@ -659,7 +660,6 @@ def build():
                              (menu1, "title"), (menu2, "title"), (menu3, "title")]:
             button.click(go(name), None, screens, js=screen_js(name), queue=False)
 
-        model.change(model_line, model, current, queue=False)
 
         def chain(event):
             (event.then(None, None, None, js=THINK_JS)
