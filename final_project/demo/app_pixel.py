@@ -89,8 +89,7 @@ def title_html():
     sparks = "".join(f'<span class="d-spark s{i}"></span>' for i in range(1, 5))
     return (f'<div class="d-title">{floating}{sparks}<h1 class="d-type" aria-label="Harfgosh">{letters}</h1>'
             '<p class="d-ur d-name" dir="rtl">حرف گوش</p>'
-            '<p class="d-tag">the bunny who listens to every letter</p>'
-            '<p class="d-ur d-ur-tag" dir="rtl">ہر حرف سننے والا خرگوش</p></div>')
+            '<p class="d-tag">the bunny who listens to every letter</p></div>')
 
 
 def cards_html(models, default):
@@ -108,16 +107,19 @@ def cards_html(models, default):
     return '<div class="d-cards">' + "".join(cards) + "</div>"
 
 
+TEAM = ["Rameen Arshad", "Adeena Reeham", "Laiba Riaz", "Zaynab Shahid"]
 ABOUT_HTML = (
-    "<h2>ABOUT</h2>"
-    "<p>Harfgosh is Qwen2.5-0.5B adapted to Urdu in two steps: continual pre-training on Urdu text with an English "
-    "replay buffer, then supervised fine-tuning on Urdu and English instructions. It is a small model, so its "
-    "answers are often wrong; treat it as a demo.</p>"
-    '<p>Khargosh (<span class="d-ur-inline" dir="rtl">خرگوش</span>), the Urdu word for rabbit, literally means '
-    "'donkey ear' in Persian: khar + gosh. Harfgosh (<span class=\"d-ur-inline\" dir=\"rtl\">حرف گوش</span>) swaps "
-    "'khar' for 'harf' (letter), so it means 'the one who listens to letters', a nod to our Urdu tokenizer, which "
-    "breaks words into pieces before the model reads them.</p>"
-    "<p>CS 417 Large Language Models, LLM-Group-02: Rameen Arshad, Adeena Reeham, Laiba Riaz, Zaynab Shahid.</p>"
+    "<h2>The project</h2>"
+    "<p>Large language models work well in English but much worse in Urdu, and the big models that handle Urdu are "
+    "too costly to run locally. We adapted a compact open model, Qwen2.5-0.5B, into a bilingual Urdu and English "
+    "assistant in two stages: continual pre-training on Urdu text with an English replay buffer, so it learns Urdu "
+    "without forgetting English, then supervised fine-tuning on Urdu and English instructions in a chat format, so it "
+    "follows instructions and replies in the language it is asked in. It is a small model, so its answers can be "
+    "wrong; treat it as a demo.</p>"
+    '<p class="d-tiny d-course">CS 417 Large Language Models · BSCS-13 · LLM-Group-02 · Instructor: Prof. Dr. Naima Iltaf</p>'
+    '<h3 class="d-made"><span class="d-heart" aria-hidden="true"></span>Made by</h3>'
+    '<div class="d-team">' + "".join(f'<div class="d-member{" d-member-mint" if i % 2 else ""}">{n}</div>'
+                                   for i, n in enumerate(TEAM)) + "</div>"
     '<p class="d-tiny">greedy decoding · repetition penalty 1.15 · 384 new tokens</p>')
 
 
@@ -286,6 +288,23 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
 .d-about p { font-family: "Nunito", sans-serif !important; font-size: 16px; line-height: 1.65; overflow-wrap: anywhere; }
 .d-about .d-ur-inline { font-size: 15px; }
 .d-about h2 { margin: 0 0 6px !important; }
+.d-about .d-course { margin: 2px 0 14px !important; line-height: 1.6; }
+.d-made { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px !important; font-size: 20px !important; }
+.d-heart { position: relative; display: inline-block; width: 3px; height: 3px; margin: 0 14px 10px 4px; color: var(--coral);
+  box-shadow: 3px 0 0, 6px 0 0, 12px 0 0, 15px 0 0,
+    0 3px 0, 3px 3px 0, 6px 3px 0, 9px 3px 0, 12px 3px 0, 15px 3px 0, 18px 3px 0,
+    0 6px 0, 3px 6px 0, 6px 6px 0, 9px 6px 0, 12px 6px 0, 15px 6px 0, 18px 6px 0,
+    3px 9px 0, 6px 9px 0, 9px 9px 0, 12px 9px 0, 15px 9px 0,
+    6px 12px 0, 9px 12px 0, 12px 12px 0, 9px 15px 0;
+  animation: d-beat 1.6s steps(2, end) infinite; }
+@keyframes d-beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+.d-team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 0 6px 16px; }
+.d-member { font-family: "Pixelify Sans", monospace !important; font-size: 16px; text-align: center; padding: 12px 8px;
+  display: flex; align-items: center; justify-content: center; min-height: 64px;
+  background: #fffcf3; color: var(--ink); box-shadow: var(--pix3), 0 6px 0 0 var(--ink); transition: transform .08s, box-shadow .08s; }
+.d-member-mint { background: var(--mint); }
+.d-member:hover { transform: translateY(-3px); box-shadow: var(--pix3), 0 9px 0 0 var(--ink); }
+@media (max-width: 700px) { .d-team { grid-template-columns: 1fr 1fr; } }
 
 /* ---------- title ---------- */
 .d-title { position: relative; text-align: center; padding: 18px 0 6px; overflow: hidden; }
@@ -298,7 +317,6 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
 .d-name { font-size: clamp(26px, 5vw, 36px); margin: 0 !important; opacity: 0; animation: d-fade .8s ease-out 1.3s forwards; }
 @keyframes d-fade { to { opacity: 1; } }
 .d-tag { font-family: "Pixelify Sans", monospace; font-size: 18px; margin: 0 !important; }
-.d-ur-tag { font-size: 17px; margin: 0 !important; }
 .d-float { position: absolute; bottom: 0; font-family: "Noto Nastaliq Urdu", serif; font-size: 22px; color: var(--teal);
   opacity: 0; animation: d-rise 9s linear infinite; pointer-events: none; }
 .d-float.l0 { left: 8%; animation-delay: 0s; }
@@ -425,7 +443,7 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
 
 @media (prefers-reduced-motion: reduce) {
   .d-scene *, .d-front *, .d-panel, .d-type, .d-type span, .d-name, .d-float, .d-spark, .dcursor, .ddots span,
-  .dbar span, #dchat .message-row, .d-btn, .d-chip, .d-card { animation: none !important; transition: none !important; }
+  .dbar span, #dchat .message-row, .d-btn, .d-chip, .d-card, .d-heart, .d-member { animation: none !important; transition: none !important; }
   .d-type span, .d-name { opacity: 1 !important; }
   .d-cloud, .d-petal, .d-fly, .d-float { display: none; }
   .dbar span { left: 0; width: 100%; opacity: .6; }
