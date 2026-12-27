@@ -1,0 +1,89 @@
+{
+  "budget_usd": 3.0,
+  "n_single_calls": 60,
+  "n_pair_calls": 120,
+  "tried": [
+    {
+      "role": "primary",
+      "provider": "gemini",
+      "model": "gemini-4-hydrogen",
+      "dry_run_calls": 5,
+      "avg_input_tokens": 1121,
+      "avg_output_tokens": 309,
+      "dry_run_paid_usd": 0.02
+    },
+    {
+      "role": "secondary",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "dry_run_calls": 5,
+      "avg_input_tokens": 1025,
+      "avg_output_tokens": 97,
+      "dry_run_paid_usd": 0.004
+    }
+  ],
+  "skipped": [
+    {
+      "role": "primary",
+      "model": "gpt-6.3-astra",
+      "reason": "gpt-6.3-astra: no valid reply after retries: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    },
+    {
+      "role": "primary",
+      "model": "gpt-6.2-sol",
+      "reason": "gpt-6.2-sol: no valid reply after retries: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    },
+    {
+      "role": "primary",
+      "model": "gpt-5.5",
+      "reason": "gpt-5.5: no valid reply after retries: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    },
+    {
+      "role": "primary",
+      "model": "gpt-5.4",
+      "reason": "gpt-5.4: no valid reply after retries: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    },
+    {
+      "role": "primary",
+      "model": "gpt-5.4-mini",
+      "reason": "gpt-5.4-mini: no valid reply after retries: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    },
+    {
+      "role": "primary",
+      "model": "gpt-4.1-mini",
+      "reason": "gpt-4.1-mini: no valid reply after retries: Error code: 429 - You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+    },
+    {
+      "role": "secondary",
+      "model": "gemini-4-carbon",
+      "reason": "gemini-4-carbon: no valid reply after retries: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informa"
+    },
+    {
+      "role": "secondary",
+      "model": "gemini-4-neon",
+      "reason": "gemini-4-neon: no valid reply after retries: 429 RESOURCE_EXHAUSTED. {'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more informati"
+    },
+    {
+      "role": "secondary",
+      "model": "gemini-3.8-flash",
+      "reason": "gemini-3.8-flash: no valid reply after retries: [Errno 11001] getaddrinfo failed"
+    }
+  ],
+  "primary_fallback_reason": "no model of the primary provider accepted a call (see skipped)",
+  "chosen": {
+    "primary": {
+      "provider": "gemini",
+      "model": "gemini-4-hydrogen",
+      "estimated_usd": 0.8609,
+      "over_budget": false
+    },
+    "secondary": {
+      "provider": "gemini",
+      "model": "gemini-3.5-flash",
+      "estimated_usd": 0.0481,
+      "over_budget": false
+    }
+  },
+  "estimated_total_usd": 0.909,
+  "prices_source": "GPT-6.x and Gemini 4 prices: third-party pricing pages checked 2026-12-27 (nops.io, benchlm.ai, cloudzero.com, maximem.ai), not verified on the providers' own pages. GPT-5.x, gpt-4.1-mini and Gemini 3.x Flash: approximate."
+}

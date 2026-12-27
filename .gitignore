@@ -17,3 +17,13 @@ assignment1/report/report.html
 
 # Semester project: datasets and checkpoints (a folder, or a link on Colab)
 final_project/data
+
+# Stage 4: judge cache (raw API replies, rebuilt on demand), CPU check output, generated HTML, model files
+final_project/eval/cache/
+final_project/eval/results/perplexity/tiny/
+final_project/report/report.html
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+.gradio/

@@ -1,0 +1,17 @@
+{
+  "model": "instruct",
+  "hf_id": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "requested_revision": "main",
+  "settings": {
+    "sft_config": "final_project/configs/sft_mac.json",
+    "max_new_tokens": 384,
+    "repetition_penalty": 1.15,
+    "batch_size": 8,
+    "do_sample": false,
+    "template": "each model's own chat template (apply_chat_template)"
+  },
+  "seconds": 765.8,
+  "generated": "2026-12-27 19:53:33",
+  "device": "cpu"
+}

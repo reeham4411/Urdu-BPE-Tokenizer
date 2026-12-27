@@ -74,4 +74,28 @@ Stage 3 of the semester project: teaching the model to follow instructions in Ur
 
 The code is tested end to end on a tiny model. The real training runs need a GPU and have not been run yet, and run A needs the CPT checkpoint, so the stage document has no results so far.
 
+### Rameen Arshad: evaluation, demo and final report
+
+Stage 4 of the semester project: scoring the fine-tuned models against the base model and Qwen2.5-0.5B-Instruct, answering research question 2, the demo and the final report. Code in [final_project/eval](final_project/eval), [final_project/demo](final_project/demo) and [final_project/report](final_project/report); how to run it in the [runbook](final_project/eval/RUNBOOK_EVAL.md) and the [stage document](final_project/docs/04_evaluation_and_demo.md).
+
+| Work | What it covers | File |
+|---|---|---|
+| One command | Answers, checks, judge, analysis, plots and report from one config of model ids and Hub commits | `eval/config.json`, `eval/run_all.py` |
+| Answers | All four models answer the 60 prompts with the SFT stage's `generate.py`, unchanged, each with its own chat template | `eval/generate_answers.py` |
+| Automatic checks | Reply language, code-switching, stray scripts, stopping, loops, length and chrF | `eval/metrics.py` |
+| LLM judge | Rubric scores and flags for every answer by two judges, their agreement, a head-to-head run A vs run B check in both orders, a cached and budgeted API client, and a blind human check | `eval/rubric.md`, `eval/judge.py`, `eval/judge_analysis.py` |
+| Question 2 | Run A vs run B with paired bootstrap intervals, per language and task | `eval/q2_analysis.py` |
+| Perplexity | The CPT stage's script on all models, on a Kaggle GPU | `eval/perplexity_run.py`, `eval/notebooks/perplexity_kaggle.ipynb` |
+| Failure cases | Examples of hallucination, code-switching, wrong language, forgetting, loops and stray scripts | `eval/failures.py` |
+| Demo | Gradio chat with streaming, on CPU; model calls in a separate backend | `demo/app.py`, `demo/backend.py` |
+| Report | One template filled from the result files, printed to PDF | `report/report.md`, `report/build.py` |
+
+Models on the Hugging Face Hub: [run A, CPT then SFT](https://huggingface.co/LaibaRiaz56/qwen2.5-0.5b-urdu-sft) and [run B, SFT only](https://huggingface.co/LaibaRiaz56/qwen2.5-0.5b-urdu-sft-no-cpt).
+
+```powershell
+python -m pip install --no-cache-dir -r final_project/eval/requirements.txt
+python -m final_project.eval.run_all          # answers, checks, judge, analysis, plots and report
+python -m final_project.demo.app              # chat demo on http://127.0.0.1:7860
+```
+
 The other stages and their owners are listed in the [work plan](final_project/docs/README.md#work-plan).

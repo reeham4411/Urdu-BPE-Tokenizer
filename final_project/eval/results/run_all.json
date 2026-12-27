@@ -1,0 +1,37 @@
+{
+  "time": "2026-12-27 21:53:42",
+  "steps": {
+    "consistency": {
+      "ok": true,
+      "seconds": 0.0
+    },
+    "metrics": {
+      "ok": true,
+      "seconds": 2.3
+    },
+    "judge summary": {
+      "ok": true,
+      "seconds": 0.0
+    },
+    "held-out overlap with the CPT stage": {
+      "ok": true,
+      "seconds": 0.0
+    },
+    "question 2": {
+      "ok": true,
+      "seconds": 8.8
+    },
+    "failures": {
+      "ok": true,
+      "seconds": 0.0
+    },
+    "plots": {
+      "ok": true,
+      "seconds": 4.5
+    },
+    "report": {
+      "ok": true,
+      "seconds": 2.6
+    }
+  }
+}

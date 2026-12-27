@@ -9,7 +9,7 @@ Qwen2.5-0.5B adapted to Urdu and English through continual pre-training and inst
 | `eval_prompts/` | The 60 evaluation prompts, built in stage 1 | Adeena Reeham |
 | `cpt/` | 2. Continual pre-training | Zaynab Shahid |
 | `sft/` | 3. Supervised fine-tuning | Laiba Riaz |
-| `eval/`, `demo/` | 4. Evaluation and demo (to be added) | Rameen Arshad |
+| `eval/`, `demo/`, `report/` | 4. Evaluation, demo and final report ([runbook](eval/RUNBOOK_EVAL.md)) | Rameen Arshad |
 | `docs/` | One document per stage and the list of data sources | All |
 | `reports/` | Small JSON and Markdown results written by the scripts | All |
 | `tests/` | Tests for each stage | All |

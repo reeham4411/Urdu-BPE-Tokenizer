@@ -1,0 +1,97 @@
+{
+  "settings": {
+    "max_new_tokens": 384,
+    "do_sample": false,
+    "repetition_penalty": 1.15,
+    "template": "Qwen chat template, default system message"
+  },
+  "models": {
+    "base": {
+      "model": "E:\\hf_cache\\hub\\models--Qwen--Qwen2.5-0.5B\\snapshots\\060db6499f32faf8b98477b0a26969ef7d8b9987",
+      "summary": {
+        "all": {
+          "prompts": 60,
+          "right_language": 0.7,
+          "stopped": 0.2,
+          "chinese_share": 0.0154,
+          "empty": 0.0,
+          "answer_tokens": 337.3
+        },
+        "en": {
+          "prompts": 30,
+          "right_language": 1.0,
+          "stopped": 0.3333,
+          "chinese_share": 0.0305,
+          "empty": 0.0,
+          "answer_tokens": 308.3
+        },
+        "ur": {
+          "prompts": 30,
+          "right_language": 0.4,
+          "stopped": 0.0667,
+          "chinese_share": 0.0003,
+          "empty": 0.0,
+          "answer_tokens": 366.2
+        }
+      }
+    },
+    "instruct": {
+      "model": "E:\\hf_cache\\hub\\models--Qwen--Qwen2.5-0.5B-Instruct\\snapshots\\7ae557604adf67be50417f59c2c2f167def9a775",
+      "summary": {
+        "all": {
+          "prompts": 60,
+          "right_language": 0.9167,
+          "stopped": 0.8667,
+          "chinese_share": 0.0153,
+          "empty": 0.0,
+          "answer_tokens": 148.2
+        },
+        "en": {
+          "prompts": 30,
+          "right_language": 1.0,
+          "stopped": 1.0,
+          "chinese_share": 0.0,
+          "empty": 0.0,
+          "answer_tokens": 90.8
+        },
+        "ur": {
+          "prompts": 30,
+          "right_language": 0.8333,
+          "stopped": 0.7333,
+          "chinese_share": 0.0306,
+          "empty": 0.0,
+          "answer_tokens": 205.6
+        }
+      }
+    },
+    "run_a": {
+      "model": "E:\\hf_cache\\hub\\models--LaibaRiaz56--qwen2.5-0.5b-urdu-sft\\snapshots\\035f2b12ca4ea9a2c716a98f5fe23da08f2d328e",
+      "summary": {
+        "all": {
+          "prompts": 60,
+          "right_language": 0.9167,
+          "stopped": 0.0167,
+          "chinese_share": 0.0022,
+          "empty": 0.0,
+          "answer_tokens": 378.3
+        },
+        "en": {
+          "prompts": 30,
+          "right_language": 1.0,
+          "stopped": 0.0333,
+          "chinese_share": 0.0039,
+          "empty": 0.0,
+          "answer_tokens": 372.6
+        },
+        "ur": {
+          "prompts": 30,
+          "right_language": 0.8333,
+          "stopped": 0.0,
+          "chinese_share": 0.0004,
+          "empty": 0.0,
+          "answer_tokens": 384.0
+        }
+      }
+    }
+  }
+}

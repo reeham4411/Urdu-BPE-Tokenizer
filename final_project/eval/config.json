@@ -1,0 +1,146 @@
+{
+  "seed": 417,
+  "hf_home_default": "E:/hf_cache",
+  "models": {
+    "base": {
+      "label": "Qwen2.5-0.5B",
+      "hf_id": "Qwen/Qwen2.5-0.5B",
+      "revision": "main",
+      "role": "baseline",
+      "note": "untouched base model, no instruction tuning"
+    },
+    "instruct": {
+      "label": "Qwen2.5-0.5B-Instruct",
+      "hf_id": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "main",
+      "role": "baseline",
+      "note": "official instruction-tuned model"
+    },
+    "run_a": {
+      "label": "Run A (CPT + SFT)",
+      "hf_id": "LaibaRiaz56/qwen2.5-0.5b-urdu-sft",
+      "revision": "main",
+      "role": "ours",
+      "note": "SFT on the best CPT model (ur90_en10, Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt); 37 SFT steps"
+    },
+    "run_b": {
+      "label": "Run B (SFT only)",
+      "hf_id": "LaibaRiaz56/qwen2.5-0.5b-urdu-sft-no-cpt",
+      "revision": "main",
+      "role": "ours",
+      "note": "same SFT on the untouched base model; 37 SFT steps"
+    }
+  },
+  "perplexity_models": {
+    "cpt_best": {
+      "label": "CPT best (90/10)",
+      "hf_id": "Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt",
+      "revision": "main",
+      "note": "merged best CPT model; run A's starting point"
+    }
+  },
+  "final_model": "run_a",
+  "pair": [
+    "run_a",
+    "run_b"
+  ],
+  "generation": {
+    "sft_config": "final_project/configs/sft_mac.json",
+    "reference_answers": {
+      "run_a": "final_project/reports/sft/responses/sft_cpt.jsonl",
+      "run_b": "final_project/reports/sft/responses/sft_base.jsonl"
+    }
+  },
+  "judge": {
+    "primary": {
+      "provider": "openai",
+      "model": "auto",
+      "fallback": {
+        "provider": "gemini",
+        "model": "gemini-4-hydrogen"
+      }
+    },
+    "secondary": {
+      "provider": "gemini",
+      "model": "auto"
+    },
+    "openai_preference": [
+      "gpt-6.3-astra",
+      "gpt-6.2-sol",
+      "gpt-5.5",
+      "gpt-5.4",
+      "gpt-5.4-mini",
+      "gpt-4.1-mini"
+    ],
+    "gemini_preference": [
+      "gemini-4-carbon",
+      "gemini-4-neon",
+      "gemini-4-hydrogen",
+      "gemini-3.8-flash",
+      "gemini-3.5-flash"
+    ],
+    "prices_usd_per_million": {
+      "_source": "GPT-6.x and Gemini 4 prices: third-party pricing pages checked 2026-12-27 (nops.io, benchlm.ai, cloudzero.com, maximem.ai), not verified on the providers' own pages. GPT-5.x, gpt-4.1-mini and Gemini 3.x Flash: approximate.",
+      "gpt-6.3-astra": [
+        8.0,
+        40.0
+      ],
+      "gpt-6.2-sol": [
+        2.0,
+        10.0
+      ],
+      "gpt-5.5": [
+        5.0,
+        30.0
+      ],
+      "gpt-5.4": [
+        2.5,
+        15.0
+      ],
+      "gpt-5.4-mini": [
+        0.75,
+        4.5
+      ],
+      "gpt-4.1-mini": [
+        0.4,
+        1.6
+      ],
+      "gemini-4-carbon": [
+        4.0,
+        20.0
+      ],
+      "gemini-4-neon": [
+        3.0,
+        15.0
+      ],
+      "gemini-4-hydrogen": [
+        1.5,
+        7.5
+      ],
+      "gemini-3.5-flash": [
+        0.5,
+        3.0
+      ],
+      "gemini-2.5-flash": [
+        0.3,
+        2.5
+      ],
+      "gemini-3.8-flash": [
+        0.5,
+        3.0
+      ]
+    },
+    "budget_usd": 3.0,
+    "dry_run_answers": 5,
+    "max_retries": 4,
+    "workers": 4,
+    "answer_max_chars": 3000,
+    "pairwise": true,
+    "prompt_version": "v1",
+    "gemini_thinking_level": "low"
+  },
+  "human_check": {
+    "n": 20
+  },
+  "bootstrap_samples": 10000
+}
