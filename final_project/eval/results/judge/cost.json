@@ -1,0 +1,52 @@
+{
+  "runs": [
+    {
+      "time": "2026-12-27 20:02:19",
+      "usage": {
+        "primary": {
+          "model": "gemini-4-hydrogen",
+          "calls": 10,
+          "cached": 5,
+          "input_tokens": 11917,
+          "output_tokens": 3246,
+          "retries": 0,
+          "usd_this_run": 0.0422,
+          "temperature": 0
+        },
+        "secondary": {
+          "model": "gemini-3.5-flash",
+          "calls": 18,
+          "cached": 5,
+          "input_tokens": 18442,
+          "output_tokens": 1652,
+          "retries": 0,
+          "usd_this_run": 0.0142,
+          "temperature": 0
+        }
+      },
+      "selection_tried": [
+        {
+          "role": "primary",
+          "provider": "gemini",
+          "model": "gemini-4-hydrogen",
+          "dry_run_calls": 5,
+          "avg_input_tokens": 1121,
+          "avg_output_tokens": 309,
+          "dry_run_paid_usd": 0.02
+        },
+        {
+          "role": "secondary",
+          "provider": "gemini",
+          "model": "gemini-3.5-flash",
+          "dry_run_calls": 5,
+          "avg_input_tokens": 1025,
+          "avg_output_tokens": 97,
+          "dry_run_paid_usd": 0.004
+        }
+      ],
+      "unchosen_dry_run_usd": 0
+    }
+  ],
+  "total_usd_all_runs_estimate": 0.0564,
+  "note": "USD = tokens of calls actually sent (cache hits excluded) times unverified third-party prices. A chosen judge's dry-run calls are part of its usage."
+}

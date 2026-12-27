@@ -1,0 +1,10 @@
+{
+  "repo": "LaibaRiaz56/urdu-llm-workspace",
+  "revision": "2c5e1e996d1e3b8d5d6c81515677ab1699acedca",
+  "files": [
+    "urdu/heldout.jsonl",
+    "english/heldout.jsonl",
+    "urdu/val.jsonl",
+    "english/val.jsonl"
+  ]
+}

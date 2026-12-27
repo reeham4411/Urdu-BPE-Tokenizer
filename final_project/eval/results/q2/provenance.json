@@ -1,0 +1,66 @@
+{
+  "version": 2,
+  "revisions": {
+    "run_a": "035f2b12ca4ea9a2c716a98f5fe23da08f2d328e",
+    "run_b": "da45a925153a2c31ac12f50d2bedbaa345d4ce1f"
+  },
+  "runs": {
+    "run_a": {
+      "hf_id": "LaibaRiaz56/qwen2.5-0.5b-urdu-sft",
+      "start_model": "Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt",
+      "steps": 37,
+      "train_examples": 3991,
+      "tokens_trained": 600587,
+      "epochs": 1,
+      "learning_rate": 0.0002,
+      "lora_r": 16,
+      "val_examples": 399,
+      "val_loss_before": 1.9502,
+      "val_loss_after": 1.5294
+    },
+    "run_b": {
+      "hf_id": "LaibaRiaz56/qwen2.5-0.5b-urdu-sft-no-cpt",
+      "start_model": "Qwen/Qwen2.5-0.5B",
+      "steps": 37,
+      "train_examples": 3991,
+      "tokens_trained": 600587,
+      "epochs": 1,
+      "learning_rate": 0.0002,
+      "lora_r": 16,
+      "val_examples": 399,
+      "val_loss_before": 2.0401,
+      "val_loss_after": 1.6027
+    }
+  },
+  "gap_before": 0.0899,
+  "gap_after": 0.0733,
+  "sft_gain_a": 0.4208,
+  "sft_gain_b": 0.4374,
+  "cpt_model": {
+    "name": "ur90_en10",
+    "hf_id": "Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt",
+    "rule": "lowest Urdu validation perplexity among runs whose English perplexity rose at most 5%",
+    "matches_run_a_start": true,
+    "steps": 122,
+    "tokens_trained": 1959361,
+    "urdu_share": 0.8998,
+    "val_urdu_loss_base": 2.9241,
+    "val_urdu_loss_after": 2.3455,
+    "val_english_loss_base": 2.6777,
+    "val_english_loss_after": 2.6941,
+    "heldout_urdu_vs_base": {
+      "ratio": 0.588,
+      "ci": [
+        0.551,
+        0.6271
+      ]
+    },
+    "heldout_english_vs_base": {
+      "ratio": 1.014,
+      "ci": [
+        1.0118,
+        1.0164
+      ]
+    }
+  }
+}

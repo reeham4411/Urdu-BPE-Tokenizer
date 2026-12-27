@@ -1,0 +1,611 @@
+{
+  "pair": [
+    "run_a",
+    "run_b"
+  ],
+  "labels": {
+    "run_a": "Run A (CPT + SFT)",
+    "run_b": "Run B (SFT only)"
+  },
+  "lower_is_better": [
+    "answer_tokens",
+    "code_switch",
+    "code_switching",
+    "hallucination",
+    "loop",
+    "rep3",
+    "repetition_no_stop",
+    "stray_script",
+    "wrong_language"
+  ],
+  "metrics": {
+    "all": {
+      "right_language": {
+        "n": 60,
+        "mean_diff": 0.0667,
+        "lo": 0.0,
+        "hi": 0.15,
+        "p": 0.1312
+      },
+      "code_switch": {
+        "n": 60,
+        "mean_diff": -0.0798,
+        "lo": -0.1449,
+        "hi": -0.021,
+        "p": 0.0068
+      },
+      "stray_script": {
+        "n": 60,
+        "mean_diff": 0.05,
+        "lo": -0.1,
+        "hi": 0.2167,
+        "p": 0.6052
+      },
+      "stopped": {
+        "n": 60,
+        "mean_diff": -0.1667,
+        "lo": -0.3,
+        "hi": -0.0333,
+        "p": 0.0248
+      },
+      "loop": {
+        "n": 60,
+        "mean_diff": 0.1167,
+        "lo": -0.0667,
+        "hi": 0.3,
+        "p": 0.2446
+      },
+      "rep3": {
+        "n": 60,
+        "mean_diff": 0.0232,
+        "lo": -0.0804,
+        "hi": 0.1245,
+        "p": 0.6768
+      },
+      "chrf": {
+        "n": 40,
+        "mean_diff": -0.8123,
+        "lo": -4.407,
+        "hi": 2.2435,
+        "p": 0.6546
+      },
+      "answer_tokens": {
+        "n": 60,
+        "mean_diff": 25.0,
+        "lo": -12.6333,
+        "hi": 62.75,
+        "p": 0.1976
+      }
+    },
+    "ur": {
+      "right_language": {
+        "n": 30,
+        "mean_diff": 0.1333,
+        "lo": 0.0,
+        "hi": 0.3,
+        "p": 0.1182
+      },
+      "code_switch": {
+        "n": 30,
+        "mean_diff": -0.153,
+        "lo": -0.2773,
+        "hi": -0.0381,
+        "p": 0.0086
+      },
+      "stray_script": {
+        "n": 30,
+        "mean_diff": 0.1333,
+        "lo": -0.1333,
+        "hi": 0.4,
+        "p": 0.3694
+      },
+      "stopped": {
+        "n": 30,
+        "mean_diff": -0.4,
+        "lo": -0.5667,
+        "hi": -0.2333,
+        "p": 0.0
+      },
+      "loop": {
+        "n": 30,
+        "mean_diff": 0.3,
+        "lo": 0.0667,
+        "hi": 0.5333,
+        "p": 0.026
+      },
+      "rep3": {
+        "n": 30,
+        "mean_diff": 0.1223,
+        "lo": -0.0116,
+        "hi": 0.2497,
+        "p": 0.0716
+      },
+      "chrf": {
+        "n": 20,
+        "mean_diff": -2.5725,
+        "lo": -8.7295,
+        "hi": 2.395,
+        "p": 0.3712
+      },
+      "answer_tokens": {
+        "n": 30,
+        "mean_diff": 78.2333,
+        "lo": 40.5333,
+        "hi": 119.1,
+        "p": 0.0
+      }
+    },
+    "ur-qa": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": -0.0314,
+        "lo": -0.0892,
+        "hi": 0.0076,
+        "p": 0.1992
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": 0.1,
+        "lo": -0.2,
+        "hi": 0.4,
+        "p": 0.7742
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": -0.2,
+        "lo": -0.5,
+        "hi": 0.0,
+        "p": 0.2104
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": 0.1,
+        "lo": -0.3,
+        "hi": 0.5,
+        "p": 0.8132
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": 0.0028,
+        "lo": -0.1998,
+        "hi": 0.2225,
+        "p": 0.997
+      },
+      "chrf": {
+        "n": 0,
+        "mean_diff": null,
+        "lo": null,
+        "hi": null,
+        "p": null
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 38.3,
+        "lo": 0.0,
+        "hi": 92.3,
+        "p": 0.2104
+      }
+    },
+    "ur-summarization": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.2,
+        "lo": 0.0,
+        "hi": 0.5,
+        "p": 0.2096
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": -0.2029,
+        "lo": -0.3528,
+        "hi": -0.0758,
+        "p": 0.0
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": 0.4,
+        "lo": 0.0,
+        "hi": 0.8,
+        "p": 0.1012
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": -0.8,
+        "lo": -1.0,
+        "hi": -0.5,
+        "p": 0.0
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": 0.6,
+        "lo": 0.2,
+        "hi": 1.0,
+        "p": 0.0164
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": 0.2253,
+        "lo": 0.0713,
+        "hi": 0.356,
+        "p": 0.005
+      },
+      "chrf": {
+        "n": 10,
+        "mean_diff": -6.668,
+        "lo": -17.6,
+        "hi": 2.735,
+        "p": 0.1908
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 133.4,
+        "lo": 85.4,
+        "hi": 177.7,
+        "p": 0.0
+      }
+    },
+    "ur-translation": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.2,
+        "lo": -0.2,
+        "hi": 0.6,
+        "p": 0.4336
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": -0.2249,
+        "lo": -0.5297,
+        "hi": 0.0778,
+        "p": 0.1548
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": -0.1,
+        "lo": -0.6,
+        "hi": 0.4,
+        "p": 0.851
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": -0.2,
+        "lo": -0.5,
+        "hi": 0.0,
+        "p": 0.2196
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": 0.2,
+        "lo": -0.2,
+        "hi": 0.6,
+        "p": 0.431
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": 0.1389,
+        "lo": -0.1616,
+        "hi": 0.4071,
+        "p": 0.3382
+      },
+      "chrf": {
+        "n": 10,
+        "mean_diff": 1.523,
+        "lo": -0.763,
+        "hi": 3.929,
+        "p": 0.2008
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 63.0,
+        "lo": -7.7,
+        "hi": 161.6,
+        "p": 0.1714
+      }
+    },
+    "en": {
+      "right_language": {
+        "n": 30,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 30,
+        "mean_diff": -0.0066,
+        "lo": -0.0189,
+        "hi": 0.0,
+        "p": 0.2452
+      },
+      "stray_script": {
+        "n": 30,
+        "mean_diff": -0.0333,
+        "lo": -0.2,
+        "hi": 0.1333,
+        "p": 0.8372
+      },
+      "stopped": {
+        "n": 30,
+        "mean_diff": 0.0667,
+        "lo": -0.1,
+        "hi": 0.2333,
+        "p": 0.6064
+      },
+      "loop": {
+        "n": 30,
+        "mean_diff": -0.0667,
+        "lo": -0.3,
+        "hi": 0.2,
+        "p": 0.694
+      },
+      "rep3": {
+        "n": 30,
+        "mean_diff": -0.0759,
+        "lo": -0.2247,
+        "hi": 0.0785,
+        "p": 0.3378
+      },
+      "chrf": {
+        "n": 20,
+        "mean_diff": 0.948,
+        "lo": -2.5935,
+        "hi": 4.265,
+        "p": 0.5814
+      },
+      "answer_tokens": {
+        "n": 30,
+        "mean_diff": -28.2333,
+        "lo": -87.3667,
+        "hi": 30.0,
+        "p": 0.3632
+      }
+    },
+    "en-qa": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": -0.2,
+        "lo": -0.6,
+        "hi": 0.2,
+        "p": 0.43
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.1,
+        "lo": -0.2,
+        "hi": 0.4,
+        "p": 0.766
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": 0.1,
+        "lo": -0.3,
+        "hi": 0.5,
+        "p": 0.8094
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": 0.0066,
+        "lo": -0.1707,
+        "hi": 0.1983,
+        "p": 0.9706
+      },
+      "chrf": {
+        "n": 0,
+        "mean_diff": null,
+        "lo": null,
+        "hi": null,
+        "p": null
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": -41.6,
+        "lo": -142.5,
+        "hi": 57.0,
+        "p": 0.4174
+      }
+    },
+    "en-summarization": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": -0.3,
+        "hi": 0.3,
+        "p": 1.0
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": -0.3,
+        "hi": 0.3,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": -0.2,
+        "lo": -0.6,
+        "hi": 0.2,
+        "p": 0.413
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": -0.1596,
+        "lo": -0.3571,
+        "hi": 0.0466,
+        "p": 0.1302
+      },
+      "chrf": {
+        "n": 10,
+        "mean_diff": 0.736,
+        "lo": -5.013,
+        "hi": 5.816,
+        "p": 0.7418
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": -7.7,
+        "lo": -106.9,
+        "hi": 88.1,
+        "p": 0.7494
+      }
+    },
+    "en-translation": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": -0.0198,
+        "lo": -0.0542,
+        "hi": 0.0,
+        "p": 0.2198
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": 0.1,
+        "lo": 0.0,
+        "hi": 0.3,
+        "p": 0.694
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.1,
+        "lo": -0.2,
+        "hi": 0.4,
+        "p": 0.7722
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": -0.1,
+        "lo": -0.5,
+        "hi": 0.3,
+        "p": 0.809
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": -0.0747,
+        "lo": -0.4228,
+        "hi": 0.2845,
+        "p": 0.6764
+      },
+      "chrf": {
+        "n": 10,
+        "mean_diff": 1.16,
+        "lo": -2.738,
+        "hi": 5.415,
+        "p": 0.5888
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": -35.4,
+        "lo": -137.7,
+        "hi": 65.8,
+        "p": 0.424
+      }
+    }
+  },
+  "provenance": {
+    "version": 2,
+    "revisions": {
+      "run_a": "035f2b12ca4ea9a2c716a98f5fe23da08f2d328e",
+      "run_b": "da45a925153a2c31ac12f50d2bedbaa345d4ce1f"
+    },
+    "runs": {
+      "run_a": {
+        "hf_id": "LaibaRiaz56/qwen2.5-0.5b-urdu-sft",
+        "start_model": "Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt",
+        "steps": 37,
+        "train_examples": 3991,
+        "tokens_trained": 600587,
+        "epochs": 1,
+        "learning_rate": 0.0002,
+        "lora_r": 16,
+        "val_examples": 399,
+        "val_loss_before": 1.9502,
+        "val_loss_after": 1.5294
+      },
+      "run_b": {
+        "hf_id": "LaibaRiaz56/qwen2.5-0.5b-urdu-sft-no-cpt",
+        "start_model": "Qwen/Qwen2.5-0.5B",
+        "steps": 37,
+        "train_examples": 3991,
+        "tokens_trained": 600587,
+        "epochs": 1,
+        "learning_rate": 0.0002,
+        "lora_r": 16,
+        "val_examples": 399,
+        "val_loss_before": 2.0401,
+        "val_loss_after": 1.6027
+      }
+    },
+    "gap_before": 0.0899,
+    "gap_after": 0.0733,
+    "sft_gain_a": 0.4208,
+    "sft_gain_b": 0.4374,
+    "cpt_model": {
+      "name": "ur90_en10",
+      "hf_id": "Zaynab-Shahid/qwen2.5-0.5b-urdu-cpt",
+      "rule": "lowest Urdu validation perplexity among runs whose English perplexity rose at most 5%",
+      "matches_run_a_start": true,
+      "steps": 122,
+      "tokens_trained": 1959361,
+      "urdu_share": 0.8998,
+      "val_urdu_loss_base": 2.9241,
+      "val_urdu_loss_after": 2.3455,
+      "val_english_loss_base": 2.6777,
+      "val_english_loss_after": 2.6941,
+      "heldout_urdu_vs_base": {
+        "ratio": 0.588,
+        "ci": [
+          0.551,
+          0.6271
+        ]
+      },
+      "heldout_english_vs_base": {
+        "ratio": 1.014,
+        "ci": [
+          1.0118,
+          1.0164
+        ]
+      }
+    }
+  }
+}
