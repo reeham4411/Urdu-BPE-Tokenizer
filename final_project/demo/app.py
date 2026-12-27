@@ -1,4 +1,4 @@
-"""Gradio chat demo for the Urdu and English models.
+"""Harfgosh: plain Gradio chat demo for the Urdu and English models.
 
     python -m final_project.demo.app                 # http://127.0.0.1:7860
     python -m final_project.demo.app --share         # public link (Gradio tunnel)
@@ -28,9 +28,9 @@ def build():
         yield from backend.stream_chat(model_key, messages, hint=hint, max_new_tokens=max_new_tokens,
                                        repetition_penalty=repetition_penalty)
 
-    with gr.Blocks(title="Urdu and English Qwen2.5-0.5B demo") as demo:
-        gr.Markdown("## Urdu and English chat with Qwen2.5-0.5B\n"
-                    "CS 417 project. Run A was continually pre-trained on Urdu and then instruction tuned; "
+    with gr.Blocks(title="Harfgosh · Urdu and English assistant") as demo:
+        gr.Markdown("## Harfgosh <span dir=\"rtl\">حرف گوش</span>: Urdu and English chat\n"
+                    "Qwen2.5-0.5B adapted to Urdu. CS 417, LLM-Group-02. Run A was continually pre-trained on Urdu and then instruction tuned; "
                     "run B was only instruction tuned. Small models: answers are often wrong. "
                     "The first message loads the model (about a minute on a CPU).")
         model = gr.Dropdown(choices, value=backend.default_model(), label="Model")
