@@ -52,6 +52,8 @@ hf auth login
 python -m final_project.cpt.push_to_hub
 ```
 
+When the full budget does not fit, `python -m final_project.cpt.run_reduced` runs all three mixes with 2M training tokens each on a subset of the earlier corpus split, without the pilot.
+
 Read the pilot table before starting the long runs. `run_all` then runs every step in the table below between the pilot and the upload, in order. An interrupted training run continues from its last checkpoint when the command is repeated, and finished runs are skipped. On Colab set `CPT_OUTPUT_DIR` to a Drive folder so that checkpoints survive a disconnect.
 
 | Script | What it does | Output |
