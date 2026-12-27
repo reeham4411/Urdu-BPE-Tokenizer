@@ -35,6 +35,13 @@ Greedy decoding, repetition penalty 1.15, at most 384 new tokens. All answers ar
 | sft_base | en | 100% | 17% | 0.1% | 336 |
 | sft_base | ur | 70% | 47% | 0.1% | 288 |
 
+### Models on the Hugging Face Hub
+
+| run | repository |
+|---|---|
+| sft_cpt | https://huggingface.co/LaibaRiaz56/qwen2.5-0.5b-urdu-sft |
+| sft_base | https://huggingface.co/LaibaRiaz56/qwen2.5-0.5b-urdu-sft-no-cpt |
+
 ### Figures
 
 ![Training and validation loss](loss_curves.png)

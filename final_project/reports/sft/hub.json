@@ -1,0 +1,7 @@
+{
+  "public": false,
+  "repos": {
+    "sft_cpt": "https://huggingface.co/LaibaRiaz56/qwen2.5-0.5b-urdu-sft",
+    "sft_base": "https://huggingface.co/LaibaRiaz56/qwen2.5-0.5b-urdu-sft-no-cpt"
+  }
+}
