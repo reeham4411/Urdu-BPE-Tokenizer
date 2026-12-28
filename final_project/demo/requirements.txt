@@ -1,0 +1,4 @@
+# Demo (Gradio app). The local models also need the packages in final_project/eval/requirements.txt.
+gradio==6.34.0
+google-genai==3.12.0
+python-dotenv==1.2.3
