@@ -90,6 +90,9 @@ def main():
     cfg = common.load_config()
     common.setup_hf_home(cfg)
     for key in args.only or common.model_keys(cfg):
+        if "hf_id" not in cfg["models"][key]:
+            print(f"{key}: local model, answers come from the Kaggle run; skipped")
+            continue
         answer(cfg, key, args.force)
     tidy_summary(cfg)
 

@@ -84,6 +84,8 @@ def extras(cfg, work):
     """NAME=PATH arguments for perplexity.py and the provenance of each."""
     args, sources = [], {}
     for key, spec in cfg["models"].items():
+        if "hf_id" not in spec:
+            continue          # local retrain models: their perplexity comes from the Kaggle run
         if spec["hf_id"] == "Qwen/Qwen2.5-0.5B":
             sources["base"] = {"hf_id": spec["hf_id"], "revision": common.resolve_revision(spec["hf_id"])}
             continue          # perplexity.py scores the base model itself

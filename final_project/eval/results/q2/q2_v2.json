@@ -1,0 +1,534 @@
+{
+  "pair": [
+    "run_a_v2",
+    "run_b_v2"
+  ],
+  "labels": {
+    "run_a_v2": "Run A v2 (CPT + SFT)",
+    "run_b_v2": "Run B v2 (SFT only)"
+  },
+  "metrics": {
+    "all": {
+      "right_language": {
+        "n": 60,
+        "mean_diff": -0.1167,
+        "lo": -0.2167,
+        "hi": -0.0333,
+        "p": 0.0176
+      },
+      "code_switch": {
+        "n": 60,
+        "mean_diff": 0.1051,
+        "lo": 0.0454,
+        "hi": 0.1717,
+        "p": 0.0
+      },
+      "stray_script": {
+        "n": 60,
+        "mean_diff": -0.1,
+        "lo": -0.2333,
+        "hi": 0.0333,
+        "p": 0.1588
+      },
+      "stopped": {
+        "n": 60,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 60,
+        "mean_diff": 0.0167,
+        "lo": -0.1333,
+        "hi": 0.1833,
+        "p": 0.922
+      },
+      "rep3": {
+        "n": 60,
+        "mean_diff": 0.0211,
+        "lo": -0.0566,
+        "hi": 0.1008,
+        "p": 0.596
+      },
+      "chrf": {
+        "n": 40,
+        "mean_diff": -0.989,
+        "lo": -2.284,
+        "hi": 0.2475,
+        "p": 0.119
+      },
+      "answer_tokens": {
+        "n": 60,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    },
+    "ur": {
+      "right_language": {
+        "n": 30,
+        "mean_diff": -0.2333,
+        "lo": -0.4,
+        "hi": -0.0667,
+        "p": 0.0144
+      },
+      "code_switch": {
+        "n": 30,
+        "mean_diff": 0.1999,
+        "lo": 0.0927,
+        "hi": 0.3162,
+        "p": 0.0
+      },
+      "stray_script": {
+        "n": 30,
+        "mean_diff": -0.0333,
+        "lo": -0.2667,
+        "hi": 0.2,
+        "p": 0.8716
+      },
+      "stopped": {
+        "n": 30,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 30,
+        "mean_diff": 0.0,
+        "lo": -0.1667,
+        "hi": 0.2,
+        "p": 1.0
+      },
+      "rep3": {
+        "n": 30,
+        "mean_diff": -0.0041,
+        "lo": -0.1007,
+        "hi": 0.0887,
+        "p": 0.9392
+      },
+      "chrf": {
+        "n": 20,
+        "mean_diff": -1.9265,
+        "lo": -4.0265,
+        "hi": 0.107,
+        "p": 0.0662
+      },
+      "answer_tokens": {
+        "n": 30,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    },
+    "ur-qa": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.1,
+        "lo": 0.0,
+        "hi": 0.3,
+        "p": 0.6968
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": 0.0242,
+        "lo": -0.0534,
+        "hi": 0.111,
+        "p": 0.5798
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": 0.4,
+        "lo": 0.0,
+        "hi": 0.8,
+        "p": 0.112
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": 0.1,
+        "lo": -0.2,
+        "hi": 0.4,
+        "p": 0.7692
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": 0.0257,
+        "lo": -0.1272,
+        "hi": 0.1702,
+        "p": 0.7488
+      },
+      "chrf": {
+        "n": 0,
+        "mean_diff": null,
+        "lo": null,
+        "hi": null,
+        "p": null
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    },
+    "ur-summarization": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": -0.4,
+        "lo": -0.7,
+        "hi": -0.1,
+        "p": 0.011
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": 0.2576,
+        "lo": 0.1113,
+        "hi": 0.4128,
+        "p": 0.0
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": -0.4,
+        "hi": 0.4,
+        "p": 1.0
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": 0.0665,
+        "lo": -0.0785,
+        "hi": 0.2103,
+        "p": 0.3682
+      },
+      "chrf": {
+        "n": 10,
+        "mean_diff": -3.055,
+        "lo": -6.779,
+        "hi": 0.715,
+        "p": 0.1066
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    },
+    "ur-translation": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": -0.4,
+        "lo": -0.7,
+        "hi": -0.1,
+        "p": 0.009
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": 0.318,
+        "lo": 0.0689,
+        "hi": 0.5834,
+        "p": 0.0074
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": -0.5,
+        "lo": -0.8,
+        "hi": -0.2,
+        "p": 0.0026
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": -0.1,
+        "lo": -0.3,
+        "hi": 0.0,
+        "p": 0.7004
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": -0.1043,
+        "lo": -0.291,
+        "hi": 0.065,
+        "p": 0.2578
+      },
+      "chrf": {
+        "n": 10,
+        "mean_diff": -0.798,
+        "lo": -2.134,
+        "hi": 0.64,
+        "p": 0.2698
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    },
+    "en": {
+      "right_language": {
+        "n": 30,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 30,
+        "mean_diff": 0.0103,
+        "lo": -0.0098,
+        "hi": 0.0444,
+        "p": 0.7244
+      },
+      "stray_script": {
+        "n": 30,
+        "mean_diff": -0.1667,
+        "lo": -0.3,
+        "hi": -0.0333,
+        "p": 0.0078
+      },
+      "stopped": {
+        "n": 30,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 30,
+        "mean_diff": 0.0333,
+        "lo": -0.2333,
+        "hi": 0.3,
+        "p": 0.9024
+      },
+      "rep3": {
+        "n": 30,
+        "mean_diff": 0.0462,
+        "lo": -0.072,
+        "hi": 0.1722,
+        "p": 0.46
+      },
+      "chrf": {
+        "n": 20,
+        "mean_diff": -0.0515,
+        "lo": -1.3675,
+        "hi": 1.378,
+        "p": 0.9298
+      },
+      "answer_tokens": {
+        "n": 30,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    },
+    "en-qa": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": -0.2,
+        "lo": -0.6,
+        "hi": 0.2,
+        "p": 0.429
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": -0.0688,
+        "lo": -0.1977,
+        "hi": 0.053,
+        "p": 0.3042
+      },
+      "chrf": {
+        "n": 0,
+        "mean_diff": null,
+        "lo": null,
+        "hi": null,
+        "p": null
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    },
+    "en-summarization": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": 0.0455,
+        "lo": 0.0,
+        "hi": 0.1365,
+        "p": 0.7004
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": -0.3,
+        "lo": -0.6,
+        "hi": 0.0,
+        "p": 0.0534
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": -0.6,
+        "hi": 0.5,
+        "p": 1.0
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": -0.0236,
+        "lo": -0.24,
+        "hi": 0.1826,
+        "p": 0.8262
+      },
+      "chrf": {
+        "n": 10,
+        "mean_diff": 0.247,
+        "lo": -2.267,
+        "hi": 2.858,
+        "p": 0.8612
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    },
+    "en-translation": {
+      "right_language": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "code_switch": {
+        "n": 10,
+        "mean_diff": -0.0147,
+        "lo": -0.0314,
+        "hi": -0.0009,
+        "p": 0.0124
+      },
+      "stray_script": {
+        "n": 10,
+        "mean_diff": -0.2,
+        "lo": -0.5,
+        "hi": 0.0,
+        "p": 0.2218
+      },
+      "stopped": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      },
+      "loop": {
+        "n": 10,
+        "mean_diff": 0.3,
+        "lo": 0.0,
+        "hi": 0.6,
+        "p": 0.055
+      },
+      "rep3": {
+        "n": 10,
+        "mean_diff": 0.231,
+        "lo": 0.0165,
+        "hi": 0.4638,
+        "p": 0.0344
+      },
+      "chrf": {
+        "n": 10,
+        "mean_diff": -0.35,
+        "lo": -1.21,
+        "hi": 0.496,
+        "p": 0.443
+      },
+      "answer_tokens": {
+        "n": 10,
+        "mean_diff": 0.0,
+        "lo": 0.0,
+        "hi": 0.0,
+        "p": 1.0
+      }
+    }
+  }
+}
