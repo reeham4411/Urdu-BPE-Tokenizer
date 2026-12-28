@@ -1,4 +1,6 @@
 .env
+final_project/demo/.env
+!.env.example
 .venv/
 __pycache__/
 *.pyc
@@ -27,3 +29,7 @@ final_project/report/report.html
 *.pth
 *.ckpt
 .gradio/
+
+# retraining data (private UFAL text) and Kaggle outputs
+final_project/retrain/data/
+final_project/retrain/output/

@@ -29,6 +29,20 @@
       "revision": "main",
       "role": "ours",
       "note": "same SFT on the untouched base model; 37 SFT steps"
+    },
+    "run_a_v2": {
+      "label": "Run A v2 (CPT + SFT)",
+      "path": "E:/LLM A1/models/run_a_v2",
+      "role": "ours",
+      "note": "Kaggle retrain (raminion/harfgosh-retrain v1): SFT (441 steps, 1 epoch, 49k examples) on the new 90/10 CPT model (25M tokens, clean_v2); merged with final_project/retrain/merge_v2.py",
+      "answers": "Kaggle run, final_project.sft.generate (greedy, repetition penalty 1.15, 384 tokens)"
+    },
+    "run_b_v2": {
+      "label": "Run B v2 (SFT only)",
+      "path": "E:/LLM A1/models/run_b_v2",
+      "role": "ours",
+      "note": "Kaggle retrain: the same SFT (441 steps) on the untouched base model",
+      "answers": "Kaggle run, final_project.sft.generate (greedy, repetition penalty 1.15, 384 tokens)"
     }
   },
   "perplexity_models": {
@@ -142,5 +156,9 @@
   "human_check": {
     "n": 20
   },
-  "bootstrap_samples": 10000
+  "bootstrap_samples": 10000,
+  "pair_v2": [
+    "run_a_v2",
+    "run_b_v2"
+  ]
 }

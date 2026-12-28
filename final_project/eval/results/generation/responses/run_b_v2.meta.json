@@ -1,0 +1,10 @@
+{
+  "model": "run_b_v2",
+  "path": "E:/LLM A1/models/run_b_v2",
+  "source": "Kaggle raminion/harfgosh-retrain v1, answers/sft_base.jsonl",
+  "settings": {
+    "do_sample": false,
+    "repetition_penalty": 1.15,
+    "max_new_tokens": 384
+  }
+}
