@@ -1,0 +1,40 @@
+{
+  "method": "sha1 of the lowercased, whitespace-collapsed text (data_prep.common.text_key)",
+  "docs_per_set": {
+    "urdu/train": 15362,
+    "urdu/val": 205,
+    "urdu/heldout": 325,
+    "english/train": 3100,
+    "english/val": 110,
+    "english/heldout": 567,
+    "cpt_ur90_en10/train": 17924,
+    "cpt_ur90_en10/val": 217
+  },
+  "shared_hashes": {
+    "cpt_ur90_en10/train & cpt_ur90_en10/val": 0,
+    "cpt_ur90_en10/train & english/heldout": 0,
+    "cpt_ur90_en10/train & english/val": 0,
+    "cpt_ur90_en10/train & urdu/heldout": 0,
+    "cpt_ur90_en10/train & urdu/val": 0,
+    "cpt_ur90_en10/val & english/heldout": 0,
+    "cpt_ur90_en10/val & english/train": 0,
+    "cpt_ur90_en10/val & urdu/heldout": 0,
+    "cpt_ur90_en10/val & urdu/train": 0,
+    "english/heldout & english/train": 0,
+    "english/heldout & english/val": 0,
+    "english/heldout & urdu/heldout": 0,
+    "english/heldout & urdu/train": 0,
+    "english/heldout & urdu/val": 0,
+    "english/train & english/val": 0,
+    "english/train & urdu/heldout": 0,
+    "english/train & urdu/train": 0,
+    "english/train & urdu/val": 0,
+    "english/val & urdu/heldout": 0,
+    "english/val & urdu/train": 0,
+    "english/val & urdu/val": 0,
+    "urdu/heldout & urdu/train": 0,
+    "urdu/heldout & urdu/val": 0,
+    "urdu/train & urdu/val": 0
+  },
+  "all_zero": true
+}

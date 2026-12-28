@@ -1,0 +1,61 @@
+{
+  "seed": 417,
+  "clean_dir": "E:\\LLM A1\\Urdu tokenizer data-20261012T055006Z-1-001\\Urdu tokenizer data\\clean_v2",
+  "splits": {
+    "heldout": {
+      "docs_in_split": 3394,
+      "docs_read": 512,
+      "docs_out": 325,
+      "tokens_out": 501065,
+      "personal_data_removed": 0,
+      "dropped": {
+        "too_short": 44,
+        "not_mostly_urdu": 2
+      },
+      "tokens_by_source": {
+        "ufal": 283801,
+        "wikipedia_dump": 199639,
+        "urwiki": 17625
+      },
+      "target_tokens": 500000
+    },
+    "val": {
+      "docs_in_split": 3394,
+      "docs_read": 256,
+      "docs_out": 205,
+      "tokens_out": 300052,
+      "personal_data_removed": 0,
+      "dropped": {
+        "too_short": 21,
+        "not_mostly_urdu": 2
+      },
+      "tokens_by_source": {
+        "ufal": 204305,
+        "wikipedia_dump": 91467,
+        "urwiki": 4280
+      },
+      "target_tokens": 300000
+    },
+    "train": {
+      "docs_in_split": 332678,
+      "docs_read": 17152,
+      "docs_out": 15362,
+      "tokens_out": 22950499,
+      "personal_data_removed": 0,
+      "dropped": {
+        "too_short": 1634,
+        "not_mostly_urdu": 52,
+        "not_urdu_language": 3,
+        "malformed_unicode": 1
+      },
+      "tokens_by_source": {
+        "ufal": 13812885,
+        "urwiki": 846421,
+        "wikipedia_dump": 8282820,
+        "urwikisource": 8373
+      },
+      "target_tokens": 22950000
+    }
+  },
+  "seconds": 172.5
+}
