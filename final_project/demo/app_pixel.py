@@ -103,7 +103,8 @@ def cards_html(models, default):
         cards.append(f'<div class="d-card{sel}" data-key="{k}" role="button" tabindex="0">{badge}'
                      f'<span class="d-card-name">{html.escape(labels[k])}</span>'
                      f'<span class="d-card-tag">{html.escape(tag)}</span>'
-                     f'<span class="d-card-desc">{html.escape(desc)}</span></div>')
+                     f'<span class="d-card-desc">{html.escape(desc)}</span>'
+                     f'<span class="d-card-src">answers: {html.escape(backend.answer_source(k))}</span></div>')
     return '<div class="d-cards">' + "".join(cards) + "</div>"
 
 
@@ -384,6 +385,7 @@ body.d-dusk-on .d-bunny { filter: brightness(.92) sepia(.08); }
 .d-card-tag { font-family: "Silkscreen", monospace; font-size: 11px; color: #2f5d5a !important;
   background: var(--mint); align-self: flex-start; padding: 1px 6px; }
 .d-card-desc { font-family: "Nunito", sans-serif; font-size: 14px; line-height: 1.4; }
+.d-card-src { font-family: "Silkscreen", monospace; font-size: 10px; letter-spacing: .3px; color: #5e4e44 !important; }
 .d-badge { position: absolute; top: 8px; right: 8px; font-family: "Silkscreen", monospace; font-size: 10px;
   background: var(--coral); color: #fffaf0 !important; padding: 1px 6px; }
 
@@ -602,10 +604,13 @@ def build():
     labels = {k: label for k, label, _ in models}
     head = ASSETS / "bunny_head.png"
 
-    gemini = backend.source_label() is not None
-    models_note = ("replies currently come from the Gemini API" if gemini
-                   else "the first message loads the model, about a minute on a CPU")
-    about_html = ABOUT_HTML.replace(DECODING_NOTE, "replies: Gemini API (flash)") if gemini else ABOUT_HTML
+    remote = [labels[k] for k in keys if backend.uses_gemini(k)]
+    local = [labels[k] for k in keys if not backend.uses_gemini(k)]
+    models_note = ("the first message to a local model loads it, about a minute on a CPU" if local
+                   else "replies come from the Gemini API")
+    sources = " · ".join(([f"{', '.join(remote)}: Gemini API (flash)"] if remote else []) +
+                         ([f"{', '.join(local)}: local models, {DECODING_NOTE}"] if local else []))
+    about_html = ABOUT_HTML.replace(DECODING_NOTE, f"answer sources: {html.escape(sources)}")
 
     with gr.Blocks(title="Harfgosh · Urdu and English assistant") as demo:
         gr.HTML(scene_html(), elem_id="d-scene-holder", padding=False)
